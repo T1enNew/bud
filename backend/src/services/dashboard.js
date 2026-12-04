@@ -1,4 +1,4 @@
-﻿const DAY = 86400000;
+const DAY = 86400000;
 const VIETNAM_OFFSET = 7 * 3600000;
 export function dashboardPeriod(days, now = new Date()) {
   const today = Math.floor((now.getTime() + VIETNAM_OFFSET) / DAY) * DAY - VIETNAM_OFFSET;

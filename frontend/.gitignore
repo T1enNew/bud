@@ -3,3 +3,4 @@ dist/
 .smoke/
 .smoke-atlas/
 .vite/
+*.tsbuildinfo

@@ -37,7 +37,8 @@ const vipDate = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString
 
 type Role = AdminUser['role'];
 
-const ROLES: Role[] = ['customer', 'employee', 'admin'];
+/** Roles an admin can assign when creating or updating accounts (single-admin policy). */
+const ASSIGNABLE_ROLES: Role[] = ['customer', 'employee'];
 
 const ROLE_LABEL: Record<Role, string> = {
   customer: 'Khách hàng',
@@ -175,7 +176,7 @@ function AddUserModal({ onClose, onCreated }: { onClose: () => void; onCreated: 
         <div className="field">
           <span className="field-label">Vai trò</span>
           <div className="usr-roles" role="radiogroup" aria-label="Vai trò">
-            {ROLES.map((r) => (
+            {ASSIGNABLE_ROLES.map((r) => (
               <button
                 key={r}
                 type="button"
@@ -192,9 +193,7 @@ function AddUserModal({ onClose, onCreated }: { onClose: () => void; onCreated: 
           {form.role === 'customer' && (
             <span className="field-hint">Khách thường tự đăng ký; tạo ở đây khi cần giúp khách lập tài khoản.</span>
           )}
-          {form.role === 'admin' && (
-            <span className="field-hint usr-warn">Quản trị viên xem và sửa được mọi thứ, kể cả người dùng khác.</span>
-          )}
+          <span className="field-hint">Hệ thống chỉ có duy nhất 1 Quản trị viên; bạn có thể tạo nhiều Nhân viên và Khách hàng.</span>
         </div>
 
         <div className="field-grid">
@@ -539,31 +538,39 @@ function ManageUserModal({
 
       <section className="usr-section">
         <h3>Vai trò</h3>
-        <div className="usr-roles" role="radiogroup" aria-label="Vai trò">
-          {ROLES.map((r) => (
-            <button
-              key={r}
-              type="button"
-              role="radio"
-              aria-checked={role === r}
-              className={`usr-role${role === r ? ' is-on' : ''}`}
-              disabled={Boolean(roleBlocked) || busy}
-              onClick={() => setRole(r)}
-            >
-              <strong>{ROLE_LABEL[r]}</strong>
-              <em>{ROLE_HINT[r]}</em>
-            </button>
-          ))}
-        </div>
-        {roleBlocked ? (
-          <p className="usr-note"><AdminIcon name="info" size={14} /> {roleBlocked}</p>
-        ) : role !== user.role ? (
-          <div className="usr-save">
-            <span>Đổi sang <b>{ROLE_LABEL[role]}</b> sẽ đăng xuất mọi phiên của tài khoản này.</span>
-            <button className="btn btn-ghost btn-sm" onClick={() => setRole(user.role)}>Huỷ</button>
-            <button className="btn btn-primary btn-sm" disabled={busy} onClick={() => onRole(role)}>Lưu vai trò</button>
-          </div>
-        ) : null}
+        {user.role === 'admin' ? (
+          <p className="usr-note">
+            <AdminIcon name="info" size={14} /> Tài khoản Quản trị viên duy nhất của hệ thống — không thể hạ quyền hoặc tạo thêm Quản trị viên thứ hai.
+          </p>
+        ) : (
+          <>
+            <div className="usr-roles" role="radiogroup" aria-label="Vai trò">
+              {ASSIGNABLE_ROLES.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  role="radio"
+                  aria-checked={role === r}
+                  className={`usr-role${role === r ? ' is-on' : ''}`}
+                  disabled={Boolean(roleBlocked) || busy}
+                  onClick={() => setRole(r)}
+                >
+                  <strong>{ROLE_LABEL[r]}</strong>
+                  <em>{ROLE_HINT[r]}</em>
+                </button>
+              ))}
+            </div>
+            {roleBlocked ? (
+              <p className="usr-note"><AdminIcon name="info" size={14} /> {roleBlocked}</p>
+            ) : role !== user.role ? (
+              <div className="usr-save">
+                <span>Đổi sang <b>{ROLE_LABEL[role]}</b> sẽ đăng xuất mọi phiên của tài khoản này.</span>
+                <button className="btn btn-ghost btn-sm" onClick={() => setRole(user.role)}>Huỷ</button>
+                <button className="btn btn-primary btn-sm" disabled={busy} onClick={() => onRole(role)}>Lưu vai trò</button>
+              </div>
+            ) : null}
+          </>
+        )}
       </section>
 
       {user.role === 'customer' && (

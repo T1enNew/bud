@@ -271,6 +271,9 @@ export default async function adminUserRoutes(fastify) {
     }
 
     const { name, email, password, role, status } = parsed.data;
+    if (role === 'admin') {
+      throw new AppError('Hệ thống chỉ cho phép duy nhất 1 Quản trị viên. Bạn chỉ có thể tạo Nhân viên hoặc Khách hàng.', 409);
+    }
     const normalizedEmail = email.toLowerCase().trim();
 
     const existing = await fastify.prisma.user.findUnique({ where: { email: normalizedEmail } });
@@ -310,6 +313,10 @@ export default async function adminUserRoutes(fastify) {
       return await fastify.prisma.$transaction(async (tx) => {
         const target = await tx.user.findUnique({ where: { id } });
         if (!target) return reply.code(404).send({ message: 'Không tìm thấy người dùng.' });
+
+        if (parsed.data.role === 'admin' && target.role !== 'admin') {
+          throw new AppError('Hệ thống chỉ cho phép duy nhất 1 Quản trị viên.', 409);
+        }
 
         // Last-admin guard: refuse changes that would remove the only active admin.
         // Only fires when the target is currently an active admin AND the patch

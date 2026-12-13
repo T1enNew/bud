@@ -45,15 +45,30 @@ test('last active administrator is protected', async () => {
 });
 
 test('changing role revokes sessions and records an audit event', async () => {
-  const db = database({ id: 'target', role: 'employee', status: 'active' });
-  assert.equal((await request(db, 'PATCH', '/users/target', { role: 'admin' })).statusCode, 200);
+  const db = database({ id: 'target', role: 'customer', status: 'active', vipUntil: null });
+  assert.equal((await request(db, 'PATCH', '/users/target', { role: 'employee' })).statusCode, 200);
   assert.deepEqual(db.events.map(e => e[0]), ['update', 'audit', 'sessions']);
   assert.equal(db.events[2][1].where.userId, 'target');
 });
 
+test('system enforces a single administrator (cannot create or promote a second admin)', async () => {
+  const createRes = await request(database(null), 'POST', '/users', {
+    name: 'Admin 2',
+    email: 'admin2@bud.local',
+    password: 'StrongPassword123!',
+    role: 'admin',
+  });
+  assert.equal(createRes.statusCode, 409);
+
+  const db = database({ id: 'target', role: 'employee', status: 'active' });
+  const promoteRes = await request(db, 'PATCH', '/users/target', { role: 'admin' });
+  assert.equal(promoteRes.statusCode, 409);
+  assert.equal(db.events.length, 0);
+});
+
 test('active customer VIP is protected against switching to staff', async () => {
   const db = database({ id: 'target', role: 'customer', status: 'active', vipUntil: new Date(Date.now() + 86400000) });
-  assert.equal((await request(db, 'PATCH', '/users/target', { role: 'admin' })).statusCode, 409);
+  assert.equal((await request(db, 'PATCH', '/users/target', { role: 'employee' })).statusCode, 409);
   assert.equal(db.events.length, 0);
 });
 

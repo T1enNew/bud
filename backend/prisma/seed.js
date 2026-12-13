@@ -127,35 +127,57 @@ const BLOG_POSTS = [
 async function main() {
   console.log('🌱 Seeding database...');
 
-  // Seed admin/employee demo users only when explicitly enabled (never in production by default)
+  // Seed the single Admin account (and optional initial Employee) when explicitly enabled.
   if (process.env.SEED_DEMO_USERS === 'true') {
     const resetPasswords = process.env.RESET_DEMO_PASSWORDS === 'true';
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@bud.local';
+    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@bud.local').toLowerCase().trim();
     const adminPassword = process.env.ADMIN_INITIAL_PASSWORD;
     if (!adminPassword) {
       console.error('❌ ADMIN_INITIAL_PASSWORD env var is required when SEED_DEMO_USERS=true');
       process.exit(1);
     }
     const adminHash = await bcrypt.hash(adminPassword, 12);
-    await prisma.user.upsert({
+    const admin = await prisma.user.upsert({
       where: { email: adminEmail },
-      update: resetPasswords ? { passwordHash: adminHash, failedLoginAttempts: 0, lockedUntil: null } : {},
+      update: {
+        role: 'admin',
+        status: 'active',
+        ...(resetPasswords ? { passwordHash: adminHash, failedLoginAttempts: 0, lockedUntil: null } : {}),
+      },
       create: { email: adminEmail, passwordHash: adminHash, name: 'Bud Admin', role: 'admin' },
     });
 
-    const empEmail = process.env.EMPLOYEE_EMAIL || 'employee@bud.local';
-    const empPassword = process.env.EMPLOYEE_INITIAL_PASSWORD;
-    if (!empPassword) {
-      console.error('❌ EMPLOYEE_INITIAL_PASSWORD env var is required when SEED_DEMO_USERS=true');
-      process.exit(1);
-    }
-    const empHash = await bcrypt.hash(empPassword, 12);
-    await prisma.user.upsert({
-      where: { email: empEmail },
-      update: resetPasswords ? { passwordHash: empHash, failedLoginAttempts: 0, lockedUntil: null } : {},
-      create: { email: empEmail, passwordHash: empHash, name: 'Bud Employee', role: 'employee' },
+    // Enforce single-admin policy: if an earlier admin account exists under a
+    // different email (e.g. initial admin@bud.local after switching ADMIN_EMAIL),
+    // transfer any authored records to the sole admin and remove the old account.
+    const extraAdmins = await prisma.user.findMany({
+      where: { role: 'admin', id: { not: admin.id } },
+      select: { id: true, email: true },
     });
-    console.log('✅ Demo users seeded');
+    for (const oldAdmin of extraAdmins) {
+      await prisma.$transaction(async (tx) => {
+        await tx.blogPost.updateMany({ where: { authorUserId: oldAdmin.id }, data: { authorUserId: admin.id } });
+        await tx.auditLog.updateMany({ where: { actorUserId: oldAdmin.id }, data: { actorUserId: admin.id } });
+        await tx.instructionVideo.updateMany({ where: { createdByUserId: oldAdmin.id }, data: { createdByUserId: admin.id } });
+        await tx.redeemCode.updateMany({ where: { createdByUserId: oldAdmin.id }, data: { createdByUserId: admin.id } });
+        await tx.order.updateMany({ where: { userId: oldAdmin.id }, data: { userId: admin.id } });
+        await tx.asset.updateMany({ where: { ownerUserId: oldAdmin.id }, data: { ownerUserId: admin.id } });
+        await tx.user.delete({ where: { id: oldAdmin.id } });
+      });
+      console.log(`✅ Removed previous admin account (${oldAdmin.email}) — single admin is now ${adminEmail}`);
+    }
+
+    const empEmail = (process.env.EMPLOYEE_EMAIL || '').toLowerCase().trim();
+    const empPassword = process.env.EMPLOYEE_INITIAL_PASSWORD;
+    if (empEmail && empPassword) {
+      const empHash = await bcrypt.hash(empPassword, 12);
+      await prisma.user.upsert({
+        where: { email: empEmail },
+        update: resetPasswords ? { passwordHash: empHash, failedLoginAttempts: 0, lockedUntil: null } : {},
+        create: { email: empEmail, passwordHash: empHash, name: 'Bud Employee', role: 'employee' },
+      });
+    }
+    console.log('✅ Admin/staff seed complete');
   } else {
     console.log('ℹ️  Skipping demo user seeding (set SEED_DEMO_USERS=true to enable)');
   }

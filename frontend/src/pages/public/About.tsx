@@ -65,27 +65,27 @@ const PILLARS: Array<{ icon: IconName; title: string; text: string; to: string; 
   },
 ];
 
-/** How a family grows their first plant with Bud. */
-const STEPS = [
+/** Real build journey from September to December 2026. */
+const MILESTONES = [
   {
-    step: 'Bước 01',
-    title: 'Mở hộp & vẽ chậu',
-    text: 'Bé tự do trang trí chậu gốm theo ý thích, ngâm viên đất nén và gieo những hạt giống đầu tiên cùng ba mẹ.',
+    when: 'Tháng 9 / 2026',
+    title: 'Khởi động & thiết kế',
+    text: 'Phác thảo trải nghiệm kết hợp bộ kit trồng cây thật với khu vườn 3D, đặt nền móng kiến trúc và giao diện Bud.',
   },
   {
-    step: 'Bước 02',
-    title: 'Kích hoạt khu vườn 3D',
-    text: 'Nhập mã kích hoạt đi kèm bộ kit để mở khóa cây mô phỏng 3D và theo dõi độ ẩm, ánh sáng ngay trên web.',
+    when: 'Tháng 10 / 2026',
+    title: 'Xây dựng khu vườn 3D',
+    text: 'Hoàn thiện mô phỏng 6 giống cây qua 8 chặng phát triển, cảm biến chăm cây và quy trình kích hoạt mã bộ kit.',
   },
   {
-    step: 'Bước 03',
-    title: 'Chăm cây qua 8 chặng',
-    text: 'Mỗi ngày tưới nước, hoàn thành nhiệm vụ nhỏ cùng Plant Buddy AI và lưu lại ảnh kỷ niệm theo từng giai đoạn.',
+    when: 'Tháng 11 / 2026',
+    title: 'Cây Kỷ Niệm, AI & Workshop',
+    text: 'Tích hợp album Cây Kỷ Niệm, trợ lý Plant Buddy AI, đăng ký workshop gia đình và cổng quản trị vận hành.',
   },
   {
-    step: 'Bước 04',
-    title: 'Thu hoạch & lưu chứng nhận',
-    text: 'Đón thành quả do chính tay bé chăm sóc, tải chứng nhận thu hoạch và sẵn sàng bắt đầu giống cây tiếp theo.',
+    when: 'Tháng 12 / 2026',
+    title: 'Hoàn thiện & ra mắt Bud',
+    text: 'Tối ưu trải nghiệm trên mọi thiết bị và đưa toàn bộ hệ sinh thái Bud vào hoạt động chính thức.',
   },
 ];
 
@@ -213,18 +213,18 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── How it works + Values ────────────────────────────────────── */}
+      {/* ── Journey + Values ─────────────────────────────────────────── */}
       <section className="ab-section" id="hanh-trinh">
         <div className="container">
           <div className="ab-head">
-            <span className="label">Hành trình gieo mầm</span>
-            <h2>Bốn bước cùng bé nuôi lớn một chậu cây</h2>
+            <span className="label">Hành trình</span>
+            <h2>Từ ý tưởng đến sản phẩm hoàn chỉnh</h2>
           </div>
           <ol className="ab-journey">
-            {STEPS.map((m, i) => (
-              <li key={m.step} className={i === STEPS.length - 1 ? 'is-now' : ''}>
+            {MILESTONES.map((m, i) => (
+              <li key={m.when} className={i === MILESTONES.length - 1 ? 'is-now' : ''}>
                 <span className="ab-dot" />
-                <span className="ab-when">{m.step}</span>
+                <span className="ab-when">{m.when}</span>
                 <strong>{m.title}</strong>
                 <p>{m.text}</p>
               </li>

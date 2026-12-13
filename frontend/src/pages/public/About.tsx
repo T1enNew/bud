@@ -3,88 +3,89 @@ import { Link } from 'react-router-dom';
 import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import './About.css';
 
-/** From the 168-parent survey and the 90-day pilot. */
-const STATS = [
-  { value: '168', label: 'phụ huynh tham gia khảo sát' },
-  { value: '90', label: 'ngày thí điểm cùng gia đình' },
-  { value: '60%', label: 'bé hoàn thành bộ kit đầu tiên' },
-  { value: '90%', label: 'phụ huynh muốn trồng tiếp' },
+/** Factual highlights of the Bud experience. */
+const HIGHLIGHTS = [
+  { value: '6', label: 'giống cây để bé tự chọn' },
+  { value: '8', label: 'chặng lớn lên từ hạt đến thu hoạch' },
+  { value: '4–12', label: 'độ tuổi phù hợp cùng ba mẹ' },
+  { value: '24/7', label: 'Plant Buddy AI đồng hành' },
 ];
 
-/** What parents told us, and what Bud does about each. */
+/** Everyday family needs and how Bud answers each. */
 const PROBLEMS: Array<{ icon: IconName; problem: string; detail: string; answer: string }> = [
   {
     icon: 'bolt',
-    problem: 'Quá nhiều thời gian màn hình',
-    detail: '72% phụ huynh lo bé dành hơn 3 giờ mỗi ngày cho điện thoại.',
-    answer: 'Một việc đủ hấp dẫn để bé tự đặt điện thoại xuống: ghé thăm và chăm cây của mình.',
+    problem: 'Giảm thời gian màn hình thụ động',
+    detail: 'Bé dễ bị cuốn vào video ngắn khi ở nhà thiếu một hoạt động tay chân đủ cuốn hút.',
+    answer: 'Một chậu cây thật kết hợp khu vườn 3D tạo thói quen lành mạnh để bé ghé thăm và chăm sóc mỗi ngày.',
   },
   {
     icon: 'info',
-    problem: 'Thiếu hướng dẫn rõ ràng',
-    detail: 'Bé hứng thú lúc đầu rồi nản vì không biết bước tiếp theo — ba mẹ cũng vậy.',
-    answer: 'Plant Buddy AI và video nói rõ hôm nay cây cần gì, từng bước một.',
+    problem: 'Dễ bắt đầu, không lo bỏ dở',
+    detail: 'Nhiều gia đình muốn trồng cây cùng con nhưng lúng túng không biết chọn hạt, pha đất hay chăm từng ngày ra sao.',
+    answer: 'Bộ kit có sẵn đầy đủ hạt giống, chậu, đất nén, thẻ cột mốc cùng Plant Buddy AI hướng dẫn rõ ràng từng bước.',
   },
   {
     icon: 'trophy',
-    problem: 'Cần cảm giác “con chăm được”',
-    detail: 'Trẻ cần thấy nỗ lực của mình tạo ra kết quả thật.',
-    answer: 'Cây lớn qua 8 chặng nhờ chính bé chăm, và mỗi chặng được lưu thành kỷ niệm.',
+    problem: 'Lưu giữ trọn vẹn khoảnh khắc lớn khôn',
+    detail: 'Niềm vui ngày bé vẽ chậu, đón mầm xanh đầu tiên hay thu hoạch trái chín rất dễ trôi qua nếu không ghi lại.',
+    answer: 'Cây Kỷ Niệm lưu từng bức ảnh, video và lời nhắn của gia đình gắn liền với 8 chặng phát triển của cây.',
   },
 ];
 
-/** The four pieces, in the order a family meets them. */
+/** The four pieces of Bud, in the order a family meets them. */
 const PILLARS: Array<{ icon: IconName; title: string; text: string; to: string; cta: string }> = [
   {
     icon: 'seed',
-    title: 'Bộ kit & cây mô phỏng',
-    text: 'Kích hoạt mã là có một cây 3D lớn dần qua 8 chặng, với cảm biến và thiết bị IoT ảo.',
+    title: 'Bộ kit & cây 3D',
+    text: 'Hộp kit trồng cây thật kèm mã kích hoạt khu vườn 3D qua 8 chặng với cảm biến và thiết bị IoT trực quan.',
     to: '/shop',
     cta: 'Xem bộ kit',
   },
   {
     icon: 'chat',
     title: 'Plant Buddy AI',
-    text: 'Người bạn trả lời câu hỏi của bé và nhắc việc chăm cây đúng lúc.',
+    text: 'Trợ lý thân thiện giải đáp mọi câu hỏi tò mò của bé và gợi ý cách chăm cây mỗi ngày.',
     to: '/ai',
-    cta: 'Hỏi thử',
+    cta: 'Trò chuyện ngay',
   },
   {
     icon: 'album',
     title: 'Cây Kỷ Niệm',
-    text: 'Ảnh, video và những câu nói nhỏ của con được lưu thành từng chiếc lá.',
+    text: 'Album số lưu giữ ảnh, video và những câu chuyện nhỏ của gia đình thành từng chiếc lá.',
     to: '/my-plants',
-    cta: 'Mở vườn',
+    cta: 'Mở khu vườn',
   },
   {
     icon: 'pot',
     title: 'Workshop gia đình',
-    text: 'Buổi cuối tuần bé vẽ chậu, gieo hạt thật và mang cây về nhà.',
+    text: 'Không gian cuối tuần để bé vẽ chậu, tự tay gieo hạt thật và mang người bạn xanh về nhà.',
     to: '/workshop',
-    cta: 'Xem lịch',
+    cta: 'Xem lịch mở lớp',
   },
 ];
 
-const MILESTONES = [
+/** How a family grows their first plant with Bud. */
+const STEPS = [
   {
-    when: 'Tháng 9 / 2025',
-    title: 'Nảy sinh ý tưởng',
-    text: 'Bud bắt đầu từ mong muốn tạo ra một hoạt động cho gia đình vừa có thiên nhiên thật, vừa có công nghệ lưu giữ kỷ niệm.',
+    step: 'Bước 01',
+    title: 'Mở hộp & vẽ chậu',
+    text: 'Bé tự do trang trí chậu gốm theo ý thích, ngâm viên đất nén và gieo những hạt giống đầu tiên cùng ba mẹ.',
   },
   {
-    when: 'Tháng 11 / 2025',
-    title: 'Nghiên cứu thực địa',
-    text: 'Khảo sát 168 phụ huynh tại TP.HCM, phỏng vấn sâu 12 gia đình để hiểu bé thực sự cần gì.',
+    step: 'Bước 02',
+    title: 'Kích hoạt khu vườn 3D',
+    text: 'Nhập mã kích hoạt đi kèm bộ kit để mở khóa cây mô phỏng 3D và theo dõi độ ẩm, ánh sáng ngay trên web.',
   },
   {
-    when: 'Tháng 1 / 2026',
-    title: 'Thí điểm 90 ngày',
-    text: 'Điều bé thích nhất không phải chiếc chậu, mà là mỗi ngày được quay lại xem cây đã lớn tới đâu.',
+    step: 'Bước 03',
+    title: 'Chăm cây qua 8 chặng',
+    text: 'Mỗi ngày tưới nước, hoàn thành nhiệm vụ nhỏ cùng Plant Buddy AI và lưu lại ảnh kỷ niệm theo từng giai đoạn.',
   },
   {
-    when: 'Tháng 3 / 2026',
-    title: 'Bud ra mắt',
-    text: 'Bộ kit, Cây Kỷ Niệm, Plant Buddy AI và workshop gia đình trong một trải nghiệm.',
+    step: 'Bước 04',
+    title: 'Thu hoạch & lưu chứng nhận',
+    text: 'Đón thành quả do chính tay bé chăm sóc, tải chứng nhận thu hoạch và sẵn sàng bắt đầu giống cây tiếp theo.',
   },
 ];
 
@@ -92,17 +93,17 @@ const BELIEFS: Array<{ icon: IconName; title: string; text: string }> = [
   {
     icon: 'sprout',
     title: 'Thiên nhiên là lớp học đầu tiên',
-    text: 'Gieo hạt, tưới nước, quan sát cây lớn giúp bé luyện kiên nhẫn và trách nhiệm.',
+    text: 'Gieo hạt, tưới nước và kiên nhẫn chờ cây lớn giúp bé học cách quan sát và có trách nhiệm.',
   },
   {
     icon: 'heart',
     title: 'Gia đình trong từng chiếc lá',
-    text: 'Mỗi bộ kit là một hoạt động chung: cùng đặt tên cây, cùng đọc cảm biến, cùng lưu kỷ niệm.',
+    text: 'Mỗi bộ kit là một khoảng thời gian chất lượng: cùng đặt tên cây, cùng chăm sóc và kể chuyện mỗi tối.',
   },
   {
     icon: 'leaf',
-    title: 'Ít màn hình, nhiều kỷ niệm',
-    text: 'Công nghệ chỉ để quan sát và ghi lại — phần quan trọng vẫn diễn ra ngoài đời.',
+    title: 'Công nghệ vừa đủ, kỷ niệm dài lâu',
+    text: 'Công nghệ giúp hướng dẫn và lưu giữ ký ức — còn trải nghiệm chạm vào đất, nước và nắng diễn ra ngoài đời thật.',
   },
 ];
 
@@ -124,36 +125,36 @@ export default function About() {
               <BudIcon name="sprout" size={15} /> Về Bud
             </span>
             <h1>
-              Chăm cây mỗi ngày,
+              Gieo hạt mỗi ngày,
               <span>lớn lên cùng bé</span>
             </h1>
             <p>
-              Bud bắt đầu từ một ý tưởng đơn giản: gia đình cần nhiều khoảnh khắc chậm lại cùng nhau. Mỗi
-              ngày bé ghé thăm cây của mình, xem cảm biến và quyết định hôm nay cây cần gì.
+              Bud kết hợp niềm vui trồng cây thật với trải nghiệm khu vườn 3D và nhật ký kỷ niệm số — để mỗi ngày
+              chăm cây trở thành khoảng thời gian chậm lại ấm áp của cả gia đình.
             </p>
             <div className="ab-hero-actions">
               <Link to="/shop" className="btn btn-primary btn-lg">
-                Xem bộ kit
+                Khám phá bộ kit
                 <BudIcon name="arrow-right" size={18} />
               </Link>
               <a href="#hanh-trinh" className="btn btn-outline btn-lg">
-                Xem hành trình
+                Cách Bud hoạt động
               </a>
             </div>
           </div>
           <div className="ab-hero-art">
             <img src="/assets/images/banner/about-banner.png" alt="Bé và gia đình cùng chăm cây Bud" />
             <span className="ab-hero-note">
-              <BudIcon name="heart" size={16} /> Dành cho gia đình &amp; trẻ em Việt Nam
+              <BudIcon name="heart" size={16} /> Trồng cây thật · Lưu kỷ niệm số
             </span>
           </div>
         </div>
       </div>
 
-      {/* ── Numbers ──────────────────────────────────────────────────── */}
+      {/* ── Highlights ───────────────────────────────────────────────── */}
       <div className="container">
         <ul className="ab-stats">
-          {STATS.map((s) => (
+          {HIGHLIGHTS.map((s) => (
             <li key={s.label}>
               <strong>{s.value}</strong>
               <span>{s.label}</span>
@@ -162,12 +163,12 @@ export default function About() {
         </ul>
       </div>
 
-      {/* ── Why: each problem with its answer ────────────────────────── */}
-      <section className="ab-section" id="nghien-cuu">
+      {/* ── Why Bud ──────────────────────────────────────────────────── */}
+      <section className="ab-section" id="vi-sao">
         <div className="container">
           <div className="ab-head">
-            <span className="label">Vì sao có Bud</span>
-            <h2>Ba điều phụ huynh nói với chúng tôi</h2>
+            <span className="label">Vì sao chọn Bud</span>
+            <h2>Một hoạt động xanh, trọn vẹn cho cả nhà</h2>
           </div>
           <div className="ab-problems">
             {PROBLEMS.map((p) => (
@@ -187,12 +188,12 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── What Bud is ──────────────────────────────────────────── */}
+      {/* ── What Bud includes ────────────────────────────────────────── */}
       <section className="ab-section ab-tinted">
         <div className="container">
           <div className="ab-head">
-            <span className="label">Bud gồm những gì</span>
-            <h2>Bốn mảnh ghép, một hành trình</h2>
+            <span className="label">Hệ sinh thái Bud</span>
+            <h2>Bốn mảnh ghép, một trải nghiệm liền mạch</h2>
           </div>
           <div className="ab-pillars">
             {PILLARS.map((p, i) => (
@@ -212,18 +213,18 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── Journey, across ──────────────────────────────────────────── */}
+      {/* ── How it works + Values ────────────────────────────────────── */}
       <section className="ab-section" id="hanh-trinh">
         <div className="container">
           <div className="ab-head">
-            <span className="label">Hành trình</span>
-            <h2>Từ ý tưởng đến sản phẩm thật</h2>
+            <span className="label">Hành trình gieo mầm</span>
+            <h2>Bốn bước cùng bé nuôi lớn một chậu cây</h2>
           </div>
           <ol className="ab-journey">
-            {MILESTONES.map((m, i) => (
-              <li key={m.when} className={i === MILESTONES.length - 1 ? 'is-now' : ''}>
+            {STEPS.map((m, i) => (
+              <li key={m.step} className={i === STEPS.length - 1 ? 'is-now' : ''}>
                 <span className="ab-dot" />
-                <span className="ab-when">{m.when}</span>
+                <span className="ab-when">{m.step}</span>
                 <strong>{m.title}</strong>
                 <p>{m.text}</p>
               </li>
@@ -251,10 +252,10 @@ export default function About() {
         <div className="container">
           <div className="ab-contact">
             <div>
-              <strong>Bạn muốn hợp tác hoặc góp ý?</strong>
+              <strong>Bạn muốn hợp tác hoặc góp ý cùng Bud?</strong>
               <p>
-                Phụ huynh muốn góp ý, giáo viên muốn đưa hoạt động gieo hạt vào lớp, hay đối tác muốn tổ chức workshop
-                cùng Bud — chúng tôi luôn sẵn lòng lắng nghe.
+                Phụ huynh cần tư vấn bộ kit phù hợp, giáo viên muốn mang hoạt động gieo hạt vào lớp học, hay đối tác
+                muốn phối hợp tổ chức workshop — hãy nhắn cho Bud nhé.
               </p>
             </div>
             <Link to="/contact" className="btn btn-white btn-lg">

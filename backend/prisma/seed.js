@@ -129,6 +129,7 @@ async function main() {
 
   // Seed admin/employee demo users only when explicitly enabled (never in production by default)
   if (process.env.SEED_DEMO_USERS === 'true') {
+    const resetPasswords = process.env.RESET_DEMO_PASSWORDS === 'true';
     const adminEmail = process.env.ADMIN_EMAIL || 'admin@bud.local';
     const adminPassword = process.env.ADMIN_INITIAL_PASSWORD;
     if (!adminPassword) {
@@ -138,7 +139,7 @@ async function main() {
     const adminHash = await bcrypt.hash(adminPassword, 12);
     await prisma.user.upsert({
       where: { email: adminEmail },
-      update: {},
+      update: resetPasswords ? { passwordHash: adminHash, failedLoginAttempts: 0, lockedUntil: null } : {},
       create: { email: adminEmail, passwordHash: adminHash, name: 'Bud Admin', role: 'admin' },
     });
 
@@ -151,7 +152,7 @@ async function main() {
     const empHash = await bcrypt.hash(empPassword, 12);
     await prisma.user.upsert({
       where: { email: empEmail },
-      update: {},
+      update: resetPasswords ? { passwordHash: empHash, failedLoginAttempts: 0, lockedUntil: null } : {},
       create: { email: empEmail, passwordHash: empHash, name: 'Bud Employee', role: 'employee' },
     });
     console.log('✅ Demo users seeded');

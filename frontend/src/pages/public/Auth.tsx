@@ -128,7 +128,7 @@ export default function Auth({ mode }: { mode: Mode }) {
           fold for no benefit. */}
       <aside className="auth-aside">
         <Link to="/" className="auth-logo" aria-label="Bud — trang chủ">
-          <BudLogo variant="light" height={38} />
+          <BudLogo variant="dark" height={38} />
         </Link>
 
         <div className="auth-aside-inner">

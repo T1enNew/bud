@@ -25,8 +25,11 @@ import {
  * endpoint demands both, because either mistake on its own gives away the shop.
  */
 export function fakePaymentsAllowed() {
-  return process.env.NODE_ENV !== 'production'
-    && process.env.ALLOW_FAKE_PAYMENTS === 'true';
+  if (process.env.ALLOW_FAKE_PAYMENTS !== 'true') return false;
+  if (process.env.NODE_ENV !== 'production') return true;
+  // Allow explicit demo/staging mode on hosted environments only while live
+  // SePay is not configured.
+  return process.env.ALLOW_DEMO_PAYMENTS_IN_PROD === 'true' && !process.env.SEPAY_API_KEY;
 }
 
 // Build the payment-instruction payload for an order. Returns null in dev when

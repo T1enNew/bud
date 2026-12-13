@@ -1,4 +1,4 @@
-/* About: hero, numbers, why, what, journey + beliefs, team, contact. */
+/* About: hero, numbers, why, what, journey + beliefs, contact. */
 
 .ab-hero {
   padding: 40px 0 88px;
@@ -107,24 +107,6 @@
 .ab-belief strong { display: block; font-family: var(--font-h); font-size: .98rem; color: var(--ink) }
 .ab-belief p { margin: 4px 0 0; font-size: .86rem; line-height: 1.55; color: var(--ink-3) }
 
-/* Team. */
-.ab-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
-.ab-member {
-  display: flex; gap: 16px; align-items: center; padding: 14px; border-radius: 22px;
-  background: var(--surface); border: 1.5px solid var(--parchment-2); transition: transform .2s, box-shadow .2s;
-}
-.ab-member:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(20, 60, 30, .1) }
-.ab-member-photo {
-  flex: 0 0 96px; height: 116px; overflow: hidden; border-radius: 16px; background: var(--parchment);
-  display: grid; place-items: center;
-}
-.ab-member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top }
-.ab-member-initial { font-family: var(--font-display); font-size: 2.4rem; color: var(--orange) }
-.ab-member-body { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
-.ab-member-body strong { font-family: var(--font-h); font-size: 1.02rem; color: var(--ink) }
-.ab-member-role { font-size: .82rem; font-weight: 700; color: var(--primary-600) }
-.ab-member-body p { margin: 4px 0 0; font-size: .82rem; line-height: 1.5; color: var(--ink-3) }
-
 /* Contact. */
 .ab-contact {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px;
@@ -140,7 +122,6 @@
 
 @media (max-width: 1024px) {
   .ab-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .ab-team { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (max-width: 900px) {
   .ab-hero-grid { grid-template-columns: minmax(0, 1fr) }
@@ -160,6 +141,6 @@
   .ab-stats { padding: 12px; gap: 6px }
   .ab-stats li + li { border-left: none }
   .ab-stats strong { font-size: 1.6rem }
-  .ab-pillars, .ab-team { grid-template-columns: minmax(0, 1fr) }
+  .ab-pillars { grid-template-columns: minmax(0, 1fr) }
   .ab-contact { padding: 22px }
 }

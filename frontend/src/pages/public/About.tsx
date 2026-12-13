@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
 import './About.css';
@@ -69,7 +69,7 @@ const MILESTONES = [
   {
     when: 'Tháng 9 / 2025',
     title: 'Nảy sinh ý tưởng',
-    text: 'Nhóm sinh viên FPT University thấy gia đình cần một hoạt động vừa có thiên nhiên thật, vừa có công nghệ lưu giữ kỷ niệm.',
+    text: 'Sprouty bắt đầu từ mong muốn tạo ra một hoạt động cho gia đình vừa có thiên nhiên thật, vừa có công nghệ lưu giữ kỷ niệm.',
   },
   {
     when: 'Tháng 11 / 2025',
@@ -106,41 +106,6 @@ const BELIEFS: Array<{ icon: IconName; title: string; text: string }> = [
   },
 ];
 
-/**
- * The team. This section used to be an empty <div id="teamGrid"> waiting for
- * a script from the old static site that no longer runs, so the page showed a
- * heading over nothing. The data comes from that script.
- */
-const TEAM = [
-  { id: 'SE190176', name: 'Huỳnh Trọng Phước', role: 'Trưởng nhóm ý tưởng & thiết kế', note: '3D generalist, mê sáng tạo và minh hoạ.' },
-  { id: 'SE194132', name: 'Phan Chính Hiếu', role: 'Phát triển sản phẩm', note: 'Tạo giải pháp mới bằng công nghệ và sự sáng tạo.' },
-  { id: 'SE181830', name: 'Nguyễn Thị Thanh Ngân', role: 'Ý tưởng & thiết kế sản phẩm', note: 'Live with passion.' },
-  { id: 'SE190091', name: 'Lê Huỳnh Quốc Đại', role: 'Ý tưởng & thiết kế sản phẩm', note: 'Graphic designer yêu minh hoạ và truyền thông thị giác.' },
-  { id: 'SE191117', name: 'Trương Tuấn Minh', role: 'Phát triển sản phẩm', note: '“Do it as your enterprise.”' },
-  { id: 'SS190207', name: 'Phạm Xuân Tùng', role: 'Chiến lược kinh doanh', note: 'Biến ý tưởng thành mô hình bền vững.' },
-];
-
-function Member({ m }: { m: (typeof TEAM)[number] }) {
-  const [failed, setFailed] = useState(false);
-  const initial = m.name.trim().split(' ').slice(-1)[0].charAt(0);
-  return (
-    <article className="ab-member">
-      <div className="ab-member-photo">
-        {failed ? (
-          <span className="ab-member-initial">{initial}</span>
-        ) : (
-          <img src={`/assets/images/team/${m.id}.png`} alt={m.name} loading="lazy" onError={() => setFailed(true)} />
-        )}
-      </div>
-      <div className="ab-member-body">
-        <strong>{m.name}</strong>
-        <span className="ab-member-role">{m.role}</span>
-        <p>{m.note}</p>
-      </div>
-    </article>
-  );
-}
-
 export default function About() {
   useEffect(() => {
     document.title = 'Giới thiệu — Sprouty';
@@ -171,15 +136,15 @@ export default function About() {
                 Xem bộ kit
                 <SproutyIcon name="arrow-right" size={18} />
               </Link>
-              <a href="#doi-ngu" className="btn btn-outline btn-lg">
-                Gặp đội ngũ
+              <a href="#hanh-trinh" className="btn btn-outline btn-lg">
+                Xem hành trình
               </a>
             </div>
           </div>
           <div className="ab-hero-art">
             <img src="/assets/images/banner/about-banner.png" alt="Bé và gia đình cùng chăm cây Sprouty" />
             <span className="ab-hero-note">
-              <SproutyIcon name="heart" size={16} /> Từ sinh viên FPT University, TP.HCM
+              <SproutyIcon name="heart" size={16} /> Dành cho gia đình &amp; trẻ em Việt Nam
             </span>
           </div>
         </div>
@@ -281,24 +246,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── Team ─────────────────────────────────────────────────────── */}
-      <section className="ab-section ab-tinted" id="doi-ngu">
-        <div className="container">
-          <div className="ab-head">
-            <span className="label">Đội ngũ</span>
-            <h2>Những người xây dựng Sprouty</h2>
-            <p>Sáu sinh viên Đại học FPT TP.HCM.</p>
-          </div>
-          <div className="ab-team">
-            {TEAM.map((m) => (
-              <Member m={m} key={m.id} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Contact ──────────────────────────────────────────────────── */}
-      <section className="ab-section" id="lien-he-ve">
+      <section className="ab-section ab-tinted" id="lien-he-ve">
         <div className="container">
           <div className="ab-contact">
             <div>

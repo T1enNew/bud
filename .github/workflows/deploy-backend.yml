@@ -6,7 +6,7 @@
 # It copies **only `backend/`**. That is deliberate rather than tidy-minded: the
 # VPS keeps its own `docker-compose.yml`, `docker/nginx.conf` and `.env`, which
 # differ from the repo's because the SPA lives on Vercel and this host holds a
-# certificate for api.sprouty.id.vn alone. Copying the repo wholesale replaced
+# certificate for the API domain alone. Copying the repo wholesale replaced
 # them once and nginx refused to start on a certificate the host does not have,
 # taking the API down. Syncing one directory makes that mistake impossible to
 # repeat by accident.
@@ -31,6 +31,9 @@ concurrency:
 
 jobs:
   deploy:
+    # Only run when you have configured your own VPS secrets and enabled
+    # repository variable ENABLE_VPS_DEPLOY=true (or triggered manually).
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_VPS_DEPLOY == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -115,12 +118,18 @@ jobs:
           ssh vps 'cd /var/www/sprouty && sudo docker compose restart nginx'
 
       - name: Verify the public API
+        env:
+          API_HEALTH_URL: ${{ vars.API_HEALTH_URL }}
         run: |
+          if [ -z "$API_HEALTH_URL" ]; then
+            echo "API_HEALTH_URL repo variable not set; skipping external HTTPS health check."
+            exit 0
+          fi
           for i in $(seq 1 12); do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 \
-              https://api.sprouty.id.vn/api/v1/health || echo 000)
+              "$API_HEALTH_URL" || echo 000)
             if [ "$code" = 200 ]; then
-              echo "API healthy: $(curl -s --max-time 15 https://api.sprouty.id.vn/api/v1/health)"
+              echo "API healthy: $(curl -s --max-time 15 "$API_HEALTH_URL")"
               exit 0
             fi
             echo "attempt $i: HTTP $code"
@@ -134,7 +143,7 @@ jobs:
         run: |
           if [ "${{ job.status }}" = success ]; then
             echo "### Backend deployed" >> $GITHUB_STEP_SUMMARY
-            echo "\`${{ github.sha }}\` is live on api.sprouty.id.vn" >> $GITHUB_STEP_SUMMARY
+            echo "\`${{ github.sha }}\` is live on your VPS" >> $GITHUB_STEP_SUMMARY
           else
             echo "### Deploy failed" >> $GITHUB_STEP_SUMMARY
             echo "The previous container may still be serving. Check the logs above." >> $GITHUB_STEP_SUMMARY

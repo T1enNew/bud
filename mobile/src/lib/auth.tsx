@@ -30,7 +30,7 @@ const AuthContext = createContext<AuthValue | null>(null);
 
 /** In the phone's keychain/keystore, not plain storage: it is the account. */
 const TOKEN_KEY = 'sprouty.session';
-const STAFF_MESSAGE = 'Ứng dụng Sprouty dành cho phụ huynh. Tài khoản nhân viên vui lòng dùng trang web sprouty.id.vn.';
+const STAFF_MESSAGE = 'Ứng dụng Sprouty dành cho phụ huynh. Tài khoản nhân viên vui lòng đăng nhập trên trang web quản trị.';
 
 /**
  * Staying signed in. The token from sign-in is kept in SecureStore, so a

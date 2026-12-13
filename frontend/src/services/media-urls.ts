@@ -1,8 +1,22 @@
+const configuredApiHost = (() => {
+  const raw = import.meta.env.VITE_API_ORIGIN as string | undefined;
+  if (!raw) return null;
+  try {
+    return new URL(raw).host;
+  } catch {
+    return null;
+  }
+})();
+
 /** Private local uploads must use the same-origin proxy to carry the session cookie. */
 export function sameOriginMediaUrl(value: string): string {
   try {
     const url = new URL(value);
-    if (url.protocol === 'https:' && url.hostname === 'api.sprouty.id.vn' && !url.port && url.pathname.startsWith('/uploads/')) {
+    const isUploadPath = url.pathname.startsWith('/uploads/');
+    if (!isUploadPath) return value;
+    const isConfiguredApi = configuredApiHost !== null && url.host === configuredApiHost;
+    const isSameBrowserOrigin = typeof window !== 'undefined' && url.origin === window.location.origin;
+    if (isConfiguredApi || isSameBrowserOrigin) {
       return url.pathname + url.search + url.hash;
     }
   } catch { /* Relative URLs already use the current origin. */ }

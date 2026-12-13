@@ -78,11 +78,16 @@ if (isProd && !process.env.COOKIE_SECRET) {
 }
 
 if (isProd) {
-  for (const v of ['SEPAY_API_KEY', 'SEPAY_ACCOUNT_NUMBER', 'SEPAY_BANK_CODE']) {
-    if (!process.env[v]) {
-      console.error(`FATAL: ${v} must be set in production for SePay payments.`);
+  const missingSepay = ['SEPAY_API_KEY', 'SEPAY_ACCOUNT_NUMBER', 'SEPAY_BANK_CODE']
+    .filter((v) => !process.env[v]);
+  if (missingSepay.length > 0) {
+    if (process.env.REQUIRE_SEPAY === 'true') {
+      console.error(`FATAL: ${missingSepay.join(', ')} must be set in production when REQUIRE_SEPAY=true.`);
       process.exit(1);
     }
+    console.warn(
+      `WARN: SePay is not configured (missing: ${missingSepay.join(', ')}). Bank QR and webhook payments will be disabled until configured.`,
+    );
   }
 }
 

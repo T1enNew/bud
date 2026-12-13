@@ -121,7 +121,7 @@ export function Footer() {
 
         {/* ── Small print ─────────────────────────────────────────────── */}
         <div className="ft-bottom">
-          <span>© 2026 Sprouty · Thiết kế bởi nhóm FPT University</span>
+          <span>© 2026 Sprouty</span>
           <span className="ft-bottom-links">
             <Link to="/privacy">Bảo mật</Link>
             <Link to="/returns">Đổi trả</Link>

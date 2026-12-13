@@ -15,7 +15,8 @@ import { deleteCustomerAccount } from '../services/account-deletion.js';
  * token on a phone is a risk the web's 30-minute session exists to avoid.
  */
 const fromApp = (req) => req.headers['x-sprouty-client'] === 'app';
-const STAFF_IN_APP = 'Ứng dụng Sprouty dành cho phụ huynh. Tài khoản nhân viên và quản trị vui lòng đăng nhập trên trang web sprouty.id.vn.';
+const SITE_LABEL = process.env.PUBLIC_SITE_NAME || 'trang web Sprouty';
+const STAFF_IN_APP = `Ứng dụng Sprouty dành cho phụ huynh. Tài khoản nhân viên và quản trị vui lòng đăng nhập trên ${SITE_LABEL}.`;
 
 /**
  * The signed-in user as the client sees it. The tier rides along so the

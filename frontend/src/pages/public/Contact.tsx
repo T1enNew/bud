@@ -96,7 +96,13 @@ export default function Contact() {
                     <div className="dept-card">
                       <span className="dept-em"><SproutyIcon name="cart" size={24} /></span>
                       <div className="dept-title">Đặt hàng & Thanh toán</div>
-                      <a href="mailto:orders@sprouty.id.vn" className="dept-email">orders@sprouty.id.vn</a>
+                      {(import.meta.env.VITE_SUPPORT_EMAIL as string | undefined) ? (
+                        <a href={`mailto:${import.meta.env.VITE_SUPPORT_EMAIL}`} className="dept-email">
+                          {import.meta.env.VITE_SUPPORT_EMAIL}
+                        </a>
+                      ) : (
+                        <a href="#formBody" className="dept-email">Gửi yêu cầu đơn hàng</a>
+                      )}
                       <p className="dept-desc">Hỗ trợ đặt hàng, kiểm tra đơn, thanh toán</p>
                     </div>
                     <div className="dept-card">

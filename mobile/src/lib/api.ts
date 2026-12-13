@@ -5,7 +5,7 @@ import { BUNDLED_IMAGES } from './bundled-images';
  * The Sprouty API, from the app.
  *
  * The same endpoints the website uses (frontend/src/services/api.ts). Two
- * things differ because a phone is not a browser on sprouty.id.vn:
+ * things differ because a phone is not a browser on the web origin:
  *
  *  - Signing in returns a token, sent back as `Authorization: Bearer` with
  *    `X-Sprouty-Client: app` (backend/src/plugins/session.js). An API from
@@ -52,7 +52,7 @@ export function mediaUrl(value: string): string {
   if (at < 0) return value;
   const origin = value.slice(0, at);
   // Relative, or on the API host — anything else is somebody else's file.
-  if (origin && origin !== API_ORIGIN && origin !== 'https://api.sprouty.id.vn') return value;
+  if (origin && origin !== API_ORIGIN) return value;
   const path = value.slice(at);
   const kind = path.slice('/uploads/'.length).split(/[/?]/)[0];
   const pass = keys.media && !PUBLIC_KINDS.has(kind) && !/[?&]mt=/.test(path)

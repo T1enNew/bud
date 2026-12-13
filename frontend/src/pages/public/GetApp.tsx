@@ -21,7 +21,16 @@ interface Release {
   minAndroid?: string;
 }
 
-const PAGE_URL = 'https://sprouty.id.vn/tai-app';
+const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined)
+  || (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/$/, '');
+const PAGE_URL = SITE_URL ? `${SITE_URL}/tai-app` : '/tai-app';
+const SITE_HOST = (() => {
+  try {
+    return SITE_URL ? new URL(SITE_URL).host : 'trang web chính thức của Sprouty';
+  } catch {
+    return 'trang web chính thức của Sprouty';
+  }
+})();
 
 const FEATURES: Array<{ icon: IconName; title: string; text: string }> = [
   { icon: 'sprout', title: 'Chăm cây 3D mọi lúc', text: 'Tưới nước, bón phân và xem cây lớn ngay trên điện thoại của ba mẹ.' },
@@ -102,7 +111,7 @@ export default function GetApp() {
             {STEPS.map((step) => <li key={step}>{step}</li>)}
           </ol>
           <p className="getapp-note">
-            <SproutyIcon name="shield" size={16} /> Tệp APK do Sprouty ký và phát hành tại trang này. Chỉ tải Sprouty từ sprouty.id.vn.
+            <SproutyIcon name="shield" size={16} /> Tệp APK do Sprouty ký và phát hành tại trang này. Chỉ tải Sprouty từ {SITE_HOST}.
             Cần hỗ trợ? <Link to="/contact">Liên hệ Sprouty</Link>.
           </p>
         </div>

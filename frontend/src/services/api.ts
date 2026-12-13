@@ -4,8 +4,9 @@ import { normalizeMediaUrls } from './media-urls';
    All calls go through /api/v1/... (proxied by nginx)
    ═══════════════════════════════════════════ */
 
-// nginx proxies /api/v1/* to the backend container.
-export const API_BASE = '/api/v1';
+// Reverse proxy (Vite in dev, nginx in Docker, Vercel rewrites in prod) forwards
+// /api/v1/* to the backend so cookies stay same-origin. Can be overridden via VITE_API_BASE.
+export const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) || '/api/v1').replace(/\/$/, '');
 
 let _csrfToken = null;
 

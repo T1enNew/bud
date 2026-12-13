@@ -110,7 +110,9 @@ export async function downloadCertificate(h: HarvestRecord) {
   ctx.fillStyle = '#34513A'; ctx.font = `400 24px ${body}`;
   ctx.fillText(starReasons(h).join('  ·  '), W / 2, 650, W - 200);
   ctx.fillStyle = '#8CA591'; ctx.font = `400 22px ${body}`;
-  ctx.fillText(`Ngày ${dateVi(h.createdAt)}  ·  sprouty.id.vn`, W / 2, 740);
+  const siteLabel = (import.meta.env.VITE_SITE_LABEL as string | undefined)
+    || (typeof window !== 'undefined' && window.location.host ? window.location.host : 'Sprouty');
+  ctx.fillText(`Ngày ${dateVi(h.createdAt)}  ·  ${siteLabel}`, W / 2, 740);
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) return;

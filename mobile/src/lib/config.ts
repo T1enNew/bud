@@ -15,11 +15,11 @@ import Constants from 'expo-constants';
 const devHost = process.env.EXPO_PUBLIC_LOCAL === '1' ? Constants.expoConfig?.hostUri?.split(':')[0] : undefined;
 const LOCAL_ORIGIN = devHost ? `http://${devHost}:5173` : undefined;
 
-export const API_ORIGIN = (process.env.EXPO_PUBLIC_API_ORIGIN || LOCAL_ORIGIN || 'https://api.sprouty.id.vn').replace(/\/$/, '');
+export const API_ORIGIN = (process.env.EXPO_PUBLIC_API_ORIGIN || LOCAL_ORIGIN || 'https://sprouty-api.onrender.com').replace(/\/$/, '');
 export const API_BASE = `${API_ORIGIN}/api/v1`;
 
 /** The website, for shared links, help pages, the 3D plant and pictures not bundled in the app. The www address: the bare one only redirects to it. */
-export const WEB_ORIGIN = (process.env.EXPO_PUBLIC_WEB_ORIGIN || LOCAL_ORIGIN || 'https://www.sprouty.id.vn').replace(/\/$/, '');
+export const WEB_ORIGIN = (process.env.EXPO_PUBLIC_WEB_ORIGIN || LOCAL_ORIGIN || 'https://your-app.vercel.app').replace(/\/$/, '');
 
 /**
  * Google Play / App Store builds (`EXPO_PUBLIC_STORE=1`). VIP Garden is a

@@ -6,11 +6,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://api.sprouty.id.vn/api/:path*"
+      "destination": "https://sprouty-api.onrender.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://api.sprouty.id.vn/uploads/:path*"
+      "destination": "https://sprouty-api.onrender.com/uploads/:path*"
     },
     {
       "source": "/((?!assets/|api/|uploads/|downloads/).*)",

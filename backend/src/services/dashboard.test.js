@@ -1,4 +1,4 @@
-﻿import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dashboardPeriod, fillRevenueDays, percentageChange, vietnamDate } from './dashboard.js';
 
@@ -18,7 +18,15 @@ test('daily revenue fills gaps including the first and current day', () => {
   assert.equal(days[0].date, '2026-10-04');
   assert.equal(days[6].date, '2026-10-10');
   assert.equal(days.reduce((sum, d) => sum + d.revenue, 0), 150000);
-  assert.deepEqual(days[0], { date: '2026-10-04', revenue: 0, orders: 0 });
+  assert.deepEqual(days[0], {
+    date: '2026-10-04',
+    revenue: 0,
+    shopRevenue: 0,
+    vipRevenue: 0,
+    workshopRevenue: 0,
+    orders: 0,
+    workshopBookings: 0,
+  });
 });
 test('90-day report crosses year boundaries without losing dates', () => {
   const period = dashboardPeriod(90, new Date('2026-01-01T10:00:00Z'));

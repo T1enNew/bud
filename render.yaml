@@ -1,0 +1,64 @@
+# Render Blueprint — 1-click Backend + PostgreSQL deployment from your own GitHub repo.
+#
+# After deploying on Render:
+#   1. Copy your backend URL (e.g. https://sprouty-api.onrender.com)
+#   2. Run: node scripts/configure-deploy.mjs --api https://sprouty-api.onrender.com --web https://your-app.vercel.app
+#   3. Set ALLOWED_ORIGIN on Render to your Vercel URL (e.g. https://your-app.vercel.app)
+#   4. Push to main so Vercel redeploys with the updated vercel.json rewrites.
+#
+# Note: Free/Starter Render disks are ephemeral unless you attach a Persistent Disk
+# or configure S3/Cloudflare R2 (ASSET_STORAGE_PROVIDER=s3).
+
+databases:
+  - name: sprouty-db
+    plan: free
+    databaseName: sprouty
+    user: sprouty
+
+services:
+  - type: web
+    name: sprouty-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sprouty-db
+          property: connectionString
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: REDEEM_CODE_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ALLOWED_ORIGIN
+        value: https://your-app.vercel.app
+      - key: PUBLIC_ASSET_BASE_URL
+        value: /uploads
+      - key: ALLOW_FAKE_PAYMENTS
+        value: "true"
+      - key: ALLOW_DEMO_PAYMENTS_IN_PROD
+        value: "true"
+      - key: REQUIRE_SEPAY
+        value: "false"
+      - key: SEED_DEMO_USERS
+        value: "true"
+      - key: ADMIN_EMAIL
+        value: admin@sprouty.local
+      - key: ADMIN_INITIAL_PASSWORD
+        generateValue: true
+      - key: EMPLOYEE_EMAIL
+        value: employee@sprouty.local
+      - key: EMPLOYEE_INITIAL_PASSWORD
+        generateValue: true
+      - key: PLANT_TIME_SCALE
+        value: "1"
+      - key: PLANT_TZ_OFFSET
+        value: "7"
+      - key: PHYSICAL_CATEGORIES
+        value: kit

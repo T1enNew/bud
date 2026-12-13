@@ -35,12 +35,12 @@ docker compose exec -T backend grep -A1 'Chat error' src/routes/chat.js || echo 
 echo
 
 echo "=== 4. Health check ==="
-curl -s https://sprouty.id.vn/api/v1/health
+curl -s "${HEALTH_URL:-http://localhost:8080/api/v1/health}"
 echo
 echo
 
 echo ">>> Rebuild xong và đã chạy code mới nhất."
-echo ">>> Bây giờ mở https://sprouty.id.vn/pages/ai.html, gửi thử 1 tin nhắn chat,"
+echo ">>> Bây giờ mở trang /ai, gửi thử 1 tin nhắn chat,"
 echo ">>> rồi quay lại đây và nhấn Enter để xem log lỗi."
 read -p "Nhấn Enter sau khi đã gửi thử tin nhắn chat... " _
 

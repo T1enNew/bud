@@ -97,7 +97,7 @@ export default function Returns() {
               <ul>
                 <li>Trong vòng <strong>7 ngày</strong> kể từ khi thanh toán thành công</li>
                 <li>Mã kích hoạt <strong>chưa được sử dụng</strong></li>
-                <li>Đơn hàng mua trực tiếp trên sprouty.id.vn</li>
+                <li>Đơn hàng mua trực tiếp trên trang web chính thức của Sprouty</li>
               </ul>
 
               <h3>Hoàn tiền không giới hạn thời gian (lỗi từ chúng tôi):</h3>
@@ -124,7 +124,7 @@ export default function Returns() {
                 <li>Cây phát triển chậm hoặc héo <strong>do không chăm sóc</strong> — đây là cơ chế của trò chơi, không phải lỗi sản phẩm</li>
                 <li>Không hài lòng vì <strong>chưa đọc kỹ mô tả</strong> giống cây hoặc bản Tiêu chuẩn/Smart · IoT trước khi mua</li>
                 <li>Tài khoản bị <strong>khoá do vi phạm</strong> điều khoản sử dụng</li>
-                <li>Mã nhận được từ <strong>bên thứ ba</strong> hoặc tặng lại, không mua trực tiếp từ sprouty.id.vn</li>
+                <li>Mã nhận được từ <strong>bên thứ ba</strong> hoặc tặng lại, không mua trực tiếp từ Sprouty</li>
                 <li>Mã đã dùng để nhận <strong>ưu đãi workshop miễn phí</strong> và suất đó đã diễn ra</li>
               </ul>
               <div className="policy-card blue">

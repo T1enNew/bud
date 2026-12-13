@@ -121,8 +121,8 @@ test('changing email normalises it, revokes sessions, and rejects duplicates', a
   assert.equal((await request(db, 'PATCH', '/users/target', { email: 'taken@gmail.com' })).statusCode, 409);
   assert.equal(db.events.length, 0);
 
-  const ok = await request(db, 'PATCH', '/users/target', { name: 'Huỳnh Trọng Phước', email: ' Phuoc.Huynh@Gmail.com ' });
+  const ok = await request(db, 'PATCH', '/users/target', { name: 'Nguyễn Minh An', email: ' Minh.An@Example.com ' });
   assert.equal(ok.statusCode, 200);
-  assert.equal(ok.json().user.email, 'phuoc.huynh@gmail.com');
+  assert.equal(ok.json().user.email, 'minh.an@example.com');
   assert.deepEqual(db.events.map(e => e[0]), ['update', 'audit', 'sessions']);
 });

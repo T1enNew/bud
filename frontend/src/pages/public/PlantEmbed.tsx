@@ -26,7 +26,7 @@ declare global {
 }
 
 function fromQuery(): EmbedPlant {
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
   const num = (k: string, d: number) => (Number.isFinite(Number(q.get(k))) && q.get(k) !== null ? Number(q.get(k)) : d);
   return {
     stage: (q.get('stage') || 'seed') as PlantStageId,

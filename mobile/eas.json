@@ -1,0 +1,36 @@
+{
+  "cli": {
+    "version": ">= 12.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_ORIGIN": "https://bud-garden-api.onrender.com",
+        "EXPO_PUBLIC_WEB_ORIGIN": "https://bud-phi.vercel.app"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_ORIGIN": "https://bud-garden-api.onrender.com",
+        "EXPO_PUBLIC_WEB_ORIGIN": "https://bud-phi.vercel.app"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_ORIGIN": "https://bud-garden-api.onrender.com",
+        "EXPO_PUBLIC_WEB_ORIGIN": "https://bud-phi.vercel.app",
+        "EXPO_PUBLIC_STORE": "1"
+      }
+    }
+  }
+}

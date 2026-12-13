@@ -45,10 +45,33 @@ if (apiUrl) {
   new URL(apiUrl); // validate
   updateVercelJson('vercel.json', apiUrl);
   updateVercelJson('frontend/vercel.json', apiUrl);
+  const mobileConfigPath = resolve(root, 'mobile/src/lib/config.ts');
+  const mobileConfig = readFileSync(mobileConfigPath, 'utf8')
+    .replace(/export const API_ORIGIN = .*;/, `export const API_ORIGIN = (process.env.EXPO_PUBLIC_API_ORIGIN || LOCAL_ORIGIN || '${apiUrl}').replace(/\\/$/, '');`);
+  writeFileSync(mobileConfigPath, mobileConfig, 'utf8');
+  console.log(`Updated mobile/src/lib/config.ts API_ORIGIN -> ${apiUrl}`);
 }
 
 if (webUrl) {
   const parsedWeb = new URL(webUrl);
+  const mobileConfigPath = resolve(root, 'mobile/src/lib/config.ts');
+  const mobileConfig = readFileSync(mobileConfigPath, 'utf8')
+    .replace(/export const WEB_ORIGIN = .*;/, `export const WEB_ORIGIN = (process.env.EXPO_PUBLIC_WEB_ORIGIN || LOCAL_ORIGIN || '${parsedWeb.origin}').replace(/\\/$/, '');`);
+  writeFileSync(mobileConfigPath, mobileConfig, 'utf8');
+  console.log(`Updated mobile/src/lib/config.ts WEB_ORIGIN -> ${parsedWeb.origin}`);
+
+  const easPath = resolve(root, 'mobile/eas.json');
+  try {
+    const eas = JSON.parse(readFileSync(easPath, 'utf8'));
+    for (const profile of Object.values(eas.build || {})) {
+      if (profile && profile.env) {
+        if (apiUrl) profile.env.EXPO_PUBLIC_API_ORIGIN = apiUrl;
+        profile.env.EXPO_PUBLIC_WEB_ORIGIN = parsedWeb.origin;
+      }
+    }
+    writeFileSync(easPath, JSON.stringify(eas, null, 2) + '\n', 'utf8');
+    console.log(`Updated mobile/eas.json -> ${apiUrl || '(unchanged)'} / ${parsedWeb.origin}`);
+  } catch { /* optional */ }
   const routes = [
     { path: '/', freq: 'weekly', priority: '1.0' },
     { path: '/shop', freq: 'daily', priority: '0.9' },

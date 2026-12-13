@@ -3,7 +3,7 @@
     "name": "Bud",
     "slug": "bud",
     "scheme": "bud",
-    "version": "1.5.0",
+    "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -11,7 +11,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "vn.bud.app",
-      "buildNumber": "4",
+      "buildNumber": "1",
       "infoPlist": {
         "CFBundleDevelopmentRegion": "vi",
         "ITSAppUsesNonExemptEncryption": false
@@ -19,7 +19,7 @@
     },
     "android": {
       "package": "vn.bud.app",
-      "versionCode": 7,
+      "versionCode": 1,
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#FFFDF8",

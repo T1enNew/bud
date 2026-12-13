@@ -1,11 +1,10 @@
 /**
- * The app's icon, launch picture, notification icon and store pictures, drawn
- * from the website's brand files so there is one source of truth:
+ * Generates the Bud mobile app's icons, launch logo, notification icon,
+ * store graphics, and shared bud-mark.png directly from Bud's botanical SVG
+ * brand geometry (no external raster logo files required).
  *
- *   the green "S" mark   frontend/public/assets/images/bud-mark.png
- *   the wordmark         frontend/public/assets/images/logo.png
- *
- * Writes into assets/ (read by app.json) and store/. `npm run icons`.
+ * Writes into assets/, store/, and ../frontend/public/assets/images/bud-mark.png.
+ * Run: `npm run icons`
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -13,13 +12,46 @@ import sharp from 'sharp';
 
 const root = resolve(import.meta.dirname, '..');
 const brand = resolve(root, '../frontend/public/assets/images');
-const MARK = join(brand, 'bud-mark.png');
-const LOGO = join(brand, 'logo.png');
 
 const CREAM = '#FFFDF8';
 const CREAM_RGB = { r: 255, g: 253, b: 248, alpha: 1 };
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
-const GREEN = '#2E8447';
+const GREEN = '#236B3A';
+const LEAF = '#2E8447';
+const INK = '#1E4628';
+
+/** Clean botanical sprout mark SVG (no background — transparent). */
+function markSvg({ stroke = INK, leafFill = LEAF, leafOpacity = 1, smallLeafOpacity = 0.5 } = {}) {
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <path d="M32 50V26" fill="none" stroke="${stroke}" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M32 30c0-11 8.4-18 18.4-17-.4 10-6.8 17.4-18.4 17Z" fill="${leafFill}" fill-opacity="${leafOpacity}" stroke="${stroke}" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M32 36.5c0-8.4-6.4-14-14.4-13.2.4 7.6 5.2 13.6 14.4 13.2Z" fill="${leafFill}" fill-opacity="${smallLeafOpacity}" stroke="${stroke}" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M21 51c5-2.2 17-2.2 22 0" fill="none" stroke="${stroke}" stroke-width="3.8" stroke-linecap="round"/>
+</svg>`);
+}
+
+/** Monochrome white silhouette SVG for Android adaptive mono & notification icons. */
+function monoMarkSvg() {
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <path d="M32 50V26" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M32 30c0-11 8.4-18 18.4-17-.4 10-6.8 17.4-18.4 17Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M32 36.5c0-8.4-6.4-14-14.4-13.2.4 7.6 5.2 13.6 14.4 13.2Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M21 51c5-2.2 17-2.2 22 0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>`);
+}
+
+/** Botanical Bud wordmark SVG for splash screen & store graphic. */
+function logoSvg(width = 1000) {
+  const height = Math.round(width * 0.36);
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100" width="${width}" height="${height}">
+  <rect x="10" y="14" width="72" height="72" rx="22" fill="#EBF7EE"/>
+  <path d="M46 70V44" fill="none" stroke="${INK}" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M46 49c0-12 9.2-19.6 20-18.5-.4 11-7.4 19-20 18.5Z" fill="${LEAF}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M46 56c0-9.2-7-15.4-15.8-14.5.4 8.4 5.7 15 15.8 14.5Z" fill="${LEAF}" fill-opacity="0.48" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M35 71c5.2-2.2 16.8-2.2 22 0" fill="none" stroke="${INK}" stroke-width="4.2" stroke-linecap="round"/>
+  <text x="102" y="72" fill="${INK}" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" letter-spacing="-1">Bud</text>
+</svg>`);
+}
 
 async function save(path, buffer) {
   await mkdir(dirname(path), { recursive: true });
@@ -27,8 +59,8 @@ async function save(path, buffer) {
 }
 
 /** The mark `height` px tall, centred on a square of `size` px. */
-async function markOn(size, height, background = CLEAR) {
-  const mark = await sharp(MARK).resize({ height: Math.round(height) }).png().toBuffer();
+async function markOn(size, height, background = CLEAR, svg = markSvg()) {
+  const mark = await sharp(svg).resize({ height: Math.round(height) }).png().toBuffer();
   return sharp({ create: { width: size, height: size, channels: 4, background } })
     .composite([{ input: mark, gravity: 'center' }])
     .png()
@@ -40,41 +72,32 @@ async function opaque(buffer) {
   return sharp(buffer).flatten({ background: CREAM }).removeAlpha().png().toBuffer();
 }
 
-/** The mark as a white silhouette, for Android's monochrome and notification icons. */
-async function whiteMark(size, height) {
-  const shape = await sharp(MARK).resize({ height: Math.round(height) }).ensureAlpha().extractChannel('alpha').raw().toBuffer({ resolveWithObject: true });
-  const white = await sharp({ create: { width: shape.info.width, height: shape.info.height, channels: 3, background: '#FFFFFF' } })
-    .joinChannel(shape.data, { raw: { width: shape.info.width, height: shape.info.height, channels: 1 } })
-    .png()
-    .toBuffer();
-  return sharp({ create: { width: size, height: size, channels: 4, background: CLEAR } })
-    .composite([{ input: white, gravity: 'center' }])
-    .png()
-    .toBuffer();
-}
+// Shared Bud mark for web/mobile assistant badges.
+const budMark512 = await markOn(512, 390, CLEAR, markSvg({ stroke: GREEN, leafFill: LEAF, leafOpacity: 0.9, smallLeafOpacity: 0.45 }));
+await save(join(brand, 'bud-mark.png'), budMark512);
 
-// The home-screen icon: cream square, green S. iOS and Play both round it.
-await save(join(root, 'assets/icon.png'), await opaque(await markOn(1024, 600, CREAM_RGB)));
-// Android adaptive icon: only the middle ~66% is always visible, so the mark is smaller.
-await save(join(root, 'assets/adaptive-icon.png'), await markOn(1024, 470));
-await save(join(root, 'assets/adaptive-icon-mono.png'), await whiteMark(1024, 470));
-// Notification icon: Android draws it as a white silhouette, tinted green (app.json).
-await save(join(root, 'assets/notification-icon.png'), await whiteMark(96, 80));
-// Launch screen: the wordmark on cream (the background colour is in app.json).
-await save(join(root, 'assets/splash-logo.png'), await sharp(LOGO).resize({ width: 1000 }).png().toBuffer());
+// Home-screen icon: cream square, botanical Bud sprout.
+await save(join(root, 'assets/icon.png'), await opaque(await markOn(1024, 620, CREAM_RGB)));
+// Android adaptive icon: only the middle ~66% is always visible.
+await save(join(root, 'assets/adaptive-icon.png'), await markOn(1024, 480, CLEAR));
+await save(join(root, 'assets/adaptive-icon-mono.png'), await markOn(1024, 480, CLEAR, monoMarkSvg()));
+// Notification icon: white silhouette tinted green in app.json.
+await save(join(root, 'assets/notification-icon.png'), await markOn(96, 76, CLEAR, monoMarkSvg()));
+// Launch screen: Bud wordmark on cream.
+await save(join(root, 'assets/splash-logo.png'), await sharp(logoSvg(1000)).png().toBuffer());
 
-// Google Play and the App Store.
-await save(join(root, 'store/icon-512.png'), await opaque(await markOn(512, 300, CREAM_RGB)));
-await save(join(root, 'store/icon-1024.png'), await opaque(await markOn(1024, 600, CREAM_RGB)));
-const logo = await sharp(LOGO).resize({ width: 520 }).png().toBuffer();
+// Google Play and App Store assets.
+await save(join(root, 'store/icon-512.png'), await opaque(await markOn(512, 310, CREAM_RGB)));
+await save(join(root, 'store/icon-1024.png'), await opaque(await markOn(1024, 620, CREAM_RGB)));
+const logo = await sharp(logoSvg(560)).png().toBuffer();
 const line = Buffer.from(`<svg width="1024" height="500" xmlns="http://www.w3.org/2000/svg">
-  <text x="512" y="372" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="600" fill="${GREEN}">Gieo một hạt nhỏ · Nuôi cả tuổi thơ</text>
+  <text x="512" y="376" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="600" fill="${GREEN}">Gieo một hạt nhỏ · Nuôi cả tuổi thơ</text>
 </svg>`);
 const art = await Promise.all(['Bean', 'Tomato', 'SunFlower'].map((n) =>
   sharp(join(brand, `bud-icons/${n}.png`)).resize({ width: 120, height: 120, fit: 'contain', background: CLEAR }).png().toBuffer()));
 const feature = await sharp({ create: { width: 1024, height: 500, channels: 4, background: CREAM_RGB } })
   .composite([
-    { input: logo, top: 120, left: 252 },
+    { input: logo, top: 112, left: 232 },
     { input: line, top: 0, left: 0 },
     { input: art[0], top: 26, left: 40 },
     { input: art[1], top: 354, left: 864 },
@@ -84,4 +107,4 @@ const feature = await sharp({ create: { width: 1024, height: 500, channels: 4, b
   .toBuffer();
 await save(join(root, 'store/feature-graphic-1024x500.png'), await opaque(feature));
 
-console.log('assets/ and store/ written.');
+console.log('Bud assets/, store/, and frontend/public/assets/images/bud-mark.png written.');

@@ -3,3 +3,5 @@ Allow: /
 Disallow: /admin
 Disallow: /employee
 Disallow: /api/
+
+Sitemap: https://bud-phi.vercel.app/sitemap.xml

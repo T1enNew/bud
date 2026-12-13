@@ -37,7 +37,7 @@ services:
       - key: TRUST_PROXY
         value: "true"
       - key: ALLOWED_ORIGIN
-        value: https://your-app.vercel.app
+        value: https://bud-phi.vercel.app
       - key: PUBLIC_ASSET_BASE_URL
         value: /uploads
       - key: ALLOW_FAKE_PAYMENTS

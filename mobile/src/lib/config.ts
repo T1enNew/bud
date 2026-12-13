@@ -19,7 +19,7 @@ export const API_ORIGIN = (process.env.EXPO_PUBLIC_API_ORIGIN || LOCAL_ORIGIN ||
 export const API_BASE = `${API_ORIGIN}/api/v1`;
 
 /** The website, for shared links, help pages, the 3D plant and pictures not bundled in the app. The www address: the bare one only redirects to it. */
-export const WEB_ORIGIN = (process.env.EXPO_PUBLIC_WEB_ORIGIN || LOCAL_ORIGIN || 'https://your-app.vercel.app').replace(/\/$/, '');
+export const WEB_ORIGIN = (process.env.EXPO_PUBLIC_WEB_ORIGIN || LOCAL_ORIGIN || 'https://bud-phi.vercel.app').replace(/\/$/, '');
 
 /**
  * Google Play / App Store builds (`EXPO_PUBLIC_STORE=1`). VIP Garden is a

@@ -81,12 +81,67 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   '/pages/employee/products.html': '/employee/products',
 };
 
+const DEFAULT_TITLE = 'Bud — Gieo hạt thật, lưu kỷ niệm số cho gia đình';
+
+const ROUTE_TITLES: Array<[RegExp, string]> = [
+  [/^\/$/, DEFAULT_TITLE],
+  [/^\/shop$/, 'Cửa hàng — Bud'],
+  [/^\/shop\/[^/]+$/, 'Sản phẩm — Bud'],
+  [/^\/cart$/, 'Giỏ hàng — Bud'],
+  [/^\/checkout$/, 'Thanh toán — Bud'],
+  [/^\/payment$/, 'Thanh toán đơn hàng — Bud'],
+  [/^\/workshop$/, 'Workshop gia đình — Bud'],
+  [/^\/ai$/, 'Plant Buddy AI — Bud'],
+  [/^\/blog$/, 'Blog — Bud'],
+  [/^\/blog\/[^/]+$/, 'Bài viết — Bud'],
+  [/^\/about$/, 'Giới thiệu — Bud'],
+  [/^\/faq$/, 'Câu hỏi thường gặp — Bud'],
+  [/^\/contact$/, 'Liên hệ — Bud'],
+  [/^\/returns$/, 'Chính sách đổi trả — Bud'],
+  [/^\/privacy$/, 'Chính sách bảo mật — Bud'],
+  [/^\/vip$/, 'VIP Garden — Bud'],
+  [/^\/tai-app$/, 'Tải app Bud — Bud'],
+  [/^\/login$/, 'Đăng nhập — Bud'],
+  [/^\/register$/, 'Tạo tài khoản — Bud'],
+  [/^\/account$/, 'Đơn hàng của tôi — Bud'],
+  [/^\/profile$/, 'Thông tin tài khoản — Bud'],
+  [/^\/my-plants$/, 'Khu vườn của tôi — Bud'],
+  [/^\/plant\/[^/]+$/, 'Chăm cây — Bud'],
+  [/^\/my-workshops$/, 'Workshop của tôi — Bud'],
+  [/^\/tree$/, 'Cây Kỷ Niệm — Bud'],
+  [/^\/embed\/plant$/, 'Bud 3D'],
+  [/^\/admin\/users$/, 'Quản lý người dùng — Bud Admin'],
+  [/^\/admin\/orders$/, 'Quản lý đơn hàng — Bud Admin'],
+  [/^\/admin\/sales$/, 'Báo cáo bán hàng — Bud Admin'],
+  [/^\/admin\/workshops$/, 'Quản lý workshop — Bud Admin'],
+  [/^\/admin\/reviews$/, 'Quản lý đánh giá — Bud Admin'],
+  [/^\/admin\/redeem$/, 'Mã kích hoạt — Bud Admin'],
+  [/^\/admin\/blog$/, 'Quản lý blog — Bud Admin'],
+  [/^\/admin\/user-images$/, 'Ảnh cây người dùng — Bud Admin'],
+  [/^\/admin\/audit$/, 'Nhật ký hoạt động — Bud Admin'],
+  [/^\/admin\/products$/, 'Quản lý sản phẩm — Bud Admin'],
+  [/^\/admin(?:\/.*)?$/, 'Quản trị — Bud'],
+  [/^\/employee\/orders$/, 'Đơn hàng — Cổng nhân viên Bud'],
+  [/^\/employee\/workshops(?:\/.*)?$/, 'Workshop — Cổng nhân viên Bud'],
+  [/^\/employee\/products$/, 'Sản phẩm — Cổng nhân viên Bud'],
+  [/^\/employee(?:\/.*)?$/, 'Cổng nhân viên — Bud'],
+];
+
+function titleForPath(pathname: string): string {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  for (const [pattern, title] of ROUTE_TITLES) {
+    if (pattern.test(normalized)) return title;
+  }
+  return DEFAULT_TITLE;
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   // Block body on purpose: a concise arrow would return whatever scrollTo
   // returns, and React treats an effect's return value as the cleanup function.
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = titleForPath(pathname);
   }, [pathname]);
   return null;
 }

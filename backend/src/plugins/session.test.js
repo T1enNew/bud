@@ -5,28 +5,47 @@ import fastifyCookie from '@fastify/cookie';
 import { sessionPlugin } from './session.js';
 
 const DAY = 24 * 60 * 60 * 1000;
-const user = { id: 'user1', email: 'me@x.vn', name: 'Mai', role: 'customer', status: 'active', vipUntil: null, createdAt: new Date() };
+const users = new Map([
+  ['user1', { id: 'user1', email: 'me@x.vn', name: 'Mai', role: 'customer', status: 'active', vipUntil: null, createdAt: new Date() }],
+  ['user2', { id: 'user2', email: 'other@x.vn', name: 'An', role: 'customer', status: 'active', vipUntil: null, createdAt: new Date() }],
+]);
+const user = users.get('user1');
 
 function fakePrisma() {
   const sessions = new Map();
   let next = 0;
-  return {
+  const sessionModel = {
+    async create({ data }) {
+      const row = { id: `sess${String(++next).padStart(20, '0')}`, createdAt: new Date(), ...data };
+      sessions.set(row.id, row);
+      return row;
+    },
+    async findFirst({ where }) {
+      const row = sessions.get(where.id);
+      return row ? { ...row, user: users.get(row.userId) || user } : null;
+    },
+    async update({ where, data }) { Object.assign(sessions.get(where.id), data); },
+    async deleteMany({ where }) {
+      for (const [id, row] of sessions.entries()) {
+        const matchId = where?.id && row.id === where.id;
+        const matchUser = where?.userId && row.userId === where.userId;
+        const matchOr = Array.isArray(where?.OR)
+          && where.OR.some((c) => (c.id && row.id === c.id) || (c.userId && row.userId === c.userId));
+        if (matchId || matchUser || matchOr) sessions.delete(id);
+      }
+    },
+  };
+  const prisma = {
     sessions,
-    session: {
-      async create({ data }) {
-        const row = { id: `sess${String(++next).padStart(20, '0')}`, createdAt: new Date(), ...data };
-        sessions.set(row.id, row);
-        return row;
-      },
-      async findFirst({ where }) {
-        const row = sessions.get(where.id);
-        return row ? { ...row, user } : null;
-      },
-      async update({ where, data }) { Object.assign(sessions.get(where.id), data); },
-      async deleteMany({ where }) { sessions.delete(where.id); },
+    txCount: 0,
+    session: sessionModel,
+    async $transaction(fn) {
+      prisma.txCount += 1;
+      return fn({ session: sessionModel });
     },
     $executeRaw: async () => 0,
   };
+  return prisma;
 }
 
 async function build() {
@@ -35,7 +54,7 @@ async function build() {
   app.decorate('prisma', prisma);
   await app.register(fastifyCookie, { secret: 'test-secret' });
   await app.register(sessionPlugin);
-  app.post('/login', async (req, reply) => app.setSession(req, reply, user.id, { client: req.query.client }));
+  app.post('/login', async (req, reply) => app.setSession(req, reply, req.query.userId || user.id, { client: req.query.client }));
   app.get('/who', async (req) => ({ user: req.user?.id || null }));
   await app.ready();
   return { app, prisma };
@@ -117,5 +136,46 @@ test('an app session outlives the website idle timeout but not its own', async (
   const after61Days = await app.inject({ method: 'GET', url: '/who', headers: { authorization: `Bearer ${token}` } });
   assert.equal(after61Days.json().user, null);
   assert.equal(prisma.sessions.size, 0, 'the idle session is deleted');
+  await app.close();
+});
+
+test('single active session: signing in elsewhere revokes prior web and app sessions atomically', async () => {
+  const { app, prisma } = await build();
+  const webA = await app.inject({ method: 'POST', url: '/login' });
+  const cookieA = webA.cookies.find((c) => c.name === 'session_id');
+  assert.equal(prisma.sessions.size, 1);
+
+  // Second web sign-in for same user replaces first web session
+  const webB = await app.inject({ method: 'POST', url: '/login' });
+  const cookieB = webB.cookies.find((c) => c.name === 'session_id');
+  assert.equal(prisma.sessions.size, 1);
+  assert.equal(prisma.txCount, 2);
+
+  const whoA = await app.inject({ method: 'GET', url: '/who', cookies: { session_id: cookieA.value } });
+  assert.equal(whoA.json().user, null);
+  const whoB = await app.inject({ method: 'GET', url: '/who', cookies: { session_id: cookieB.value } });
+  assert.equal(whoB.json().user, user.id);
+
+  // Mobile app sign-in for same user replaces second web session
+  const { token } = (await app.inject({ method: 'POST', url: '/login?client=app' })).json();
+  assert.equal(prisma.sessions.size, 1);
+
+  const whoBAfter = await app.inject({ method: 'GET', url: '/who', cookies: { session_id: cookieB.value } });
+  assert.equal(whoBAfter.json().user, null);
+  const whoApp = await app.inject({ method: 'GET', url: '/who', headers: { authorization: `Bearer ${token}` } });
+  assert.equal(whoApp.json().user, user.id);
+  await app.close();
+});
+
+test('switching accounts on the same browser revokes the prior account cookie session too', async () => {
+  const { app, prisma } = await build();
+  const login1 = await app.inject({ method: 'POST', url: '/login?userId=user1' });
+  const cookie1 = login1.cookies.find((c) => c.name === 'session_id');
+  const login2 = await app.inject({ method: 'POST', url: '/login?userId=user2', cookies: { session_id: cookie1.value } });
+  const cookie2 = login2.cookies.find((c) => c.name === 'session_id');
+
+  assert.equal(prisma.sessions.size, 1);
+  assert.equal((await app.inject({ method: 'GET', url: '/who', cookies: { session_id: cookie1.value } })).json().user, null);
+  assert.equal((await app.inject({ method: 'GET', url: '/who', cookies: { session_id: cookie2.value } })).json().user, 'user2');
   await app.close();
 });

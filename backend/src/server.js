@@ -202,8 +202,9 @@ await app.register(fastifyRateLimit, {
   }),
 });
 
-// Health check
-app.get('/api/v1/health', async () => ({
+// Lightweight health check — no DB query, exempt from rate limiting so external
+// uptime/keep-alive monitors (UptimeRobot, cron-job.org) can ping safely.
+app.get('/api/v1/health', { config: { rateLimit: false } }, async () => ({
   status: 'ok',
   timestamp: new Date().toISOString(),
   env: process.env.NODE_ENV || 'development',

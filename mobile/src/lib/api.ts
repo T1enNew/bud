@@ -83,6 +83,12 @@ function withMedia<T>(value: T): T {
   return value;
 }
 
+const unauthorizedListeners = new Set<() => void>();
+export function onUnauthorized(listener: () => void) {
+  unauthorizedListeners.add(listener);
+  return () => { unauthorizedListeners.delete(listener); };
+}
+
 type Body = Record<string, unknown> | FormData | undefined;
 
 async function request<T = any>(path: string, method = 'GET', body?: Body, retried = false): Promise<T> {
@@ -139,6 +145,9 @@ async function request<T = any>(path: string, method = 'GET', body?: Body, retri
         keys.csrf = fresh.csrfToken;
         return request<T>(path, method, body, true);
       } catch { /* fall through to the original error */ }
+    }
+    if (res.status === 401 && !/^\/auth\/(login|register|logout)\b/.test(path)) {
+      unauthorizedListeners.forEach((fn) => fn());
     }
     throw new ApiError(message, res.status, data);
   }

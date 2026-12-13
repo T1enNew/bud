@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
-import { API, ApiError, session } from './api';
+import { API, ApiError, onUnauthorized, session } from './api';
 
 export interface User {
   id: string;
@@ -100,13 +100,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { live = false; };
   }, [forget, startSession]);
 
-  // Back in the foreground: the media pass may have lapsed while asleep.
+  // If another device signs into this account, the API revokes our session and
+  // responds with 401; drop local credentials immediately.
+  useEffect(() => onUnauthorized(() => {
+    if (user) void forget();
+  }), [user, forget]);
+
+  // Back in the foreground: verify the session is still active and renew media pass.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active' && user) void refreshMediaToken();
+      if (state !== 'active' || !user) return;
+      API.auth.me()
+        .then(({ user: me }) => {
+          if (!me) void forget();
+          else {
+            setUser(me);
+            void refreshMediaToken();
+          }
+        })
+        .catch(() => void refreshMediaToken());
     });
     return () => sub.remove();
-  }, [user, refreshMediaToken]);
+  }, [user, forget, refreshMediaToken]);
 
   const value = useMemo<AuthValue>(() => ({
     user,

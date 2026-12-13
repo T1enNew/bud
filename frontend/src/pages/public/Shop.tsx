@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useProducts } from '@/hooks/useProducts';
 import { useCart } from '@/contexts/CartContext';
 import { fetchSpeciesFilters, productFallbackImage, productImage } from '@/services/products';
+import { matchesAgeBand, matchesBadgeFilter, type AgeBand, type BadgeFilter } from '@/services/shop-filters';
 import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { PromoBanner } from '@/components/PromoBanner';
 import { Stars } from '@/components/reviews/Stars';
@@ -18,8 +19,7 @@ interface SpeciesFilter {
 }
 
 type Category = 'all' | 'kit' | 'book';
-type AgeBand = 'all' | '4-6' | '6-9' | '9-12';
-type Badge = 'all' | 'hot' | 'new' | 'sale';
+type Badge = BadgeFilter;
 type PricePreset = 'all' | 'u70' | '70-90' | 'o90';
 type Sort = '' | 'pa' | 'pd' | 'az' | 'pop' | 'rating';
 /** Each filter, so a count can leave its own group out (see `passes`). */
@@ -67,17 +67,8 @@ const STEPS: Array<{ icon: IconName; title: string; text: string }> = [
   { icon: 'album', title: 'Lưu kỷ niệm', text: 'Ảnh và video bé chăm cây mỗi ngày' },
 ];
 
-/** The age label is free text ("4–10 tuổi"), so a band matches if any of its
- *  years appears in the label. Same rule the old shop page used. */
-const AGE_YEARS: Record<Exclude<AgeBand, 'all'>, string[]> = {
-  '4-6': ['4', '5', '6'],
-  '6-9': ['6', '7', '8', '9'],
-  '9-12': ['9', '10', '11', '12'],
-};
-
 function matchesAge(product: Product, band: AgeBand) {
-  if (band === 'all') return true;
-  return AGE_YEARS[band].some((year) => product.age.includes(year));
+  return matchesAgeBand(product.age, band);
 }
 
 /** The price bounds as numbers; an empty or unreadable box is no bound. */
@@ -299,7 +290,7 @@ export default function Shop() {
   const passes = (p: Product, skip?: Group) => {
     if (skip !== 'category' && category !== 'all' && p.cat !== category) return false;
     if (skip !== 'species' && species !== 'all' && p.species?.key !== species) return false;
-    if (skip !== 'badge' && badge !== 'all' && p.badge !== badge) return false;
+    if (skip !== 'badge' && !matchesBadgeFilter(p, badge)) return false;
     if (skip !== 'age' && !matchesAge(p, age)) return false;
     if (skip !== 'price' && ((max !== Infinity && p.price > max) || (min > 0 && p.price < min))) return false;
     if (q) {
@@ -340,8 +331,8 @@ export default function Shop() {
 
   const anyFilter = activeTags.length > 0 || q !== '';
 
-  /** One panel, rendered twice: beside the grid and inside the sheet. */
-  const filterPanel = (
+  /** One panel, rendered in the sidebar or inside the mobile sheet with distinct field ids. */
+  const renderFilterPanel = (scope: 'sidebar' | 'sheet') => (
     <>
       {speciesOptions.length > 0 && (
         <fieldset className="sp-group">
@@ -399,10 +390,12 @@ export default function Shop() {
           })}
         </div>
         <div className="sp-range">
-          <label>
+          <label htmlFor={`shop-price-min-${scope}`}>
             <span>Từ</span>
             <span className="sp-money">
               <input
+                id={`shop-price-min-${scope}`}
+                name="priceMin"
                 type="text"
                 inputMode="numeric"
                 placeholder="0"
@@ -413,10 +406,12 @@ export default function Shop() {
               <i>đ</i>
             </span>
           </label>
-          <label>
+          <label htmlFor={`shop-price-max-${scope}`}>
             <span>Đến</span>
             <span className="sp-money">
               <input
+                id={`shop-price-max-${scope}`}
+                name="priceMax"
                 type="text"
                 inputMode="numeric"
                 placeholder="Tối đa"
@@ -436,7 +431,7 @@ export default function Shop() {
           {BADGES.map((b) => (
             <button key={b.value} type="button" aria-pressed={badge === b.value} className={`sp-chip${badge === b.value ? ' is-on' : ''}`} onClick={() => setBadge(b.value)}>
               {b.label}
-              {b.value !== 'all' && <em>{countIf('badge', (p) => p.badge === b.value)}</em>}
+              {b.value !== 'all' && <em>{countIf('badge', (p) => matchesBadgeFilter(p, b.value))}</em>}
             </button>
           ))}
         </div>
@@ -470,9 +465,11 @@ export default function Shop() {
             </nav>
             <h1>Chọn một hạt giống cho bé</h1>
             <p>Mỗi bộ kit có hạt giống thật để gieo ở nhà và một cây 3D trên Bud để bé chăm mỗi ngày.</p>
-            <label className="sp-search">
+            <label className="sp-search" htmlFor="shop-search">
               <BudIcon name="search" size={19} />
               <input
+                id="shop-search"
+                name="q"
                 type="search"
                 placeholder="Tìm tên cây, chủ đề, độ tuổi…"
                 aria-label="Tìm sản phẩm"
@@ -513,7 +510,7 @@ export default function Shop() {
                 </button>
               )}
             </div>
-            {filterPanel}
+            {renderFilterPanel('sidebar')}
           </aside>
 
           <div className="sp-main">
@@ -531,9 +528,9 @@ export default function Shop() {
                 Bộ lọc
                 {activeTags.length > 0 && <em>{activeTags.length}</em>}
               </button>
-              <label className="sp-sort">
+              <label className="sp-sort" htmlFor="shop-sort">
                 <span>Sắp xếp</span>
-                <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+                <select id="shop-sort" name="sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
                   {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                 </select>
               </label>
@@ -606,7 +603,7 @@ export default function Shop() {
                 <BudIcon name="close" size={18} />
               </button>
             </div>
-            <div className="sp-sheet-body">{filterPanel}</div>
+            <div className="sp-sheet-body">{renderFilterPanel('sheet')}</div>
             <div className="sp-sheet-foot">
               <button type="button" className="btn btn-ghost" onClick={clearFilters} disabled={activeTags.length === 0}>Xoá bộ lọc</button>
               <button type="button" className="btn btn-primary" onClick={() => setDrawerOpen(false)}>

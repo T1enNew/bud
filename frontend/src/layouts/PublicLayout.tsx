@@ -7,8 +7,9 @@ import { AiChatProvider } from '@/contexts/AiChatContext';
 
 export function PublicLayout() {
   const { ready, user } = useAuth();
-  if (!ready) return <div className="route-gate">Đang kiểm tra phiên đăng nhập…</div>;
-  const landing = user && roleLandingPath(user.role);
+  // Never block public pages while /auth/me resolves (especially during cold
+  // starts). Redirect staff once the background session check confirms them.
+  const landing = ready && user ? roleLandingPath(user.role) : null;
   if (landing) return <Navigate to={landing} replace />;
   // The provider wraps the outlet rather than sitting inside a page, so the
   // conversation survives moving from one page to the next.

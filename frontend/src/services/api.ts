@@ -9,6 +9,19 @@ import { normalizeMediaUrls } from './media-urls';
 export const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) || '/api/v1').replace(/\/$/, '');
 
 let _csrfToken = null;
+const _unauthorizedListeners = new Set<() => void>();
+
+/** Subscribe to unexpected 401 responses (e.g. session displaced by another login). */
+export function onUnauthorized(listener: () => void): () => void {
+  _unauthorizedListeners.add(listener);
+  return () => _unauthorizedListeners.delete(listener);
+}
+
+function _notifyUnauthorized(path: string) {
+  if (/^\/auth\/(login|register|logout)\b/.test(path)) return;
+  _csrfToken = null;
+  _unauthorizedListeners.forEach((fn) => fn());
+}
 
 function _showApiDownBanner() {
   if (document.getElementById('api-down-banner')) return;
@@ -83,6 +96,7 @@ async function _fetch(path: string, options: RequestInit = {}): Promise<any> {
   if (data === null) data = {};
 
   if (!res.ok) {
+    if (res.status === 401) _notifyUnauthorized(path);
     const err = new Error(data.message || `HTTP ${res.status}`) as ApiError;
     err.status = res.status;
     err.data = data;
@@ -119,6 +133,7 @@ export function uploadWithProgress(
         if (xhr.status === 403 && !retried) {
           return API.auth.getCsrf().catch(() => null).then(() => send(true)).then(resolve, reject);
         }
+        if (xhr.status === 401) _notifyUnauthorized(path);
         const err = new Error(data?.message || `Tải lên thất bại (HTTP ${xhr.status}).`) as ApiError;
         err.status = xhr.status;
         err.data = data;

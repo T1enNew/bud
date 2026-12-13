@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { API } from '@/services/api';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { API, onUnauthorized } from '@/services/api';
 import { showToast } from '@/services/toast';
 
 export interface User {
@@ -51,9 +51,24 @@ export function roleLandingPath(role: User['role']): string | null {
   return null;
 }
 
+const SESSION_RECHECK_COOLDOWN_MS = 5000;
+const SESSION_DISPLACED_MESSAGE = 'Tài khoản đã được đăng nhập ở thiết bị khác hoặc phiên đã hết hạn. Vui lòng đăng nhập lại.';
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
+  const userRef = useRef<User | null>(null);
+  const loggingOutRef = useRef(false);
+  const lastCheckRef = useRef(0);
+
+  userRef.current = user;
+
+  const handleSessionLost = useCallback(() => {
+    if (!userRef.current || loggingOutRef.current) return;
+    userRef.current = null;
+    setUser(null);
+    showToast(SESSION_DISPLACED_MESSAGE, 'error');
+  }, []);
 
   // Resolve the session cookie once, on mount.
   useEffect(() => {
@@ -67,12 +82,53 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!cancelled) setUser(null);
       })
       .finally(() => {
-        if (!cancelled) setReady(true);
+        if (!cancelled) {
+          lastCheckRef.current = Date.now();
+          setReady(true);
+        }
       });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  // Any 401 from an API request means the active session was invalidated (e.g.
+  // signed in on another device). Clear auth state immediately; ProtectedRoute
+  // will redirect protected pages to /login automatically.
+  useEffect(() => onUnauthorized(handleSessionLost), [handleSessionLost]);
+
+  // Re-verify the session when returning to this tab so a displaced login is
+  // noticed right away even before the user clicks an authenticated action.
+  useEffect(() => {
+    if (!user) return;
+    const recheck = () => {
+      if (document.visibilityState === 'hidden') return;
+      const now = Date.now();
+      if (now - lastCheckRef.current < SESSION_RECHECK_COOLDOWN_MS) return;
+      lastCheckRef.current = now;
+      API.auth
+        .me()
+        .then((data: any) => {
+          if (!data?.user) {
+            handleSessionLost();
+          } else {
+            setUser(data.user);
+          }
+        })
+        .catch(() => {
+          /* Transient network hiccup — keep local state until connectivity returns. */
+        });
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') recheck();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('focus', recheck);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('focus', recheck);
+    };
+  }, [user, handleSessionLost]);
 
   const value = useMemo<AuthValue>(
     () => ({
@@ -83,13 +139,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: user?.role === 'admin',
 
       async login(email, password) {
+        loggingOutRef.current = false;
         const data = await API.auth.login(email, password);
+        lastCheckRef.current = Date.now();
         setUser(data.user);
         return data.user as User;
       },
 
       async register(name, email, password) {
+        loggingOutRef.current = false;
         const data = await API.auth.register(name, email, password);
+        lastCheckRef.current = Date.now();
         setUser(data.user);
         return data.user as User;
       },
@@ -99,6 +159,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // API.auth.logout() retries once on 403 with a fresh CSRF token, so a
         // 403 reaching here means the server session is very likely still
         // alive — don't claim to have signed out.
+        loggingOutRef.current = true;
         let cleared = true;
         try {
           await API.auth.logout();
@@ -106,6 +167,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           if (err?.status !== 401) cleared = false;
         }
         if (!cleared) {
+          loggingOutRef.current = false;
           showToast('Đăng xuất thất bại — vui lòng thử lại. Phiên đăng nhập vẫn còn.', 'error');
           return;
         }
@@ -121,13 +183,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       async refreshUser() {
         try {
           const data = await API.auth.me();
-          setUser(data.user || null);
+          lastCheckRef.current = Date.now();
+          if (!data.user && userRef.current) {
+            handleSessionLost();
+          } else {
+            setUser(data.user || null);
+          }
         } catch {
           /* Keep what we have; a blip should not sign anyone out. */
         }
       },
     }),
-    [user, ready],
+    [user, ready, handleSessionLost],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

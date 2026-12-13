@@ -189,23 +189,31 @@ export const sessionPlugin = fp(async (fastify) => {
    * Creates a DB session. The website gets it as the session cookie; the app
    * (`client: 'app'`) gets it back as a token to send in the Authorization
    * header, with the app's longer lifetime and no cookie at all.
+   *
+   * Single active session per account: every existing session belonging to
+   * `userId` (web or mobile) — plus any stale session currently attached to
+   * this request — is revoked atomically inside the same transaction before
+   * creating the new session.
    */
   fastify.decorate('setSession', async (req, reply, userId, { client = 'web' } = {}) => {
     const existingSessionId = readSessionId(req);
-    if (existingSessionId && sessionIdPattern.test(existingSessionId)) {
-      await fastify.prisma.session.deleteMany({ where: { id: existingSessionId } }).catch(() => {});
-    }
+    const revokeWhere = existingSessionId && sessionIdPattern.test(existingSessionId)
+      ? { OR: [{ userId }, { id: existingSessionId }] }
+      : { userId };
 
     const app = client === 'app';
     const now = new Date();
     const csrfToken = randomBytes(32).toString('hex');
-    const session = await fastify.prisma.session.create({
-      data: {
-        userId,
-        expiresAt: new Date(now.getTime() + (app ? APP_SESSION_ABSOLUTE_TIMEOUT_MS : SESSION_ABSOLUTE_TIMEOUT_MS)),
-        lastSeenAt: now,
-        data: app ? { csrfToken, client: 'app' } : { csrfToken },
-      },
+    const session = await fastify.prisma.$transaction(async (tx) => {
+      await tx.session.deleteMany({ where: revokeWhere });
+      return tx.session.create({
+        data: {
+          userId,
+          expiresAt: new Date(now.getTime() + (app ? APP_SESSION_ABSOLUTE_TIMEOUT_MS : SESSION_ABSOLUTE_TIMEOUT_MS)),
+          lastSeenAt: now,
+          data: app ? { csrfToken, client: 'app' } : { csrfToken },
+        },
+      });
     });
 
     if (app) return { csrfToken, token: fastify.signCookie(session.id) };

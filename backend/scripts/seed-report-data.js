@@ -10,7 +10,7 @@
  *     plus two orders cancelled before payment;
  *   - 20 of those customers buy VIP Garden (13 monthly, 7 yearly plans);
  *   - a review on every one of the 34 orders (one per product in the basket),
- *     from five stars to two, most answered by Sprouty;
+ *     from five stars to two, most answered by Bud;
  *   - a workshop on Saturday 14/11/2026, 15:00–17:00: 21 children booked by
  *     14 families, 20 came, one family cancelled, one seat paid for by the
  *     "mua 3 tặng 1" reward, and eight parents' reviews.
@@ -30,7 +30,7 @@
  *
  * Sample customers sign in with a Gmail-style address and the demo password
  * (DEMO_PASSWORD, default 123456). The demo customers already in the database
- * (customer accounts on @sprouty.local) move to a Gmail-style address too;
+ * (customer accounts on @bud.local) move to a Gmail-style address too;
  * --undo gives them their old one back. Nothing here sends email.
  *
  * Refuses to run in production, because it replaces the orders the sales
@@ -63,7 +63,7 @@ const NOW = new Date();
 
 /** A stable id for a row this script owns: same label, same id, every run. */
 function rid(label) {
-  const hex = createHash('sha256').update(`sprouty-report:${label}`).digest('hex');
+  const hex = createHash('sha256').update(`bud-report:${label}`).digest('hex');
   return PREFIX + BigInt(`0x${hex}`).toString(36).slice(0, 21);
 }
 const mine = { startsWith: PREFIX };
@@ -91,7 +91,7 @@ const KITS = {
   tomato: 'Cà Chua Đỏ',
 };
 
-const KIT_PHOTOS = ['/assets/images/sprouty-icons/StandardVariant.png', '/assets/images/sprouty-icons/SmartVariant.png'];
+const KIT_PHOTOS = ['/assets/images/bud-icons/StandardVariant.png', '/assets/images/bud-icons/SmartVariant.png'];
 
 /** Adjusted catalog prices for the 6 base kits (89k–119k accessible tier). */
 const BASE_KIT_PRICES = {
@@ -114,7 +114,7 @@ const NEW_PRODUCTS = {
   },
   mystery: {
     name: 'Hạt Mầm Bí Ẩn',
-    description: 'Một gói hạt giấu tên lấy từ các loại cây của Sprouty: bé gieo, chăm và tự đoán xem đó là cây gì khi lá thật xuất hiện. Kèm thẻ gợi ý để cả nhà cùng đoán.',
+    description: 'Một gói hạt giấu tên lấy từ các loại cây của Bud: bé gieo, chăm và tự đoán xem đó là cây gì khi lá thật xuất hiện. Kèm thẻ gợi ý để cả nhà cùng đoán.',
     price: 89000, oldPrice: null, kit: true, speciesKey: null, plantLabel: 'Cây bí ẩn',
     ageRange: '4–10 tuổi', collection: 'Bộ khởi đầu', emoji: '🌱', badge: null, bgColor: '#FEF5EA',
     images: [KIT_PHOTOS[1], KIT_PHOTOS[0]],
@@ -230,16 +230,16 @@ const REVIEWS = {
   '9:mystery': [5, ['Bé rất thích', 'Đáng tiền'], 'Giá dưới 90k mà đủ chậu, đất nén, cọ màu và mã kích hoạt cây 3D. Bé rất háo hức chờ đoán xem là cây gì.', 3, { reply: true }],
 };
 
-/** Sprouty's answers, by how the review went. */
+/** Bud's answers, by how the review went. */
 const REPLIES = {
   good: [
-    'Cảm ơn anh/chị đã dành thời gian đánh giá! Sprouty rất vui khi bé thích bạn cây của mình. Chúc bé và cây cùng lớn thật khoẻ nhé!',
-    'Cảm ơn gia đình mình đã tin chọn Sprouty! Hẹn gặp bé ở những mùa cây tiếp theo nhé.',
-    'Sprouty cảm ơn anh/chị nhiều! Bé chăm cây giỏi quá, nhớ chụp ảnh cây lưu vào Album Cây Kỷ Niệm nha.',
+    'Cảm ơn anh/chị đã dành thời gian đánh giá! Bud rất vui khi bé thích bạn cây của mình. Chúc bé và cây cùng lớn thật khoẻ nhé!',
+    'Cảm ơn gia đình mình đã tin chọn Bud! Hẹn gặp bé ở những mùa cây tiếp theo nhé.',
+    'Bud cảm ơn anh/chị nhiều! Bé chăm cây giỏi quá, nhớ chụp ảnh cây lưu vào Album Cây Kỷ Niệm nha.',
   ],
-  mid: 'Cảm ơn anh/chị đã góp ý! Sprouty ghi nhận và sẽ cải thiện để lần sau bé có trải nghiệm tốt hơn. Nếu cần hỗ trợ thêm, anh/chị cứ nhắn cho Sprouty nhé.',
-  bad: 'Sprouty thành thật xin lỗi vì trải nghiệm chưa tốt. Bộ phận chăm sóc khách hàng đã liên hệ và gửi bù viên đất nén cho anh/chị. Mong bé vẫn có một mùa cây vui!',
-  late: 'Sprouty xin lỗi vì đơn đến trễ hơn hẹn. Sprouty đã làm việc lại với đơn vị vận chuyển để những đơn sau đúng hẹn hơn. Cảm ơn anh/chị đã thông cảm!',
+  mid: 'Cảm ơn anh/chị đã góp ý! Bud ghi nhận và sẽ cải thiện để lần sau bé có trải nghiệm tốt hơn. Nếu cần hỗ trợ thêm, anh/chị cứ nhắn cho Bud nhé.',
+  bad: 'Bud thành thật xin lỗi vì trải nghiệm chưa tốt. Bộ phận chăm sóc khách hàng đã liên hệ và gửi bù viên đất nén cho anh/chị. Mong bé vẫn có một mùa cây vui!',
+  late: 'Bud xin lỗi vì đơn đến trễ hơn hẹn. Bud đã làm việc lại với đơn vị vận chuyển để những đơn sau đúng hẹn hơn. Cảm ơn anh/chị đã thông cảm!',
 };
 
 // ── The workshop ─────────────────────────────────────────────────────────
@@ -572,7 +572,7 @@ async function create() {
   const emails = {};
   for (const [key, [slug]] of Object.entries(CUSTOMERS)) emails[key] = await freeGmail(slug, taken);
   const demo = await prisma.user.findMany({
-    where: { role: 'customer', email: { endsWith: '@sprouty.local' }, NOT: { id: mine } },
+    where: { role: 'customer', email: { endsWith: '@bud.local' }, NOT: { id: mine } },
     orderBy: { createdAt: 'asc' },
     select: { id: true, name: true, email: true },
   });

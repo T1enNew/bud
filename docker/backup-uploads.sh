@@ -7,7 +7,7 @@
 
 set -euo pipefail
 
-BACKUP_DIR="${1:-/root/backups/sprouty-uploads}"
+BACKUP_DIR="${1:-/root/backups/bud-uploads}"
 KEEP_DAYS="${2:-14}"
 
 VOLUME_NAME="$(docker volume ls --filter name=backend_uploads --format '{{.Name}}' | head -n1)"

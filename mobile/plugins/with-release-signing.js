@@ -1,5 +1,5 @@
 /**
- * Signs release builds with Sprouty's own key.
+ * Signs release builds with Bud's own key.
  *
  * The android/ folder is generated (`npx expo prebuild`), so the signing
  * setup cannot be written into it by hand — it would be lost on the next
@@ -12,34 +12,34 @@ const { withAppBuildGradle } = require('expo/config-plugins');
 
 const LOAD_KEYSTORE = `
 // Added by plugins/with-release-signing.js
-def sproutyKeystore = new Properties()
-def sproutyKeystoreFile = rootProject.file('../keystore.properties')
-if (sproutyKeystoreFile.exists()) {
-    sproutyKeystoreFile.withInputStream { sproutyKeystore.load(it) }
+def budKeystore = new Properties()
+def budKeystoreFile = rootProject.file('../keystore.properties')
+if (budKeystoreFile.exists()) {
+    budKeystoreFile.withInputStream { budKeystore.load(it) }
 }
 `;
 
 const RELEASE_SIGNING = `signingConfigs {
         release {
-            if (sproutyKeystoreFile.exists()) {
-                storeFile rootProject.file('../' + sproutyKeystore['storeFile'])
-                storePassword sproutyKeystore['storePassword']
-                keyAlias sproutyKeystore['keyAlias']
-                keyPassword sproutyKeystore['keyPassword']
+            if (budKeystoreFile.exists()) {
+                storeFile rootProject.file('../' + budKeystore['storeFile'])
+                storePassword budKeystore['storePassword']
+                keyAlias budKeystore['keyAlias']
+                keyPassword budKeystore['keyPassword']
             }
         }`;
 
 module.exports = function withReleaseSigning(config) {
   return withAppBuildGradle(config, (mod) => {
     let gradle = mod.modResults.contents;
-    if (gradle.includes('sproutyKeystore')) return mod;
+    if (gradle.includes('budKeystore')) return mod;
 
     gradle = gradle.replace(/\nandroid\s*\{/, `${LOAD_KEYSTORE}\nandroid {`);
     gradle = gradle.replace(/signingConfigs\s*\{/, RELEASE_SIGNING);
     // The template signs release with the debug key; use ours when present.
     gradle = gradle.replace(
       /(buildTypes\s*\{[\s\S]*?release\s*\{[\s\S]*?)signingConfig signingConfigs\.debug/,
-      '$1signingConfig sproutyKeystoreFile.exists() ? signingConfigs.release : signingConfigs.debug',
+      '$1signingConfig budKeystoreFile.exists() ? signingConfigs.release : signingConfigs.debug',
     );
     mod.modResults.contents = gradle;
     return mod;

@@ -5,7 +5,7 @@ import { WorkshopRegisterModal } from '@/components/WorkshopRegisterModal';
 import { FAQS, LB_IMAGES } from '@/data/workshop';
 import { API } from '@/services/api';
 import { formatPrice } from '@/types/product';
-import { SproutyIcon, type IconName as SproutyIconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName as BudIconName } from '@/components/icons/BudIcon';
 import { formatWorkshopLocation, formatWorkshopWhen, type PublicWorkshop } from '@/types/workshop';
 import { useAuth } from '@/contexts/AuthContext';
 import { LoginRequiredDialog, type LoginGate } from '@/components/LoginRequiredDialog';
@@ -16,10 +16,10 @@ import type { RatingSummary } from '@/types/review';
 import './Workshop.css';
 
 /** What happens in a session, in the order it happens. */
-const STEPS: Array<{ icon: SproutyIconName; title: string; text: string }> = [
+const STEPS: Array<{ icon: BudIconName; title: string; text: string }> = [
   { icon: 'sparkle', title: 'Vẽ chậu', text: 'Bé tự trang trí chậu cây của riêng mình với màu vẽ an toàn.' },
   { icon: 'seed', title: 'Gieo hạt thật', text: 'Cô hướng dẫn trộn đất, gieo hạt và tưới nước lần đầu.' },
-  { icon: 'sprout', title: 'Kích hoạt Plant Buddy', text: 'Cây được “sinh ra” trên Sprouty để bé chăm tiếp ở nhà.' },
+  { icon: 'sprout', title: 'Kích hoạt Plant Buddy', text: 'Cây được “sinh ra” trên Bud để bé chăm tiếp ở nhà.' },
   { icon: 'pot', title: 'Mang cây về nhà', text: 'Bé mang chậu đã gieo hạt về, kèm chứng nhận và ảnh kỷ niệm.' },
 ];
 
@@ -33,7 +33,7 @@ const INCLUDED = [
 ];
 
 /** How booking actually works now: online, paid by QR, checked in by ticket. */
-const HOW: Array<{ icon: SproutyIconName; title: string; text: string }> = [
+const HOW: Array<{ icon: BudIconName; title: string; text: string }> = [
   { icon: 'ticket', title: 'Chọn buổi và số bé', text: 'Đăng ký cho một hoặc nhiều bé trong cùng một lần.' },
   { icon: 'check', title: 'Thanh toán bằng QR', text: 'Chuyển khoản là xác nhận ngay — hoặc dùng vé miễn phí nếu bạn có.' },
   { icon: 'camera', title: 'Đưa bé đến với vé QR', text: 'Vé nằm trong “Workshop của tôi”; nhân viên quét vé khi bé tới.' },
@@ -116,7 +116,7 @@ export default function Workshop() {
   // top of the banner photo and were hard to read against it; they are a
   // solid strip under the banner now, with the price taken from the real
   // schedule instead of a hard-coded "150K".
-  const FACTS: Array<{ icon: SproutyIconName; value: string; label: string }> = [
+  const FACTS: Array<{ icon: BudIconName; value: string; label: string }> = [
     { icon: 'heart', value: '8–12 bé', label: 'nhóm nhỏ mỗi buổi' },
     { icon: 'clock', value: '2–3 giờ', label: 'mỗi buổi học' },
     { icon: 'sprout', value: '4–12 tuổi', label: 'độ tuổi phù hợp' },
@@ -135,7 +135,7 @@ export default function Workshop() {
               <Link to="/">Trang chủ</Link> › Workshop
             </div>
             <span className="ws-kicker">
-              <SproutyIcon name="pot" size={15} /> Học trực tiếp · TP. Hồ Chí Minh
+              <BudIcon name="pot" size={15} /> Học trực tiếp · TP. Hồ Chí Minh
             </span>
             <h1>
               Workshop trồng cây
@@ -148,7 +148,7 @@ export default function Workshop() {
             <div className="ws-hero-actions">
               <a href="#lich" className="btn btn-white btn-lg">
                 Xem lịch & đăng ký
-                <SproutyIcon name="arrow-right" size={18} />
+                <BudIcon name="arrow-right" size={18} />
               </a>
               <a href="#buoi-hoc" className="btn btn-white-ol btn-lg">
                 Một buổi gồm gì?
@@ -171,16 +171,16 @@ export default function Workshop() {
               <strong className="ws-next-title">{next.title}</strong>
               <ul>
                 <li>
-                  <SproutyIcon name="clock" size={16} /> {formatWorkshopWhen(next)}
+                  <BudIcon name="clock" size={16} /> {formatWorkshopWhen(next)}
                 </li>
                 <li>
-                  <SproutyIcon name="pot" size={16} />
+                  <BudIcon name="pot" size={16} />
                   <a className="ws-map-link" href={mapsLink(placeOf(next))} target="_blank" rel="noopener noreferrer">
                     {formatWorkshopLocation(next)}
                   </a>
                 </li>
                 <li className={next.isFull ? 'is-full' : next.seatsLeft <= 3 ? 'is-low' : ''}>
-                  <SproutyIcon name="heart" size={16} />{' '}
+                  <BudIcon name="heart" size={16} />{' '}
                   {next.isFull ? 'Đã kín chỗ' : `Còn ${next.seatsLeft}/${next.capacity} chỗ`}
                 </li>
               </ul>
@@ -204,7 +204,7 @@ export default function Workshop() {
           {FACTS.map((f) => (
             <li key={f.label}>
               <span className="ws-fact-icon">
-                <SproutyIcon name={f.icon} size={22} />
+                <BudIcon name={f.icon} size={22} />
               </span>
               <span>
                 <strong>{f.value}</strong>
@@ -255,7 +255,7 @@ export default function Workshop() {
                       <img src={w.imageUrl} alt={w.title} loading="lazy" />
                     ) : (
                       <div className="schedule-photo-empty">
-                        <SproutyIcon name="ticket" size={30} />
+                        <BudIcon name="ticket" size={30} />
                       </div>
                     )}
                     {!w.isFull && w.seatsLeft <= 3 && <span className="schedule-flag">Sắp hết chỗ</span>}
@@ -271,25 +271,25 @@ export default function Workshop() {
                     <dl className="schedule-facts">
                       <div>
                         <dt>
-                          <SproutyIcon name="clock" size={16} /> Thời gian
+                          <BudIcon name="clock" size={16} /> Thời gian
                         </dt>
                         <dd>{formatWorkshopWhen(w)}</dd>
                       </div>
                       <div>
                         <dt>
-                          <SproutyIcon name="pot" size={16} /> Địa điểm
+                          <BudIcon name="pot" size={16} /> Địa điểm
                         </dt>
                         <dd>
                           {formatWorkshopLocation(w)}
                           <a className="ws-map-link is-small" href={mapsLink(placeOf(w))} target="_blank" rel="noopener noreferrer">
-                            <SproutyIcon name="pin" size={13} /> Xem bản đồ
+                            <BudIcon name="pin" size={13} /> Xem bản đồ
                           </a>
                         </dd>
                       </div>
                       {w.ageRange && (
                         <div>
                           <dt>
-                            <SproutyIcon name="heart" size={16} /> Phù hợp
+                            <BudIcon name="heart" size={16} /> Phù hợp
                           </dt>
                           <dd>{w.ageRange}</dd>
                         </div>
@@ -326,7 +326,7 @@ export default function Workshop() {
                       </span>
                       <button className="btn btn-primary" disabled={w.isFull} onClick={() => startBooking(w)}>
                         {w.isFull ? 'Hết chỗ' : 'Đăng ký cho bé'}
-                        {!w.isFull && <SproutyIcon name="arrow-right" size={17} />}
+                        {!w.isFull && <BudIcon name="arrow-right" size={17} />}
                       </button>
                     </div>
                   </div>
@@ -399,7 +399,7 @@ export default function Workshop() {
               {STEPS.map((s, i) => (
                 <li key={s.title}>
                   <span className="ws-step-icon">
-                    <SproutyIcon name={s.icon} size={22} />
+                    <BudIcon name={s.icon} size={22} />
                     <em>{i + 1}</em>
                   </span>
                   <div>
@@ -412,7 +412,7 @@ export default function Workshop() {
 
             <div className="ws-included">
               <h3>
-                <SproutyIcon name="gift" size={20} /> Đã gồm trong học phí
+                <BudIcon name="gift" size={20} /> Đã gồm trong học phí
               </h3>
               <ul>
                 {INCLUDED.map((item) => (
@@ -433,11 +433,11 @@ export default function Workshop() {
         <div className="container">
           <div className="ws-head">
             <div>
-              <span className="label">Không khí Sprouty</span>
+              <span className="label">Không khí Bud</span>
               <h2>Workshop diễn ra thế này</h2>
             </div>
             <button type="button" className="btn btn-outline" onClick={() => setLightbox(0)}>
-              <SproutyIcon name="camera" size={17} /> Xem tất cả {LB_IMAGES.length} ảnh
+              <BudIcon name="camera" size={17} /> Xem tất cả {LB_IMAGES.length} ảnh
             </button>
           </div>
 
@@ -476,7 +476,7 @@ export default function Workshop() {
               <li key={h.title}>
                 <span className="ws-how-n">{i + 1}</span>
                 <span className="ws-how-icon">
-                  <SproutyIcon name={h.icon} size={22} />
+                  <BudIcon name={h.icon} size={22} />
                 </span>
                 <strong>{h.title}</strong>
                 <p>{h.text}</p>
@@ -486,11 +486,11 @@ export default function Workshop() {
           <div className="ws-how-foot">
             <a href="#lich" className="btn btn-primary btn-lg">
               Chọn buổi ngay
-              <SproutyIcon name="arrow-right" size={18} />
+              <BudIcon name="arrow-right" size={18} />
             </a>
             <span>
               Cần tư vấn hoặc muốn tổ chức workshop riêng cho trường lớp?{' '}
-              <Link to="/contact">Gửi yêu cầu cho Sprouty</Link>
+              <Link to="/contact">Gửi yêu cầu cho Bud</Link>
             </span>
           </div>
         </div>

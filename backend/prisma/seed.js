@@ -50,11 +50,11 @@ const PRODUCTS = [
   { id: 5, name: "Gói VIP 1 tháng", emoji: "🌙", collection: "Vườn Vàng", category: "membership", membershipDays: 30, ageRange: "Gia đình", price: 20000, oldPrice: null, smartPriceDelta: null, badge: null, bgColor: "#FEFCE8",
     description: "Mở khóa chế độ ban đêm, hiệu ứng theo mùa, Plant Buddies hiếm và AI recap hàng tháng cho Cây Kỷ Niệm.",
     includes: ["Night Mode", "Seasonal effects", "Rare Plant Buddies", "Monthly AI recap", "Ưu tiên hỗ trợ"],
-    images: ["/assets/images/sprouty-icons/VIPGardenMonthly.png"], status: "published" },
+    images: ["/assets/images/bud-icons/VIPGardenMonthly.png"], status: "published" },
   { id: 6, name: "Gói VIP 1 năm", emoji: "✨", collection: "Vườn Vàng", category: "membership", membershipDays: 365, ageRange: "Gia đình", price: 180000, oldPrice: 240000, smartPriceDelta: null, badge: "sale", bgColor: "#FEF3C7",
     description: "Gói VIP hằng năm cho gia đình muốn lưu giữ trọn vẹn hành trình cây lớn lên cùng bé.",
     includes: ["Tất cả quyền lợi VIP Monthly", "Tiết kiệm 25%", "Golden Memory Tree", "Ưu tiên tính năng mới"],
-    images: ["/assets/images/sprouty-icons/VIPGardenAnnual.png"], status: "published" },
+    images: ["/assets/images/bud-icons/VIPGardenAnnual.png"], status: "published" },
 ];
 
 // These are the sessions the public workshop page used to hardcode in
@@ -65,7 +65,7 @@ const VENUE = 'Thành Phố Hồ Chí Minh';
 const WORKSHOPS = [
   {
     title: 'Vẽ Chậu & Gieo Hạt Đầu Tiên',
-    description: 'Bé trang trí chậu, gieo hạt thật và tạo chiếc lá kỷ niệm đầu tiên trên Sprouty.',
+    description: 'Bé trang trí chậu, gieo hạt thật và tạo chiếc lá kỷ niệm đầu tiên trên Bud.',
     imageUrl: '/assets/images/workshop/register/register-basic.png',
     dateTime: new Date('2026-11-21T09:00:00+07:00'),
     endTime: new Date('2026-11-21T11:30:00+07:00'),
@@ -129,7 +129,7 @@ async function main() {
 
   // Seed admin/employee demo users only when explicitly enabled (never in production by default)
   if (process.env.SEED_DEMO_USERS === 'true') {
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@sprouty.local';
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@bud.local';
     const adminPassword = process.env.ADMIN_INITIAL_PASSWORD;
     if (!adminPassword) {
       console.error('❌ ADMIN_INITIAL_PASSWORD env var is required when SEED_DEMO_USERS=true');
@@ -139,10 +139,10 @@ async function main() {
     await prisma.user.upsert({
       where: { email: adminEmail },
       update: {},
-      create: { email: adminEmail, passwordHash: adminHash, name: 'Sprouty Admin', role: 'admin' },
+      create: { email: adminEmail, passwordHash: adminHash, name: 'Bud Admin', role: 'admin' },
     });
 
-    const empEmail = process.env.EMPLOYEE_EMAIL || 'employee@sprouty.local';
+    const empEmail = process.env.EMPLOYEE_EMAIL || 'employee@bud.local';
     const empPassword = process.env.EMPLOYEE_INITIAL_PASSWORD;
     if (!empPassword) {
       console.error('❌ EMPLOYEE_INITIAL_PASSWORD env var is required when SEED_DEMO_USERS=true');
@@ -152,7 +152,7 @@ async function main() {
     await prisma.user.upsert({
       where: { email: empEmail },
       update: {},
-      create: { email: empEmail, passwordHash: empHash, name: 'Sprouty Employee', role: 'employee' },
+      create: { email: empEmail, passwordHash: empHash, name: 'Bud Employee', role: 'employee' },
     });
     console.log('✅ Demo users seeded');
   } else {
@@ -168,6 +168,16 @@ async function main() {
       update: {},
       create: product,
     });
+  }
+  // Normalize any legacy icon directory paths on pre-existing databases.
+  const existingProducts = await prisma.product.findMany({ select: { id: true, images: true } });
+  for (const p of existingProducts) {
+    if (Array.isArray(p.images) && p.images.some((u) => typeof u === 'string' && u.includes('/bud-icons/') === false && u.includes('-icons/'))) {
+      await prisma.product.update({
+        where: { id: p.id },
+        data: { images: p.images.map((u) => (typeof u === 'string' ? u.replace(/\/assets\/images\/[^/]+-icons\//g, '/assets/images/bud-icons/') : u)) },
+      });
+    }
   }
   console.log(`✅ Seeded ${PRODUCTS.length} products`);
 

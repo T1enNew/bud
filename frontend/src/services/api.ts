@@ -1,6 +1,6 @@
 import { normalizeMediaUrls } from './media-urls';
 /* ═══════════════════════════════════════════
-   SPROUTY api.js — Backend API Client
+   BUD api.js — Backend API Client
    All calls go through /api/v1/... (proxied by nginx)
    ═══════════════════════════════════════════ */
 

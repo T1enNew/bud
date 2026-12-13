@@ -1,4 +1,4 @@
-# Hướng dẫn tự chạy & triển khai Sprouty dưới quyền sở hữu của bạn
+# Hướng dẫn tự chạy & triển khai Bud dưới quyền sở hữu của bạn
 
 Tài liệu này tóm tắt toàn bộ cách chạy local và triển khai độc lập (không còn phụ thuộc vào server, domain hay tài khoản của repo cũ).
 
@@ -18,7 +18,7 @@ docker compose -f docker-compose.local.yml up -d --build
 Sau khi container khỏe mạnh:
 - **Web (Frontend + API qua Nginx)**: `http://localhost:8080`
 - **Backend API trực tiếp**: `http://localhost:3000/api/v1/health`
-- **PostgreSQL**: `localhost:5432` (`user: sprouty`, `db: sprouty`)
+- **PostgreSQL**: `localhost:5432` (`user: bud`, `db: bud`)
 
 ### Cách B — Chạy Postgres bằng Docker + code nóng BE/FE bằng Node
 
@@ -49,10 +49,10 @@ Khi `.env` có `ALLOW_FAKE_PAYMENTS=true` (ở local `NODE_ENV=development`), tr
 ### Bước 1: Deploy Backend + PostgreSQL lên Render
 1. Vào [Render](https://render.com) → **New → Blueprint** → chọn repo GitHub của bạn (`T1enNew/bud`).
 2. Render tự đọc [`render.yaml`](../render.yaml) và tạo:
-   - Database PostgreSQL `sprouty-db`
-   - Web Service Docker `sprouty-api` (tự chạy `prisma migrate deploy && node prisma/seed.js && node src/server.js`)
+   - Database PostgreSQL `bud-db`
+   - Web Service Docker `bud-api` (tự chạy `prisma migrate deploy && node prisma/seed.js && node src/server.js`)
 3. Sau khi deploy xong, kiểm tra `https://<tên-service-của-bạn>.onrender.com/api/v1/health` trả về `{"status":"ok",...}`.
-4. Vào Render → **Environment** của `sprouty-api` để xem mật khẩu admin/employee tự sinh (hoặc đổi lại `ADMIN_EMAIL`, `ADMIN_INITIAL_PASSWORD` theo ý bạn).
+4. Vào Render → **Environment** của `bud-api` để xem mật khẩu admin/employee tự sinh (hoặc đổi lại `ADMIN_EMAIL`, `ADMIN_INITIAL_PASSWORD` theo ý bạn).
 
 > **Lưu ý về file upload trên Render Free**: ổ đĩa local trên Render Free sẽ reset khi redeploy. Để lưu ảnh album / video bền vững, bạn tạo bucket miễn phí trên **Cloudflare R2** rồi điền nhóm biến `ASSET_STORAGE_PROVIDER=s3` và `S3_*` trên Render.
 
@@ -70,7 +70,7 @@ Khi `.env` có `ALLOW_FAKE_PAYMENTS=true` (ở local `NODE_ENV=development`), tr
    git push origin main
    ```
 3. Vào [Vercel](https://vercel.com) → **Add New Project** → Import repo `T1enNew/bud` (giữ Root Directory là gốc repo, Vercel tự đọc `vercel.json`).
-4. Quay lại Render → cập nhật `ALLOWED_ORIGIN` thành đúng domain Vercel của bạn (vd. `https://my-sprouty.vercel.app`).
+4. Quay lại Render → cập nhật `ALLOWED_ORIGIN` thành đúng domain Vercel của bạn (vd. `https://my-bud.vercel.app`).
 
 ---
 

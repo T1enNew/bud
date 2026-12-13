@@ -1,6 +1,6 @@
 /**
  * The public face of a set of reviews: the score, how it splits by stars,
- * filters, and the reviews themselves with their photos and Sprouty's reply,
+ * filters, and the reviews themselves with their photos and Bud's reply,
  * a page at a time.
  *
  * Shared by the product page (one kit's reviews) and the workshop page (every
@@ -9,7 +9,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { Pager } from '@/components/Pager';
 import { Stars } from './Stars';
 import { reviewDate, type PublicReview, type RatingSummary } from '@/types/review';
@@ -125,7 +125,7 @@ export function ReviewsPanel<R extends PublicReview>({
           <span className="rv-score-of">/5</span>
           <Stars value={summary?.average || 0} size={20} />
           <em>{count ? `${count} đánh giá` : 'Chưa có đánh giá'}</em>
-          {count > 0 && <span className="rv-score-rec"><SproutyIcon name="heart" size={14} /> {summary!.recommendPercent}% {satisfiedLabel}</span>}
+          {count > 0 && <span className="rv-score-rec"><BudIcon name="heart" size={14} /> {summary!.recommendPercent}% {satisfiedLabel}</span>}
         </div>
 
         <div className="rv-bars" aria-label="Số đánh giá theo số sao">
@@ -141,7 +141,7 @@ export function ReviewsPanel<R extends PublicReview>({
                 disabled={!n}
                 aria-label={`${star} sao: ${n} đánh giá`}
               >
-                <span className="rv-bar-label">{star} <SproutyIcon name="star" size={12} /></span>
+                <span className="rv-bar-label">{star} <BudIcon name="star" size={12} /></span>
                 <i><b style={{ width: `${pct}%` }} /></i>
                 <span className="rv-bar-count">{n}</span>
               </button>
@@ -188,7 +188,7 @@ export function ReviewsPanel<R extends PublicReview>({
       )}
       {state === 'ready' && reviews.length === 0 && (
         <div className="rv-empty">
-          <SproutyIcon name="star" size={26} />
+          <BudIcon name="star" size={26} />
           <b>{count ? 'Không có đánh giá phù hợp bộ lọc' : emptyTitle}</b>
           <span>{count ? 'Thử bỏ bộ lọc để xem tất cả.' : emptyHint}</span>
         </div>
@@ -202,7 +202,7 @@ export function ReviewsPanel<R extends PublicReview>({
                 <span className="rv-avatar" aria-hidden="true">{r.initial}</span>
                 <span className="rv-item-who">
                   <b>{r.author}</b>
-                  <span className="rv-verified"><SproutyIcon name="check" size={12} /> {verifiedLabel}</span>
+                  <span className="rv-verified"><BudIcon name="check" size={12} /> {verifiedLabel}</span>
                 </span>
                 <span className="rv-item-date">{reviewDate(r.createdAt)}{r.edited ? ' · đã sửa' : ''}</span>
               </header>
@@ -223,7 +223,7 @@ export function ReviewsPanel<R extends PublicReview>({
               )}
               {r.reply && (
                 <div className="rv-reply">
-                  <b><SproutyIcon name="sprout" size={14} /> Phản hồi từ Sprouty</b>
+                  <b><BudIcon name="sprout" size={14} /> Phản hồi từ Bud</b>
                   <p>{r.reply.content}</p>
                 </div>
               )}
@@ -239,7 +239,7 @@ export function ReviewsPanel<R extends PublicReview>({
       {lightbox && (
         <div className="rv-lightbox" role="dialog" aria-modal="true" aria-label="Ảnh đánh giá" onClick={() => setLightbox(null)}>
           <img src={lightbox.images[lightbox.index]} alt="" onClick={(e) => e.stopPropagation()} />
-          <button type="button" className="rv-icon-btn rv-lightbox-x" onClick={() => setLightbox(null)} aria-label="Đóng"><SproutyIcon name="close" size={18} /></button>
+          <button type="button" className="rv-icon-btn rv-lightbox-x" onClick={() => setLightbox(null)} aria-label="Đóng"><BudIcon name="close" size={18} /></button>
           {lightbox.images.length > 1 && (
             <div className="rv-lightbox-nav" onClick={(e) => e.stopPropagation()}>
               {lightbox.images.map((url, i) => (

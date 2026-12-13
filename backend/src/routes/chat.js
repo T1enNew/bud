@@ -2,7 +2,7 @@ import { chatProducts } from '../services/chat-products.js';
 import { z } from 'zod';
 import { reserveAi } from '../services/benefits.js';
 import { requireCustomer, requireCsrf } from '../middleware/rbac.js';
-import { callAi, classifyAiError, SPROUTY_SYSTEM, missingProviderKey, supportsImages } from '../services/ai.js';
+import { callAi, classifyAiError, BUD_SYSTEM, missingProviderKey, supportsImages } from '../services/ai.js';
 import { advance, plantDetailDto, plantPromptContext } from '../services/plants.js';
 
 const chatSchema = z.object({
@@ -87,7 +87,7 @@ export default async function chatRoute(fastify) {
       }
     }
 
-    const enrichedSystem = SPROUTY_SYSTEM + whoLine + contextText + plantText;
+    const enrichedSystem = BUD_SYSTEM + whoLine + contextText + plantText;
 
     const releaseAi = await reserveAi(fastify.prisma, req.user.id);
     try {

@@ -29,7 +29,7 @@ export default function Settings() {
   }, []);
 
   async function denied() {
-    toast('Điện thoại đang chặn thông báo của Sprouty. Mở Cài đặt để cho phép nhé.', 'error');
+    toast('Điện thoại đang chặn thông báo của Bud. Mở Cài đặt để cho phép nhé.', 'error');
     setTimeout(() => Linking.openSettings().catch(() => {}), 1200);
   }
 
@@ -39,7 +39,7 @@ export default function Settings() {
       const ok = await setCareReminder(on, careAt, plantName);
       if (on && !ok) { await denied(); return; }
       setSettings(await readReminders());
-      if (on) toast(`Sprouty sẽ nhắc bé chăm cây lúc ${careAt} mỗi ngày.`, 'success');
+      if (on) toast(`Bud sẽ nhắc bé chăm cây lúc ${careAt} mỗi ngày.`, 'success');
     } finally {
       setBusy(false);
     }
@@ -64,7 +64,7 @@ export default function Settings() {
   if (!remindersAvailable()) {
     return (
       <Screen title="Lời nhắc" back="/me">
-        <Empty icon="bell" title="Chưa dùng được lời nhắc" text="Bản Expo Go này chưa hỗ trợ thông báo. Cài app Sprouty bản chính thức để nhận lời nhắc." />
+        <Empty icon="bell" title="Chưa dùng được lời nhắc" text="Bản Expo Go này chưa hỗ trợ thông báo. Cài app Bud bản chính thức để nhận lời nhắc." />
       </Screen>
     );
   }

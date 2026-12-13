@@ -1,4 +1,4 @@
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import './CheckoutSteps.css';
 
 // The last is the checkout done, not the order: a kit still has to arrive.
@@ -27,7 +27,7 @@ export function CheckoutSteps({
         const action = i < current ? onStep?.[i] : undefined;
         const body = (
           <>
-            <span className="ck-dot">{i < current ? <SproutyIcon name="check" size={14} /> : i + 1}</span>
+            <span className="ck-dot">{i < current ? <BudIcon name="check" size={14} /> : i + 1}</span>
             <span className="ck-label">{label}</span>
           </>
         );

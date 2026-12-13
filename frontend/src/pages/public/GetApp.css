@@ -1,4 +1,4 @@
-/* "Tải app Sprouty" — the download page for the mobile app. */
+/* "Tải app Bud" — the download page for the mobile app. */
 
 .getapp-hero { background: var(--primary-100); border-bottom: 1.5px solid var(--parchment-2); padding: 48px 0 40px; }
 .getapp-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }

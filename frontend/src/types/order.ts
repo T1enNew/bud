@@ -84,7 +84,7 @@ export const DELIVERED_BY_VN: Record<string, string> = {
 };
 
 /** The carriers staff pick from when sending a parcel. */
-export const CARRIERS = ['Giao Hàng Nhanh', 'Giao Hàng Tiết Kiệm', 'Viettel Post', 'J&T Express', 'Ninja Van', 'VNPost', 'Sprouty tự giao'];
+export const CARRIERS = ['Giao Hàng Nhanh', 'Giao Hàng Tiết Kiệm', 'Viettel Post', 'J&T Express', 'Ninja Van', 'VNPost', 'Bud tự giao'];
 
 export const ORDER_STATUS_VN: Record<OrderStatus, string> = {
   // Waiting on the customer's transfer, not on anyone confirming anything.

@@ -5,13 +5,13 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: sprouty
-      POSTGRES_USER: sprouty
+      POSTGRES_DB: bud
+      POSTGRES_USER: bud
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sprouty -d sprouty"]
+      test: ["CMD-SHELL", "pg_isready -U bud -d bud"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -22,7 +22,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://sprouty:${POSTGRES_PASSWORD_URLENC}@postgres:5432/sprouty?schema=public
+      DATABASE_URL: postgresql://bud:${POSTGRES_PASSWORD_URLENC}@postgres:5432/bud?schema=public
       NODE_ENV: ${NODE_ENV:-production}
     expose:
       - "3000"

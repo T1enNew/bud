@@ -20,7 +20,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { roleLandingPath, useAuth } from '@/contexts/AuthContext';
 import { showToast } from '@/services/toast';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudLogo } from '@/components/BudLogo';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { PlantArt } from '@/components/PlantArt';
 import './Auth.css';
 
@@ -63,7 +64,7 @@ export default function Auth({ mode }: { mode: Mode }) {
 
   // Where a guarded page asked us to return to. Only same-site paths are
   // honoured: `?next=https://evil.example` would otherwise turn this form into
-  // an open redirect that borrows Sprouty's domain to look trustworthy.
+  // an open redirect that borrows Bud's domain to look trustworthy.
   const rawNext = searchParams.get('next') || '';
   const next = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '';
 
@@ -126,8 +127,8 @@ export default function Auth({ mode }: { mode: Mode }) {
       {/* Brand side. Hidden on phones, where it would push the form below the
           fold for no benefit. */}
       <aside className="auth-aside">
-        <Link to="/" className="auth-logo">
-          <img src="/assets/images/logo.png" alt="Sprouty" />
+        <Link to="/" className="auth-logo" aria-label="Bud — trang chủ">
+          <BudLogo variant="light" height={38} />
         </Link>
 
         <div className="auth-aside-inner">
@@ -146,7 +147,7 @@ export default function Auth({ mode }: { mode: Mode }) {
           <ul>
             {pitch.lines.map((line) => (
               <li key={line}>
-                <SproutyIcon name="check" size={18} />
+                <BudIcon name="check" size={18} />
                 {line}
               </li>
             ))}
@@ -159,12 +160,12 @@ export default function Auth({ mode }: { mode: Mode }) {
       {/* Form side */}
       <main className="auth-main">
         <div className="auth-card">
-          <Link to="/" className="auth-card-logo">
-            <img src="/assets/images/logo.png" alt="Sprouty" />
+          <Link to="/" className="auth-card-logo" aria-label="Bud — trang chủ">
+            <BudLogo variant="light" height={36} />
           </Link>
 
           <Link to="/" className="auth-back">
-            <SproutyIcon name="arrow-right" size={16} />
+            <BudIcon name="arrow-right" size={16} />
             Về trang chủ
           </Link>
 
@@ -173,7 +174,7 @@ export default function Auth({ mode }: { mode: Mode }) {
             <p>
               {mode === 'login'
                 ? 'Đăng nhập để vào vườn và xem đơn hàng của bạn.'
-                : 'Tham gia Sprouty — bắt đầu vườn kỷ niệm của bé.'}
+                : 'Tham gia Bud — bắt đầu vườn kỷ niệm của bé.'}
             </p>
           </div>
 
@@ -254,7 +255,7 @@ export default function Auth({ mode }: { mode: Mode }) {
 
             {error && (
               <p className="auth-error" role="alert">
-                <SproutyIcon name="warning" size={17} />
+                <BudIcon name="warning" size={17} />
                 {error}
               </p>
             )}
@@ -267,7 +268,7 @@ export default function Auth({ mode }: { mode: Mode }) {
                 : mode === 'login'
                   ? 'Đăng nhập'
                   : 'Tạo tài khoản'}
-              {!busy && <SproutyIcon name="arrow-right" size={19} />}
+              {!busy && <BudIcon name="arrow-right" size={19} />}
             </button>
           </form>
 

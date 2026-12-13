@@ -14,7 +14,7 @@ import type { Order } from '@/lib/types';
 import { useLoad } from '@/lib/use-load';
 import { colors, fonts, radius, surface } from '@/theme';
 
-const cartArt = imageSource('/assets/images/sprouty-icons/Cart.png') as number;
+const cartArt = imageSource('/assets/images/bud-icons/Cart.png') as number;
 
 /** Why paying here is safe, in three short tags. */
 const ASSURANCES: Array<{ icon: IconName; text: string }> = [

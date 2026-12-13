@@ -1,11 +1,11 @@
 /**
- * Sprouty's icon set.
+ * Bud's icon set.
  *
  * Drawn for children, not for a dashboard: thick rounded strokes, chunky
  * shapes, and a soft accent fill behind the line so each one reads as a
  * crayon drawing rather than a thin utility glyph. The strokes are deliberately
  * a little off-square — a perfectly symmetrical leaf looks machine-made next
- * to the hand-drawn Sprouty mascots in /assets/images/sprouty-icons.
+ * to the hand-drawn Bud mascots in /assets/images/bud-icons.
  *
  * Two colours, both inherited:
  *   `color`          → the outline, so an icon matches the text beside it
@@ -636,7 +636,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   ),
 };
 
-export function SproutyIcon({ name, size = 24, accent, className, title }: Props) {
+export function BudIcon({ name, size = 24, accent, className, title }: Props) {
   const node = PATHS[name] ?? PATHS.leaf;
   return (
     <svg

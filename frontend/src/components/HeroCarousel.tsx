@@ -47,7 +47,7 @@ function FloatCard({ product, className }: { product: Product | undefined; class
           product.em
         ) : (
           <img
-            src={`/assets/images/sprouty-icons/${product.name}.png`}
+            src={`/assets/images/bud-icons/${product.name}.png`}
             alt=""
             style={{ objectFit: 'contain', padding: 4 }}
             onError={() => setIconFailed(true)}

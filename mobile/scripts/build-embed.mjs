@@ -21,7 +21,7 @@ if (!existsSync(viteEntry)) {
 }
 
 const { build } = await import(pathToFileURL(viteEntry).href);
-const out = mkdtempSync(join(tmpdir(), 'sprouty-embed-'));
+const out = mkdtempSync(join(tmpdir(), 'bud-embed-'));
 try {
   await build({
     configFile: join(frontend, 'vite.config.ts'),
@@ -35,7 +35,7 @@ try {
       copyPublicDir: false,
       sourcemap: false,
       cssCodeSplit: false,
-      lib: { entry: join(frontend, 'src/embed-main.tsx'), formats: ['iife'], name: 'SproutyPlant3D', fileName: () => 'plant3d.js' },
+      lib: { entry: join(frontend, 'src/embed-main.tsx'), formats: ['iife'], name: 'BudPlant3D', fileName: () => 'plant3d.js' },
     },
   });
 

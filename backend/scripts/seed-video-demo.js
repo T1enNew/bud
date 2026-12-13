@@ -48,18 +48,18 @@ const now = new Date();
 const ago = (ms) => new Date(now.getTime() - ms);
 
 const CUSTOMERS = {
-  maianh: { email: 'maianh@sprouty.local', name: 'Nguyễn Mai Anh', phone: '0912345601', address: '12 Nguyễn Huệ, Phường Sài Gòn, TP Hồ Chí Minh', scene: 'Khách mới — mua kit ngay trên video' },
-  quocbao: { email: 'quocbao@sprouty.local', name: 'Trần Quốc Bảo', phone: '0912345602', address: '45 Lê Lợi, Phường Bến Thành, TP Hồ Chí Minh', scene: 'Khách VIP — vườn có cây ở đủ 8 giai đoạn' },
-  thutrang: { email: 'thutrang@sprouty.local', name: 'Lê Thu Trang', phone: '0912345603', address: '88 Võ Văn Tần, Phường Xuân Hoà, TP Hồ Chí Minh', scene: 'Đơn Hướng Dương chờ nhân viên gửi' },
-  ducminh: { email: 'ducminh@sprouty.local', name: 'Phạm Đức Minh', phone: '0912345604', address: '21 Phan Xích Long, Phường Cầu Kiệu, TP Hồ Chí Minh', scene: 'Đơn Cà Rốt chờ gửi · vé workshop chưa trả tiền' },
-  lanphuong: { email: 'lanphuong@sprouty.local', name: 'Võ Lan Phương', phone: '0912345605', address: '9 Hoàng Diệu, Phường Khánh Hội, TP Hồ Chí Minh', scene: 'Đơn Đậu Leo Xanh đang giao — bấm "Đã nhận được hàng"' },
+  maianh: { email: 'maianh@bud.local', name: 'Nguyễn Mai Anh', phone: '0912345601', address: '12 Nguyễn Huệ, Phường Sài Gòn, TP Hồ Chí Minh', scene: 'Khách mới — mua kit ngay trên video' },
+  quocbao: { email: 'quocbao@bud.local', name: 'Trần Quốc Bảo', phone: '0912345602', address: '45 Lê Lợi, Phường Bến Thành, TP Hồ Chí Minh', scene: 'Khách VIP — vườn có cây ở đủ 8 giai đoạn' },
+  thutrang: { email: 'thutrang@bud.local', name: 'Lê Thu Trang', phone: '0912345603', address: '88 Võ Văn Tần, Phường Xuân Hoà, TP Hồ Chí Minh', scene: 'Đơn Hướng Dương chờ nhân viên gửi' },
+  ducminh: { email: 'ducminh@bud.local', name: 'Phạm Đức Minh', phone: '0912345604', address: '21 Phan Xích Long, Phường Cầu Kiệu, TP Hồ Chí Minh', scene: 'Đơn Cà Rốt chờ gửi · vé workshop chưa trả tiền' },
+  lanphuong: { email: 'lanphuong@bud.local', name: 'Võ Lan Phương', phone: '0912345605', address: '9 Hoàng Diệu, Phường Khánh Hội, TP Hồ Chí Minh', scene: 'Đơn Đậu Leo Xanh đang giao — bấm "Đã nhận được hàng"' },
 };
 
 const EMPLOYEES = [
-  { email: 'staff1@sprouty.local', name: 'Nhân viên 1' },
-  { email: 'staff2@sprouty.local', name: 'Nhân viên 2' },
-  { email: 'staff3@sprouty.local', name: 'Nhân viên 3' },
-  { email: 'staff4@sprouty.local', name: 'Nhân viên 4' },
+  { email: 'staff1@bud.local', name: 'Nhân viên 1' },
+  { email: 'staff2@bud.local', name: 'Nhân viên 2' },
+  { email: 'staff3@bud.local', name: 'Nhân viên 3' },
+  { email: 'staff4@bud.local', name: 'Nhân viên 4' },
 ];
 
 /** Test products that should not be on camera. */

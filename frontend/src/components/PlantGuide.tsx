@@ -13,10 +13,10 @@
  */
 
 import { useEffect, useState } from 'react';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import './PlantGuide.css';
 
-const SEEN_KEY = 'sprouty.plant-guide.seen';
+const SEEN_KEY = 'bud.plant-guide.seen';
 
 interface Step {
   icon: IconName;
@@ -38,7 +38,7 @@ const STEPS: Step[] = [
   {
     icon: 'water',
     accent: 'var(--accent-orange)',
-    title: 'Làm việc Sprouty gợi ý',
+    title: 'Làm việc Bud gợi ý',
     body: 'Ô màu cam ở trên cùng luôn chỉ cho bé việc cần làm tiếp theo. Bấm nút là xong — không cần đoán.',
     takeaway: 'Không biết làm gì? Cứ bấm ô màu cam.',
   },
@@ -105,7 +105,7 @@ export function PlantGuide({ open, onClose }: { open: boolean; onClose: () => vo
 
         <div className="guide-art" style={{ ['--guide-accent' as string]: step.accent }}>
           <span className="guide-art-ring" />
-          <SproutyIcon name={step.icon} size={56} />
+          <BudIcon name={step.icon} size={56} />
         </div>
 
         <span className="guide-count">
@@ -115,7 +115,7 @@ export function PlantGuide({ open, onClose }: { open: boolean; onClose: () => vo
         <p>{step.body}</p>
 
         <div className="guide-takeaway" style={{ ['--guide-accent' as string]: step.accent }}>
-          <SproutyIcon name="sparkle" size={18} />
+          <BudIcon name="sparkle" size={18} />
           <strong>{step.takeaway}</strong>
         </div>
 
@@ -143,7 +143,7 @@ export function PlantGuide({ open, onClose }: { open: boolean; onClose: () => vo
             onClick={() => (last ? onClose() : setIndex((i) => i + 1))}
           >
             {last ? 'Bắt đầu chăm cây!' : 'Tiếp theo'}
-            <SproutyIcon name={last ? 'sprout' : 'arrow-right'} size={19} />
+            <BudIcon name={last ? 'sprout' : 'arrow-right'} size={19} />
           </button>
         </div>
       </div>

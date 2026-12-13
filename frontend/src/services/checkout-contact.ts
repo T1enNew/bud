@@ -9,7 +9,7 @@ export interface RememberedContact {
   address: string;
 }
 
-const key = (userId?: string | number) => `sprouty.checkout.contact.${userId ?? 'guest'}`;
+const key = (userId?: string | number) => `bud.checkout.contact.${userId ?? 'guest'}`;
 
 export function readRememberedContact(userId?: string | number): RememberedContact | null {
   try {

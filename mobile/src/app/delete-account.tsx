@@ -11,7 +11,7 @@ import { colors } from '@/theme';
 
 const GONE = [
   'Khu vườn, các cây và album kỷ niệm của bé',
-  'Trò chuyện với Sprouty AI, đánh giá đã viết',
+  'Trò chuyện với Bud AI, đánh giá đã viết',
   'Tên, email và mật khẩu đăng nhập',
 ];
 
@@ -51,7 +51,7 @@ export default function DeleteAccount() {
         <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: colors.badSoft, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="trash" size={32} color={colors.bad} />
         </View>
-        <H style={{ textAlign: 'center' }}>Xoá tài khoản Sprouty?</H>
+        <H style={{ textAlign: 'center' }}>Xoá tài khoản Bud?</H>
         <T muted style={{ textAlign: 'center' }}>Việc này không hoàn tác được. Những thứ sau sẽ bị xoá vĩnh viễn:</T>
       </View>
       <Card tone="danger">

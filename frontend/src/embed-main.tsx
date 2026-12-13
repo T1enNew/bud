@@ -13,7 +13,7 @@ import PlantEmbed from '@/pages/public/PlantEmbed';
  */
 if (new URLSearchParams(location.search).has('thumbs')) {
   const tell = (message: string) => window.ReactNativeWebView?.postMessage(message);
-  (window as unknown as { __sproutyThumb: (id: string, props: Parameters<typeof thumbnail>[0]) => void }).__sproutyThumb = (id, props) => {
+  (window as unknown as { __budThumb: (id: string, props: Parameters<typeof thumbnail>[0]) => void }).__budThumb = (id, props) => {
     let src = '';
     try { src = thumbnail(props, { width: 450, height: 300, type: 'image/jpeg', quality: 0.86 }); } catch { /* the app keeps its drawing */ }
     tell(JSON.stringify({ thumb: id, src }));

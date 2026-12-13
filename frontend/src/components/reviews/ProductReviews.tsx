@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { API } from '@/services/api';
 import { useAuth } from '@/contexts/AuthContext';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { ReviewDialog } from './ReviewDialog';
 import { ReviewsPanel } from './ReviewsPanel';
 import type { EligibleProduct, MyReview, RatingSummary, ReviewOptions } from '@/types/review';
@@ -60,19 +60,19 @@ export function ProductReviews({
     <>
       <p><b>Bạn đã đánh giá {mine.rating} sao</b>{mine.status === 'hidden' ? ' · đang bị ẩn' : ''}</p>
       <button type="button" className="rv-btn" onClick={() => setWriting(true)}>
-        <SproutyIcon name="pencil" size={15} /> Sửa đánh giá
+        <BudIcon name="pencil" size={15} /> Sửa đánh giá
       </button>
     </>
   ) : canWrite ? (
     <>
       <p><b>Bạn đã nhận sản phẩm này</b><br />Chia sẻ trải nghiệm để giúp phụ huynh khác chọn đúng kit.</p>
       <button type="button" className="rv-btn is-primary" onClick={() => setWriting(true)}>
-        <SproutyIcon name="star" size={15} /> Viết đánh giá
+        <BudIcon name="star" size={15} /> Viết đánh giá
       </button>
     </>
   ) : (
     <p className="rv-cta-muted">
-      <SproutyIcon name="check" size={15} /> Mọi đánh giá đều từ khách đã mua và nhận hàng.
+      <BudIcon name="check" size={15} /> Mọi đánh giá đều từ khách đã mua và nhận hàng.
     </p>
   );
 

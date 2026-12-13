@@ -5,7 +5,7 @@ export interface PublicReview {
   content: string;
   tags: string[];
   images: string[];
-  /** "Mai Anh N." or "Khách hàng Sprouty". */
+  /** "Mai Anh N." or "Khách hàng Bud". */
   author: string;
   initial: string;
   /** Always true: only buyers who received the product can review. */
@@ -139,9 +139,9 @@ export function reviewDate(iso: string) {
 
 /** The same masking the server uses, to preview "Hiển thị là …" in the form. */
 export function maskedName(fullName: string, anonymous: boolean) {
-  if (anonymous) return 'Khách hàng Sprouty';
+  if (anonymous) return 'Khách hàng Bud';
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'Khách hàng Sprouty';
+  if (parts.length === 0) return 'Khách hàng Bud';
   if (parts.length === 1) return parts[0];
   return `${parts.slice(1).join(' ')} ${parts[0].charAt(0).toUpperCase()}.`;
 }

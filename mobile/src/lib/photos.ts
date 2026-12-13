@@ -5,7 +5,7 @@ import { File } from 'expo-file-system';
 /*
  * Photos and clips from the phone: picked from the library or taken there and
  * then, and turned into what the API takes — a multipart file for an upload,
- * or a small JPEG data URL for Sprouty AI to look at.
+ * or a small JPEG data URL for Bud AI to look at.
  */
 
 export type Picked = ImagePicker.ImagePickerAsset;
@@ -15,7 +15,7 @@ export async function pickMedia(from: 'library' | 'camera', opts: { videos?: boo
   const mediaTypes: ImagePicker.MediaType[] = opts.videos ? ['images', 'videos'] : ['images'];
   if (from === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) throw new Error('Sprouty cần quyền dùng máy ảnh. Bạn bật lại trong Cài đặt của điện thoại nhé.');
+    if (!permission.granted) throw new Error('Bud cần quyền dùng máy ảnh. Bạn bật lại trong Cài đặt của điện thoại nhé.');
     const shot = await ImagePicker.launchCameraAsync({ mediaTypes, quality: 0.85, videoMaxDuration: 60 });
     return shot.canceled ? null : shot.assets;
   }

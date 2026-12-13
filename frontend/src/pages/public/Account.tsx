@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { API } from '@/services/api';
 import { showToast } from '@/services/toast';
 import { productGalleryImages } from '@/services/product-images';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { Pager } from '@/components/Pager';
 import {
   DELIVERED_BY_VN,
@@ -88,7 +88,7 @@ function AddressDialog({ order, onClose, onSaved }: { order: Order; onClose: () 
             <h2 id="od-addr-title">Địa chỉ giao hộp kit</h2>
           </div>
           <button type="button" className="od-btn is-icon" onClick={onClose} aria-label="Đóng" disabled={busy}>
-            <SproutyIcon name="close" size={16} />
+            <BudIcon name="close" size={16} />
           </button>
         </header>
         <div className="od-modal-body">
@@ -111,7 +111,7 @@ function AddressDialog({ order, onClose, onSaved }: { order: Order; onClose: () 
           </div>
           <AddressFields value={address} onChange={(next) => { setAddress(next); setError(''); }} />
           {error && <div className="form-error" role="alert">{error}</div>}
-          <p className="od-modal-note">Sửa được cho tới lúc Sprouty gửi hộp đi.</p>
+          <p className="od-modal-note">Sửa được cho tới lúc Bud gửi hộp đi.</p>
         </div>
         <footer className="od-modal-foot">
           <button type="button" className="od-btn" onClick={onClose} disabled={busy}>Huỷ</button>
@@ -190,7 +190,7 @@ function OrderTrack({ order }: { order: Order }) {
       {steps.map((step, i) => (
         <li key={step.key} className={i < reached ? 'is-done' : i === reached ? 'is-now' : ''}>
           <span className="od-track-dot">
-            <SproutyIcon name={i < reached ? 'check' : step.icon} size={14} />
+            <BudIcon name={i < reached ? 'check' : step.icon} size={14} />
           </span>
           <span className="od-track-label">{step.label}</span>
         </li>
@@ -220,7 +220,7 @@ function RedeemCodeList({ codes }: { codes: RedeemCode[] }) {
   return (
     <div className="od-codes">
       <div className="od-codes-head">
-        <SproutyIcon name="seed" size={16} />
+        <BudIcon name="seed" size={16} />
         {left === 0
           ? `${codes.length} mã · đã kích hoạt hết`
           : codes.length === 1
@@ -238,7 +238,7 @@ function RedeemCodeList({ codes }: { codes: RedeemCode[] }) {
             <code>{code.code}</code>
             {code.redeemed && (
               <span className="od-code-note">
-                <SproutyIcon name="check" size={13} />
+                <BudIcon name="check" size={13} />
                 {code.kind === 'membership' ? 'Đã kích hoạt gói thành viên' : 'Đã kích hoạt'}
                 {code.plantNickname && <> thành “{code.plantNickname}”</>}
                 {code.activatedAt && <> · {new Date(code.activatedAt).toLocaleDateString('vi-VN')}</>}
@@ -251,21 +251,21 @@ function RedeemCodeList({ codes }: { codes: RedeemCode[] }) {
               // account, not a page.
               <Link className="od-btn" to="/vip">
                 Xem quyền lợi
-                <SproutyIcon name="arrow-right" size={15} />
+                <BudIcon name="arrow-right" size={15} />
               </Link>
             ) : code.redeemed ? (
               <Link className="od-btn" to={code.plantId ? `/plant/${code.plantId}` : '/my-plants'}>
                 Xem cây
-                <SproutyIcon name="arrow-right" size={15} />
+                <BudIcon name="arrow-right" size={15} />
               </Link>
             ) : (
               <>
                 <button className="od-btn is-icon" type="button" onClick={() => copyCode(code.code)} aria-label="Sao chép mã">
-                  <SproutyIcon name="copy" size={15} />
+                  <BudIcon name="copy" size={15} />
                 </button>
                 <Link className="od-btn is-primary" to="/my-plants">
                   Kích hoạt
-                  <SproutyIcon name="arrow-right" size={15} />
+                  <BudIcon name="arrow-right" size={15} />
                 </Link>
               </>
             )}
@@ -280,11 +280,11 @@ function ItemThumb({ order, item }: { order: Order; item: Order['items'][number]
   const src = item.product ? productGalleryImages(item.product)[0] : undefined;
   const [failed, setFailed] = useState(false);
   if (isVipOrder(order)) {
-    return <span className="od-thumb is-vip"><img src="/assets/images/sprouty-icons/VIP.png" alt="" /></span>;
+    return <span className="od-thumb is-vip"><img src="/assets/images/bud-icons/VIP.png" alt="" /></span>;
   }
   return (
     <span className="od-thumb">
-      {src && !failed ? <img src={src} alt="" onError={() => setFailed(true)} /> : <SproutyIcon name="pot" size={20} />}
+      {src && !failed ? <img src={src} alt="" onError={() => setFailed(true)} /> : <BudIcon name="pot" size={20} />}
     </span>
   );
 }
@@ -395,7 +395,7 @@ function OrderCard({
                 </button>
               ) : (
                 <button type="button" className="od-review" onClick={() => onReview(target, null)}>
-                  <SproutyIcon name="star" size={14} />
+                  <BudIcon name="star" size={14} />
                   <span>Đánh giá</span>
                 </button>
               );
@@ -408,13 +408,13 @@ function OrderCard({
 
       {order.needsShipping && order.status === 'processing' && (
         <p className="od-parcel is-packing">
-          <SproutyIcon name="gift" size={16} />
+          <BudIcon name="gift" size={16} />
           <span>Bộ kit đang được đóng gói để gửi tới bạn. Mã kích hoạt đã có — bé có thể gieo cây 3D ngay trong lúc chờ.</span>
         </p>
       )}
       {order.needsShipping && (order.status === 'shipped' || order.status === 'delivered') && (
         <div className={`od-parcel${order.status === 'delivered' ? ' is-done' : ''}`}>
-          <SproutyIcon name={order.status === 'delivered' ? 'check' : 'arrow-right'} size={16} />
+          <BudIcon name={order.status === 'delivered' ? 'check' : 'arrow-right'} size={16} />
           <span>
             {order.status === 'delivered' ? (
               <>
@@ -433,7 +433,7 @@ function OrderCard({
               <>
                 {' · '}Mã vận đơn <code>{order.trackingCode}</code>
                 <button type="button" className="od-parcel-copy" onClick={() => copyCode(order.trackingCode!)} aria-label="Sao chép mã vận đơn">
-                  <SproutyIcon name="copy" size={14} />
+                  <BudIcon name="copy" size={14} />
                 </button>
               </>
             )}
@@ -445,16 +445,16 @@ function OrderCard({
         <div className="od-foot-info">
           {vip ? (
             // Nobody to deliver to: say what the order did instead.
-            <span><SproutyIcon name="star" size={14} /> {order.paidAt ? 'Đã tự động nâng cấp VIP' : 'Tự lên VIP khi thanh toán xong'}</span>
+            <span><BudIcon name="star" size={14} /> {order.paidAt ? 'Đã tự động nâng cấp VIP' : 'Tự lên VIP khi thanh toán xong'}</span>
           ) : (
-            <span><SproutyIcon name="user" size={14} /> {[order.shippingName, order.shippingPhone].filter(Boolean).join(' · ')}</span>
+            <span><BudIcon name="user" size={14} /> {[order.shippingName, order.shippingPhone].filter(Boolean).join(' · ')}</span>
           )}
           {parcel && order.status !== 'cancelled' && (address ? (
-            <span className="od-address"><SproutyIcon name="pin" size={14} /> {address}</span>
+            <span className="od-address"><BudIcon name="pin" size={14} /> {address}</span>
           ) : (
-            <span className="od-address is-missing"><SproutyIcon name="warning" size={14} /> Chưa có địa chỉ giao — thêm để Sprouty gửi hộp kit</span>
+            <span className="od-address is-missing"><BudIcon name="warning" size={14} /> Chưa có địa chỉ giao — thêm để Bud gửi hộp kit</span>
           ))}
-          {order.note && !vip && <span className="od-note"><SproutyIcon name="pencil" size={13} /> {order.note}</span>}
+          {order.note && !vip && <span className="od-note"><BudIcon name="pencil" size={13} /> {order.note}</span>}
         </div>
         <div className="od-foot-money">
           <span>Tổng {units > 1 ? `(${units} sản phẩm)` : ''}</span>
@@ -463,7 +463,7 @@ function OrderCard({
         {addressEditable && !pending && (
           <div className="od-foot-actions">
             <button className={`od-btn${address ? '' : ' is-pay'}`} onClick={() => setEditingAddress(true)}>
-              <SproutyIcon name="pin" size={15} />
+              <BudIcon name="pin" size={15} />
               {address ? 'Sửa địa chỉ' : 'Thêm địa chỉ giao'}
             </button>
           </div>
@@ -471,7 +471,7 @@ function OrderCard({
         {order.status === 'shipped' && (
           <div className="od-foot-actions">
             <button className="od-btn is-pay" onClick={received} disabled={receiving}>
-              <SproutyIcon name="check" size={16} />
+              <BudIcon name="check" size={16} />
               {receiving ? 'Đang lưu…' : 'Đã nhận được hàng'}
             </button>
           </div>
@@ -483,13 +483,13 @@ function OrderCard({
             </button>
             {addressEditable && (
               <button className="od-btn" onClick={() => setEditingAddress(true)}>
-                <SproutyIcon name="pin" size={15} />
+                <BudIcon name="pin" size={15} />
                 {address ? 'Sửa địa chỉ' : 'Thêm địa chỉ'}
               </button>
             )}
             <Link className="od-btn is-pay" to={`/payment?orderId=${encodeURIComponent(order.id)}`}>
               Thanh toán
-              <SproutyIcon name="arrow-right" size={16} />
+              <BudIcon name="arrow-right" size={16} />
             </Link>
           </div>
         )}
@@ -602,8 +602,8 @@ export default function Account() {
               <p>Thanh toán, mã kích hoạt và trạng thái của từng đơn.</p>
             </div>
             <div className="od-hero-links">
-              <Link to="/my-plants" className="od-btn"><SproutyIcon name="sprout" size={16} /> Cây của tôi</Link>
-              <Link to="/shop" className="od-btn is-primary"><SproutyIcon name="cart" size={16} /> Mua thêm</Link>
+              <Link to="/my-plants" className="od-btn"><BudIcon name="sprout" size={16} /> Cây của tôi</Link>
+              <Link to="/shop" className="od-btn is-primary"><BudIcon name="cart" size={16} /> Mua thêm</Link>
             </div>
           </div>
         </div>
@@ -612,7 +612,7 @@ export default function Account() {
       <div className="container od-body">
         {pendingCount > 0 && filter !== 'pending' && (
           <div className="od-alert">
-            <span className="od-alert-icon"><SproutyIcon name="clock" size={18} /></span>
+            <span className="od-alert-icon"><BudIcon name="clock" size={18} /></span>
             <span><b>{pendingCount} đơn chưa thanh toán.</b> Thanh toán xong là có mã kích hoạt để gieo hạt.</span>
             <button type="button" className="od-btn" onClick={() => pickFilter('pending')}>Xem các đơn này</button>
           </div>
@@ -621,7 +621,7 @@ export default function Account() {
         {toReview.length > 0 && (
           <div className="od-review-ask">
             <span className="od-review-ask-thumb">
-              {toReview[0].product.image ? <img src={toReview[0].product.image} alt="" /> : <SproutyIcon name="pot" size={20} />}
+              {toReview[0].product.image ? <img src={toReview[0].product.image} alt="" /> : <BudIcon name="pot" size={20} />}
             </span>
             <span className="od-review-ask-text">
               <b>{toReview.length === 1 ? `Bé thấy ${toReview[0].product.name} thế nào?` : `${toReview.length} sản phẩm đang chờ bạn đánh giá`}</b>
@@ -632,7 +632,7 @@ export default function Account() {
               className="od-btn is-primary"
               onClick={() => setWriting({ product: { id: toReview[0].product.id, name: toReview[0].product.name, image: toReview[0].product.image }, existing: null })}
             >
-              <SproutyIcon name="star" size={15} /> Đánh giá ngay
+              <BudIcon name="star" size={15} /> Đánh giá ngay
             </button>
           </div>
         )}
@@ -680,7 +680,7 @@ export default function Account() {
 
         {!loading && !error && orders.length === 0 && (
           <div className="od-empty">
-            <span className="od-empty-icon"><SproutyIcon name="cart" size={34} /></span>
+            <span className="od-empty-icon"><BudIcon name="cart" size={34} /></span>
             <h2>{filter ? 'Không có đơn nào ở mục này' : 'Bạn chưa có đơn hàng nào'}</h2>
             <p>
               {filter
@@ -692,7 +692,7 @@ export default function Account() {
             ) : (
               <Link to="/shop" className="btn btn-primary btn-lg">
                 Xem bộ kit
-                <SproutyIcon name="arrow-right" size={18} />
+                <BudIcon name="arrow-right" size={18} />
               </Link>
             )}
           </div>

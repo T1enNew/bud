@@ -1,4 +1,4 @@
-# Sprouty — ứng dụng di động cho phụ huynh
+# Bud — ứng dụng di động cho phụ huynh
 
 Ứng dụng Android + iOS cho tài khoản **khách hàng** (phụ huynh), viết bằng
 **React Native + Expo** (SDK 58, Expo Router). Nhân viên và quản trị vẫn dùng
@@ -19,7 +19,7 @@ mobile/
 ├── plugins/               Plugin cấu hình Expo (ký bản phát hành)
 ├── scripts/               Thu nhỏ ảnh, vẽ icon, chuyển icon SVG từ web, build APK/AAB
 ├── store/                 Icon 512/1024 và ảnh giới thiệu cho Google Play / App Store
-└── app.json               Tên app, mã gói `vn.id.sprouty.app`, phiên bản, quyền
+└── app.json               Tên app, mã gói `vn.id.bud.app`, phiên bản, quyền
 ```
 
 `android/` và `ios/` **không** nằm trong git: Expo tạo lại chúng mỗi lần build
@@ -37,8 +37,8 @@ npm start             # hiện mã QR — quét bằng Expo Go (điện thoại 
 npm run android       # mở luôn trên máy ảo Android đang chạy
 ```
 
-Mặc định app nói chuyện với web và server thật (`www.sprouty.id.vn`,
-`api.sprouty.id.vn`). Cây 3D thì nằm sẵn trong app (`npm run embed`), không
+Mặc định app nói chuyện với web và server thật (`www.bud.id.vn`,
+`api.bud.id.vn`). Cây 3D thì nằm sẵn trong app (`npm run embed`), không
 cần web. Để thử với dữ liệu trên máy tính trước khi đưa lên:
 
 ```bash
@@ -56,11 +56,11 @@ Dùng các tài khoản demo có sẵn (mật khẩu `123456`), không tạo tà
 | Lệnh | Việc |
 |---|---|
 | `npm run typecheck` | Kiểm tra kiểu, phải 0 lỗi |
-| `npm run apk` | **APK chính thức** (ký bằng khoá phát hành) → `release/sprouty-<version>.apk`, và chép sang `frontend/public/downloads/` cho trang `/tai-app` |
-| `npm run aab` | Gói **AAB cho Google Play** (bản "store", xem dưới) → `release/sprouty-<version>.aab` |
+| `npm run apk` | **APK chính thức** (ký bằng khoá phát hành) → `release/bud-<version>.apk`, và chép sang `frontend/public/downloads/` cho trang `/tai-app` |
+| `npm run aab` | Gói **AAB cho Google Play** (bản "store", xem dưới) → `release/bud-<version>.aab` |
 | `npm run images` | Thu nhỏ ảnh của web (`frontend/public/assets/images`) vào `assets/web/` |
 | `npm run icons` | Vẽ lại icon app, màn khởi động, ảnh store từ logo |
-| `npm run port-svg` | Chuyển icon SVG và hình cây từ web (`SproutyIcon.tsx`, `PlantArt.tsx`) sang React Native |
+| `npm run port-svg` | Chuyển icon SVG và hình cây từ web (`BudIcon.tsx`, `PlantArt.tsx`) sang React Native |
 | `npm run embed` | Đóng gói cây 3D của web (`frontend/src/embed-main.tsx`) thành một trang nằm sẵn trong app (`src/components/plant3d-page.ts`) — chạy lại sau khi sửa 3D trên web; `apk`/`aab` tự chạy |
 
 ## Build APK / AAB trên máy (không cần tài khoản Expo)
@@ -82,8 +82,8 @@ lần đầu (Gradle tự tải NDK; lần đầu mất 20–30 phút, các lầ
 
 | Bản | API | Dùng cho |
 |---|---|---|
-| `npm run apk` | `https://api.sprouty.id.vn` | Tải trực tiếp từ web — đủ mọi chức năng, kể cả mua VIP |
-| `npm run aab` | `https://api.sprouty.id.vn` | Google Play (`EXPO_PUBLIC_STORE=1`) — **không bán VIP trong app** |
+| `npm run apk` | `https://api.bud.id.vn` | Tải trực tiếp từ web — đủ mọi chức năng, kể cả mua VIP |
+| `npm run aab` | `https://api.bud.id.vn` | Google Play (`EXPO_PUBLIC_STORE=1`) — **không bán VIP trong app** |
 
 Vì sao có bản store: VIP Garden là hàng số. Apple (mục 3.1.1) và Google Play
 bắt buộc hàng số bán trong app phải qua thanh toán của họ. Bản store hiện trạng
@@ -93,7 +93,7 @@ lý gửi tận nhà) và vé workshop (dịch vụ ngoài đời) được phé
 ## Đăng nhập trong app
 
 - Web dùng cookie phiên 30 phút; app gửi **token** qua `Authorization: Bearer`
-  cùng header `X-Sprouty-Client: app` (phiên app hết hạn sau 60 ngày không dùng,
+  cùng header `X-Bud-Client: app` (phiên app hết hạn sau 60 ngày không dùng,
   tối đa 180 ngày) — xem `backend/src/plugins/session.js`. Token nằm trong kho
   bảo mật của điện thoại (`expo-secure-store`).
 - Ảnh/video riêng tư (album, video hướng dẫn) mở bằng "vé xem" ngắn hạn `?mt=`
@@ -106,7 +106,7 @@ lý gửi tận nhà) và vé workshop (dịch vụ ngoài đời) được phé
 
 ### Khoá ký (quan trọng)
 
-`keystore/sprouty-release.jks` + `keystore.properties` **không** nằm trong git.
+`keystore/bud-release.jks` + `keystore.properties` **không** nằm trong git.
 Sao lưu cả hai vào nơi an toàn. Mất khoá này thì các máy đã cài APK không cập
 nhật được nữa (phải gỡ cài lại), và phải nhờ Google đặt lại khoá upload trên
 Play Console. **Không tạo khoá mới** — mọi bản APK từ trước tới nay đều ký bằng
@@ -116,9 +116,9 @@ mỗi lần prebuild; script build dừng lại nếu khoá không được gắ
 `keystore.properties`:
 
 ```
-storeFile=keystore/sprouty-release.jks
+storeFile=keystore/bud-release.jks
 storePassword=...
-keyAlias=sprouty
+keyAlias=bud
 keyPassword=...
 ```
 
@@ -127,16 +127,16 @@ keyPassword=...
 1. Trong `app.json`: tăng `version` (vd. `1.1.0` → `1.2.0`), `android.versionCode`
    (+1, số nguyên) và `ios.buildNumber`. `package.json` để cùng `version`.
 2. `npm run apk` → trang `/tai-app` của web có bản mới sau khi deploy web.
-3. `npm run aab` → tải `release/sprouty-<version>.aab` lên Play Console.
+3. `npm run aab` → tải `release/bud-<version>.aab` lên Play Console.
 
 ### Google Play
 
 - Tài khoản nhà phát triển Google Play (25 USD, một lần). Tài khoản cá nhân mới
   phải cho ~12 người thử kín 14 ngày trước khi lên bản chính thức.
-- Mã ứng dụng: `vn.id.sprouty.app` (không đổi được sau khi phát hành).
+- Mã ứng dụng: `vn.id.bud.app` (không đổi được sau khi phát hành).
 - Ảnh cần có: `store/icon-512.png`, `store/feature-graphic-1024x500.png`, và
   ảnh chụp màn hình điện thoại.
-- Chính sách quyền riêng tư: `https://sprouty.id.vn/privacy` (đã có mục ứng dụng).
+- Chính sách quyền riêng tư: `https://bud.id.vn/privacy` (đã có mục ứng dụng).
 - Data safety: tên, email, số điện thoại, địa chỉ giao hàng, ảnh người dùng tải
   lên; không quảng cáo, không bán dữ liệu; xoá được tài khoản trong app
   (Của tôi → Xoá tài khoản).
@@ -146,7 +146,7 @@ keyPassword=...
 
 - Apple Developer Program (99 USD/năm) và một máy Mac có Xcode.
 - Trên Mac: `cd mobile && npm install && EXPO_PUBLIC_STORE=1 npx expo prebuild --platform ios`,
-  mở `ios/Sprouty.xcworkspace`, chọn Team, Product → Archive → Distribute.
+  mở `ios/Bud.xcworkspace`, chọn Team, Product → Archive → Distribute.
   (Hoặc dùng EAS Build của Expo nếu có tài khoản Expo.)
 - Đã có sẵn trong `app.json`: icon 1024 không trong suốt, mô tả quyền máy
   ảnh/thư viện ảnh/micro bằng tiếng Việt, `ITSAppUsesNonExemptEncryption = false`;
@@ -156,7 +156,7 @@ keyPassword=...
 
 ## Giao diện
 
-Theo `AGENTS.md` ở thư mục gốc: icon SVG nét mảnh (bộ `SproutyIcon` của web, đã
+Theo `AGENTS.md` ở thư mục gốc: icon SVG nét mảnh (bộ `BudIcon` của web, đã
 chuyển sang `src/components/Icon.tsx`), không dùng emoji làm icon, màu xanh lá
 dịu, kem, nâu đất. Nút bấm cao tối thiểu 44pt, chữ từ 15pt. Nội dung không rộng
 quá 760pt nên trên iPad đọc như một trang sách; lưới sản phẩm, cây, ảnh tự thêm

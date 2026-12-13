@@ -13,7 +13,7 @@ import { isVipOrder, shortOrderId, type Order } from '@/types/order';
 import { formatPrice } from '@/types/product';
 import { PromoBanner } from '@/components/PromoBanner';
 import { CheckoutSteps } from '@/components/CheckoutSteps';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { CartThumb, lineSaving, lineTotal } from '@/components/CartThumb';
 import './CartPage.css';
 
@@ -50,7 +50,7 @@ function CartRow({ item }: { item: CartLine }) {
           disabled={item.qty <= 1}
           onClick={() => setQty(item.id, variant, item.qty - 1)}
         >
-          <SproutyIcon name="minus" size={15} />
+          <BudIcon name="minus" size={15} />
         </button>
         <span aria-live="polite">{item.qty}</span>
         <button
@@ -59,14 +59,14 @@ function CartRow({ item }: { item: CartLine }) {
           disabled={item.qty >= MAX_QTY}
           onClick={() => setQty(item.id, variant, item.qty + 1)}
         >
-          <SproutyIcon name="add" size={15} />
+          <BudIcon name="add" size={15} />
         </button>
       </div>
 
       <div className="ct-line-end">
         <b className="ct-line-total">{formatPrice(lineTotal(item))}</b>
         <button type="button" className="ct-remove" onClick={() => remove(item.id, variant)} aria-label={`Bỏ ${item.name} khỏi giỏ`}>
-          <SproutyIcon name="trash" size={15} />
+          <BudIcon name="trash" size={15} />
           <span>Xoá</span>
         </button>
       </div>
@@ -133,7 +133,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng làm vậy — hã
           const src = item.product ? productGalleryImages(item.product)[0] : undefined;
           return (
             <span className="ct-thumb" key={i} style={{ width: 44, height: 44 }}>
-              {src ? <img src={src} alt="" /> : <SproutyIcon name="pot" size={18} />}
+              {src ? <img src={src} alt="" /> : <BudIcon name="pot" size={18} />}
             </span>
           );
         })}
@@ -155,7 +155,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng làm vậy — hã
         </button>
         <Link to={`/payment?orderId=${encodeURIComponent(order.id)}`} className="btn btn-primary">
           Thanh toán đơn này
-          <SproutyIcon name="arrow-right" size={17} />
+          <BudIcon name="arrow-right" size={17} />
         </Link>
       </div>
     </section>
@@ -216,12 +216,12 @@ export default function CartPage() {
         <PendingOrderNotice cartEmpty={items.length === 0} />
         {items.length === 0 ? (
           <div className="ct-empty">
-            <span className="ct-empty-icon"><SproutyIcon name="cart" size={34} /></span>
+            <span className="ct-empty-icon"><BudIcon name="cart" size={34} /></span>
             <h2>Giỏ hàng đang trống</h2>
             <p>Chọn một bộ kit, gieo hạt cùng bé và nuôi cây 3D mỗi ngày.</p>
             <Link to="/shop" className="btn btn-primary btn-lg">
               Xem bộ kit
-              <SproutyIcon name="arrow-right" size={18} />
+              <BudIcon name="arrow-right" size={18} />
             </Link>
           </div>
         ) : (
@@ -235,7 +235,7 @@ export default function CartPage() {
                 <header className="ct-card-head">
                   <h2>Sản phẩm</h2>
                   <button type="button" className="ct-link is-danger" onClick={clearAll}>
-                    <SproutyIcon name="trash" size={15} /> Xoá hết
+                    <BudIcon name="trash" size={15} /> Xoá hết
                   </button>
                 </header>
                 <ul className="ct-lines">
@@ -246,7 +246,7 @@ export default function CartPage() {
               </section>
 
               <Link to="/shop" className="ct-back">
-                <SproutyIcon name="arrow-right" size={16} />
+                <BudIcon name="arrow-right" size={16} />
                 Tiếp tục mua sắm
               </Link>
             </div>
@@ -277,12 +277,12 @@ export default function CartPage() {
                 {saving > 0 && <p className="ct-sum-saved">Bạn tiết kiệm {formatPrice(saving)}</p>}
                 <button type="button" className="btn btn-primary btn-block btn-lg ct-cta" onClick={checkout}>
                   Đặt hàng
-                  <SproutyIcon name="arrow-right" size={18} />
+                  <BudIcon name="arrow-right" size={18} />
                 </button>
                 <ul className="ct-trust">
-                  <li><SproutyIcon name="lock" size={16} /> Chuyển khoản qua mã QR, tự xác nhận</li>
-                  <li><SproutyIcon name="return" size={16} /> Hoàn tiền trong 7 ngày</li>
-                  <li><SproutyIcon name="bolt" size={16} /> Mã kích hoạt cây có ngay khi thanh toán</li>
+                  <li><BudIcon name="lock" size={16} /> Chuyển khoản qua mã QR, tự xác nhận</li>
+                  <li><BudIcon name="return" size={16} /> Hoàn tiền trong 7 ngày</li>
+                  <li><BudIcon name="bolt" size={16} /> Mã kích hoạt cây có ngay khi thanh toán</li>
                 </ul>
               </div>
             </aside>
@@ -299,7 +299,7 @@ export default function CartPage() {
           </span>
           <button type="button" className="btn btn-primary" onClick={checkout}>
             Đặt hàng
-            <SproutyIcon name="arrow-right" size={17} />
+            <BudIcon name="arrow-right" size={17} />
           </button>
         </div>
       )}

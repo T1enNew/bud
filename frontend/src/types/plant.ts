@@ -1,5 +1,5 @@
 import type { SpeciesProfile } from './product';
-import type { IconName } from '@/components/icons/SproutyIcon';
+import type { IconName } from '@/components/icons/BudIcon';
 import type { FruitShape, PlantForm } from '@/components/PlantForms';
 
 export type PlantStageId =

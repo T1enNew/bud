@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { API } from '@/services/api';
 import { loginHref } from '@/services/auth-nav';
 import { useAuth } from '@/contexts/AuthContext';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import './ProductVideos.css';
 
 interface CustomerVideo {
@@ -149,9 +149,9 @@ export function ProductVideos({ productId, compact = false }: { productId: numbe
     if (!summary.count) {
       return (
         <div className="pv-empty">
-          <SproutyIcon name="info" size={26} />
+          <BudIcon name="info" size={26} />
           <strong>Sản phẩm này chưa có video hướng dẫn</strong>
-          <span>Video sẽ xuất hiện ở đây khi Sprouty đăng tải.</span>
+          <span>Video sẽ xuất hiện ở đây khi Bud đăng tải.</span>
         </div>
       );
     }
@@ -159,7 +159,7 @@ export function ProductVideos({ productId, compact = false }: { productId: numbe
       <div className="pv-locked">
         <div className="pv-locked-head">
           <span className="pv-lock">
-            <SproutyIcon name="lock" size={22} />
+            <BudIcon name="lock" size={22} />
           </span>
           <div>
             <strong>
@@ -200,9 +200,9 @@ export function ProductVideos({ productId, compact = false }: { productId: numbe
   if (!videos.length) {
     return compact ? null : (
       <div className="pv-empty">
-        <SproutyIcon name="info" size={26} />
+        <BudIcon name="info" size={26} />
         <strong>Chưa có video hướng dẫn cho bộ kit này</strong>
-        <span>Khi Sprouty đăng video, bạn sẽ xem được ngay tại đây và trong trang chăm cây.</span>
+        <span>Khi Bud đăng video, bạn sẽ xem được ngay tại đây và trong trang chăm cây.</span>
       </div>
     );
   }
@@ -300,7 +300,7 @@ export function ProductVideos({ productId, compact = false }: { productId: numbe
                     <small>
                       {video.progress?.completedAt ? (
                         <>
-                          <SproutyIcon name="check" size={13} /> Đã xem
+                          <BudIcon name="check" size={13} /> Đã xem
                         </>
                       ) : share > 0 ? (
                         `Đang xem dở ${Math.round(share * 100)}%`

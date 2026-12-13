@@ -430,7 +430,7 @@ export default async function workshopRoutes(fastify) {
       return reply.code(409).send({ message: 'Buổi workshop này miễn phí.' });
     }
     if (registration.workshop.status === 'cancelled') {
-      return reply.code(409).send({ message: 'Sprouty đã huỷ buổi workshop này, bạn không cần thanh toán.' });
+      return reply.code(409).send({ message: 'Bud đã huỷ buổi workshop này, bạn không cần thanh toán.' });
     }
     // Paying at the door by QR is fine; paying for a session that is over is not.
     if ((registration.workshop.endTime ?? registration.workshop.dateTime) < new Date()) {

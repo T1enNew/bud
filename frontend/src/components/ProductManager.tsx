@@ -97,7 +97,7 @@ function PlanRow({
     <tr className={deleting ? 'row-busy' : undefined}>
       <td>
         <div className="vp-plan">
-          <span className="vp-plan-icon" aria-hidden="true"><img src="/assets/images/sprouty-icons/VIP.png" alt="" /></span>
+          <span className="vp-plan-icon" aria-hidden="true"><img src="/assets/images/bud-icons/VIP.png" alt="" /></span>
           <span>
             <span className="vp-plan-name">{product.name}</span>
             <span className="admin-cell-sub">#{product.id}</span>
@@ -370,7 +370,7 @@ export function ProductManager() {
           <AdminIcon name="products" size={16} /> Sản phẩm bán <span>{scopes.shop}</span>
         </button>
         <button type="button" role="tab" aria-selected={vip} className={`vp-tab is-vip${vip ? ' is-active' : ''}`} onClick={() => switchScope('vip')}>
-          <img src="/assets/images/sprouty-icons/VIP.png" alt="" /> Gói VIP <span>{scopes.vip}</span>
+          <img src="/assets/images/bud-icons/VIP.png" alt="" /> Gói VIP <span>{scopes.vip}</span>
         </button>
       </div>
 

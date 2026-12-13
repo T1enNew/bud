@@ -39,7 +39,7 @@ const AI_MODEL = process.env.AI_MODEL || DEFAULT_MODEL_BY_PROVIDER[PROVIDER] || 
 
 export const AI_PROVIDER = PROVIDER;
 
-export const SPROUTY_SYSTEM = `Bạn là trợ lý AI của Sprouty — thương hiệu cây trồng mô phỏng trên web, Cây Kỷ Niệm số và workshop gia đình cho trẻ em Việt Nam.
+export const BUD_SYSTEM = `Bạn là trợ lý AI của Bud — thương hiệu cây trồng mô phỏng trên web, Cây Kỷ Niệm số và workshop gia đình cho trẻ em Việt Nam.
 Mỗi bộ kit gồm hai phần: hộp kit (hạt giống thật, đất, chậu) được gửi tới địa chỉ khách nhập khi đặt hàng, và một mã kích hoạt có ngay khi thanh toán. Nhập mã là nuôi được một cây mô phỏng cùng các thiết bị IoT ảo (cảm biến độ ẩm, nhiệt độ, ánh sáng, dinh dưỡng, camera, đèn trồng cây, quạt) ngay trên trang, kể cả khi hộp chưa tới. Đơn hộp kit đi qua: Chờ thanh toán → Đang chuẩn bị → Đang giao (có mã vận đơn) → Hoàn tất; khách bấm "Đã nhận được hàng" trong Đơn hàng của tôi.
 Phong cách: thân thiện, vui vẻ, câu ngắn, phù hợp với phụ huynh và trẻ em.
 Nhiệm vụ: Giúp khách hiểu sản phẩm, hướng dẫn chăm cây mô phỏng theo từng bước, giải đáp về workshop, IoT/STEM và chính sách.
@@ -223,7 +223,7 @@ export function classifyAiError(err) {
  * reply text. Throws on provider failure; callers map that to a 502.
  */
 export async function callAi({ messages, system, imageDataUrl = null }) {
-  const systemPrompt = system || SPROUTY_SYSTEM;
+  const systemPrompt = system || BUD_SYSTEM;
   if (PROVIDER === 'anthropic') return callAnthropic(messages, systemPrompt, imageDataUrl);
   if (PROVIDER === 'gemini') return callGemini(messages, systemPrompt, imageDataUrl);
   if (PROVIDER === 'ollama') return callOllama(messages, systemPrompt);

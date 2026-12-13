@@ -15,7 +15,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { API } from '@/services/api';
 import { showToast } from '@/services/toast';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { PlantArt } from '@/components/PlantArt';
 import { PromoBanner, refreshRewards } from '@/components/PromoBanner';
 import { Pager } from '@/components/Pager';
@@ -112,14 +112,14 @@ function ActivateDialog({
       <form className="activate-card" onSubmit={submit}>
         <div className="activate-head">
           <span className="activate-icon">
-            <SproutyIcon name="seed" size={28} />
+            <BudIcon name="seed" size={28} />
           </span>
           <div>
             <h2>Kích hoạt cây mới</h2>
             <p>Nhập mã trong đơn hàng của bạn — hạt sẽ được gieo ngay.</p>
           </div>
           <button type="button" className="activate-close" onClick={onClose} aria-label="Đóng">
-            <SproutyIcon name="arrow-right" size={18} />
+            <BudIcon name="arrow-right" size={18} />
           </button>
         </div>
 
@@ -151,13 +151,13 @@ function ActivateDialog({
             </label>
             <button className="btn btn-primary activate-submit" disabled={busy}>
               {busy ? 'Đang gieo hạt...' : 'Gieo hạt'}
-              {!busy && <SproutyIcon name="arrow-right" size={18} />}
+              {!busy && <BudIcon name="arrow-right" size={18} />}
             </button>
           </div>
 
           {error && (
             <p className="activate-error">
-              <SproutyIcon name="warning" size={18} /> {error}
+              <BudIcon name="warning" size={18} /> {error}
             </p>
           )}
 
@@ -206,13 +206,13 @@ function PlantGridCard({ plant, urgent, look }: { plant: PlantCard; urgent?: Ale
         /></Suspense>
         {!done && (
           <span className={`pc-health pc-health-${plant.healthState.id}`}>
-            <SproutyIcon name="heart" size={15} />
+            <BudIcon name="heart" size={15} />
             {plant.healthState.label}
           </span>
         )}
         {done && (
           <span className="pc-done-flag">
-            <SproutyIcon name="trophy" size={15} /> Đã thu hoạch
+            <BudIcon name="trophy" size={15} /> Đã thu hoạch
           </span>
         )}
       </div>
@@ -230,13 +230,13 @@ function PlantGridCard({ plant, urgent, look }: { plant: PlantCard; urgent?: Ale
             <Stars value={plant.bestStars} size={20} />
             <span>Đã hái {plant.harvestCount} đợt</span>
             <em className={plant.seedsReady ? 'is-ready' : ''}>
-              <SproutyIcon name="seed" size={14} /> {plant.seedsReady ? 'Còn hạt để gieo vụ mới' : 'Hạt đã gieo vụ mới'}
+              <BudIcon name="seed" size={14} /> {plant.seedsReady ? 'Còn hạt để gieo vụ mới' : 'Hạt đã gieo vụ mới'}
             </em>
           </div>
         ) : (<>
         <div className="pc-stage-row">
           <span className="pc-stage-pill">
-            <SproutyIcon name="sprout" size={15} />
+            <BudIcon name="sprout" size={15} />
             {plant.stageLabel}
           </span>
           <span className="pc-stage-count">
@@ -253,27 +253,27 @@ function PlantGridCard({ plant, urgent, look }: { plant: PlantCard; urgent?: Ale
           <span
             className={`pc-metric ${plant.moisture < 35 ? 'bad' : plant.moisture > 85 ? 'warn' : 'good'}`}
           >
-            <SproutyIcon name="moisture" size={16} />
+            <BudIcon name="moisture" size={16} />
             <small>Độ ẩm</small>
             {Math.round(plant.moisture)}%
           </span>
           <span
             className={`pc-metric ${plant.nutrient < 30 ? 'bad' : plant.nutrient < 45 ? 'warn' : 'good'}`}
           >
-            <SproutyIcon name="nutrient" size={16} />
+            <BudIcon name="nutrient" size={16} />
             <small>Dinh dưỡng</small>
             {Math.round(plant.nutrient)}%
           </span>
           <span
             className={`pc-metric ${plant.pestRisk > 55 ? 'bad' : plant.pestRisk > 40 ? 'warn' : 'good'}`}
           >
-            <SproutyIcon name="pest" size={16} />
+            <BudIcon name="pest" size={16} />
             <small>Sâu bệnh</small>
             {Math.round(plant.pestRisk)}%
           </span>
           {plant.careStreak > 0 && (
             <span className="pc-metric streak">
-              <SproutyIcon name="bolt" size={16} />
+              <BudIcon name="bolt" size={16} />
               {plant.careStreak} ngày
             </span>
           )}
@@ -282,14 +282,14 @@ function PlantGridCard({ plant, urgent, look }: { plant: PlantCard; urgent?: Ale
 
         {urgent && urgent.length > 0 && (
           <div className="pc-alert">
-            <SproutyIcon name="bell" size={16} />
+            <BudIcon name="bell" size={16} />
             {urgent[0].text}
           </div>
         )}
 
         <span className="pc-open">
           {plant.diedAt ? 'Gieo lại cây' : done ? 'Xem chứng nhận' : 'Vào chăm cây'}
-          <SproutyIcon name="arrow-right" size={17} />
+          <BudIcon name="arrow-right" size={17} />
         </span>
       </div>
     </Link>
@@ -377,7 +377,7 @@ export default function MyPlants() {
 
             {/* Top right, out of the way of the garden it sits above. */}
             <button className="plants-activate-btn" onClick={() => setActivating(true)}>
-              <SproutyIcon name="seed" size={19} />
+              <BudIcon name="seed" size={19} />
               Kích hoạt cây mới
             </button>
           </div>
@@ -414,7 +414,7 @@ export default function MyPlants() {
           {alerts.length > 0 && (
             <div className="plants-alertbar">
               <span className="pa-icon">
-                <SproutyIcon name="bell" size={22} />
+                <BudIcon name="bell" size={22} />
               </span>
               <div className="pa-list">
                 <strong>{alerts.length} cây đang cần bạn</strong>
@@ -442,7 +442,7 @@ export default function MyPlants() {
               </p>
               <Link to="/shop" className="btn btn-primary btn-lg">
                 Khám phá các bộ kit
-                <SproutyIcon name="arrow-right" size={19} />
+                <BudIcon name="arrow-right" size={19} />
               </Link>
             </div>
           )}
@@ -450,7 +450,7 @@ export default function MyPlants() {
           {growing.length > 0 && (
             <>
               <h2 className="plants-group-title">
-                <SproutyIcon name="leaf" size={22} /> Đang lớn
+                <BudIcon name="leaf" size={22} /> Đang lớn
               </h2>
               <div className="plants-grid">
                 {visibleGrowing.map((plant) => (
@@ -472,14 +472,14 @@ export default function MyPlants() {
           {collection && collection.total > 0 && plants.length > 0 && (
             <div className="plants-collection">
               <div className="pcol-head">
-                <SproutyIcon name="trophy" size={20} />
+                <BudIcon name="trophy" size={20} />
                 <strong>Bộ sưu tập loài cây</strong>
                 <span>{collection.collected}/{collection.total} loài · {collection.totalStars} sao</span>
               </div>
               <div className="pcol-chips">
                 {collection.species.map((s) => (
                   <span key={s.key} className={`pcol-chip${s.harvests ? ' is-on' : ''}`} title={s.harvests ? `Đã thu hoạch ${s.harvests} lần` : 'Chưa thu hoạch'}>
-                    <SproutyIcon name={s.icon as IconName} size={15} /> {s.label}
+                    <BudIcon name={s.icon as IconName} size={15} /> {s.label}
                     {s.bestStars > 0 && <b>{'★'.repeat(s.bestStars)}</b>}
                   </span>
                 ))}
@@ -495,7 +495,7 @@ export default function MyPlants() {
           {harvested.length > 0 && (
             <>
               <h2 className="plants-group-title">
-                <SproutyIcon name="trophy" size={22} /> Đã thu hoạch
+                <BudIcon name="trophy" size={22} /> Đã thu hoạch
               </h2>
               <div className="plants-grid">
                 {visibleHarvested.map((plant) => (

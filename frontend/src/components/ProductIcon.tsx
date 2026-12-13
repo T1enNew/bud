@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 
 /** The illustrated icons there are, by the species of the plant a kit grows. */
 const BY_SPECIES: Record<string, string> = {
@@ -46,9 +46,9 @@ export function ProductIcon({
   return (
     <span className="product-icon" style={{ width: size, height: size }}>
       {failed || !file ? (
-        <SproutyIcon name="pot" size={size} />
+        <BudIcon name="pot" size={size} />
       ) : (
-        <img src={`/assets/images/sprouty-icons/${file}.png`} alt="" onError={() => setFailed(true)} />
+        <img src={`/assets/images/bud-icons/${file}.png`} alt="" onError={() => setFailed(true)} />
       )}
     </span>
   );

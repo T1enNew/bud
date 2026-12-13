@@ -1,4 +1,4 @@
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { formatWorkshopLocation } from '@/types/workshop';
 import './PlaceMap.css';
 
@@ -39,13 +39,13 @@ export function PlaceMap({ name, address, className = '' }: { name: string; addr
       </span>
       <span className="place-map-bar">
         <span className="place-map-pin">
-          <SproutyIcon name="pin" size={18} />
+          <BudIcon name="pin" size={18} />
         </span>
         <span className="place-map-text">
           <strong>{formatWorkshopLocation({ location: name, address })}</strong>
         </span>
         <span className="place-map-go">
-          Mở Google Maps <SproutyIcon name="arrow-right" size={15} />
+          Mở Google Maps <BudIcon name="arrow-right" size={15} />
         </span>
       </span>
     </a>

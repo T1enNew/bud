@@ -1,13 +1,13 @@
 /**
  * Builds the Android app on this computer — no Expo account, no cloud build.
  *
- *   npm run apk   → release/sprouty-<version>.apk  (signed; for the website's /tai-app page)
- *   npm run aab   → release/sprouty-<version>.aab  (signed; for Google Play, VIP not sold)
+ *   npm run apk   → release/bud-<version>.apk  (signed; for the website's /tai-app page)
+ *   npm run aab   → release/bud-<version>.aab  (signed; for Google Play, VIP not sold)
  *
  * It generates android/ from app.json (`expo prebuild`, which also runs
  * plugins/with-release-signing.js), then runs Gradle. Finds a JDK 21 and the
  * Android SDK in their usual places when JAVA_HOME and ANDROID_HOME are not
- * set. Both builds are signed with keystore/sprouty-release.jks through
+ * set. Both builds are signed with keystore/bud-release.jks through
  * keystore.properties — the same key as every earlier APK, so phones that
  * have one installed update in place. Never make a new key.
  */
@@ -78,7 +78,7 @@ function run(cmd, args, cwd) {
 
 /**
  * Windows: CMake names object files after the full path of their source, under
- * a build folder deep inside node_modules, so from C:\Users\…\sprouty-repo\mobile
+ * a build folder deep inside node_modules, so from C:\Users\…\bud-repo\mobile
  * they pass 260 characters and the C++ build of react-native-worklets fails
  * ("ninja: mkdir … No such file"). The SDK's default CMake 3.22 carries ninja
  * 1.10, which cannot use longer paths; CMake 3.31.6 carries ninja 1.12, which
@@ -96,7 +96,7 @@ function longPathCmake() {
   return existsSync(join(cmake, 'bin', 'cmake.exe')) ? cmake : null;
 }
 
-console.log(`\n▸ Tạo thư mục android/ từ app.json (Sprouty ${version}, versionCode ${expo.android.versionCode})`);
+console.log(`\n▸ Tạo thư mục android/ từ app.json (Bud ${version}, versionCode ${expo.android.versionCode})`);
 // Prebuild rewrites `npm run android` to a native build; this project runs in
 // Expo Go, so package.json is put back as it was.
 const packageJson = readFileSync(join(root, 'package.json'), 'utf8');
@@ -120,8 +120,8 @@ console.log(`\n▸ Gradle ${task}`);
 run(join(android, windows ? 'gradlew.bat' : 'gradlew'), [task, '-PreactNativeArchitectures=armeabi-v7a,arm64-v8a', '--console=plain'], android);
 
 const [from, name] = kind === 'apk'
-  ? ['app/build/outputs/apk/release/app-release.apk', `sprouty-${version}.apk`]
-  : ['app/build/outputs/bundle/release/app-release.aab', `sprouty-${version}.aab`];
+  ? ['app/build/outputs/apk/release/app-release.apk', `bud-${version}.apk`]
+  : ['app/build/outputs/bundle/release/app-release.aab', `bud-${version}.aab`];
 mkdirSync(join(root, 'release'), { recursive: true });
 const target = join(root, 'release', name);
 copyFileSync(join(android, from), target);
@@ -132,14 +132,14 @@ console.log(`\n→ ${target}`);
 if (kind === 'apk') {
   const downloads = resolve(root, '../frontend/public/downloads');
   mkdirSync(downloads, { recursive: true });
-  copyFileSync(target, join(downloads, 'sprouty.apk'));
+  copyFileSync(target, join(downloads, 'bud.apk'));
   const sizeMb = Math.round((statSync(target).size / 1024 / 1024) * 10) / 10;
   writeFileSync(join(downloads, 'latest.json'), JSON.stringify({
     version,
     sizeMb,
     date: new Date().toISOString(),
-    file: '/downloads/sprouty.apk',
+    file: '/downloads/bud.apk',
     minAndroid: '7.0',
   }, null, 2) + '\n');
-  console.log(`→ frontend/public/downloads/sprouty.apk (${sizeMb} MB), trang tải: /tai-app`);
+  console.log(`→ frontend/public/downloads/bud.apk (${sizeMb} MB), trang tải: /tai-app`);
 }

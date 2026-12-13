@@ -9,14 +9,14 @@ import { signMediaToken } from '../services/media-token.js';
 import { deleteCustomerAccount } from '../services/account-deletion.js';
 
 /**
- * The Sprouty mobile app says so on every request. It changes how a sign-in is
+ * The Bud mobile app says so on every request. It changes how a sign-in is
  * handed back (a token, not a cookie — see plugins/session.js) and who may
  * sign in: the app is for families, and a staff account with a months-long
  * token on a phone is a risk the web's 30-minute session exists to avoid.
  */
-const fromApp = (req) => req.headers['x-sprouty-client'] === 'app';
-const SITE_LABEL = process.env.PUBLIC_SITE_NAME || 'trang web Sprouty';
-const STAFF_IN_APP = `Ứng dụng Sprouty dành cho phụ huynh. Tài khoản nhân viên và quản trị vui lòng đăng nhập trên ${SITE_LABEL}.`;
+const fromApp = (req) => req.headers['x-bud-client'] === 'app';
+const SITE_LABEL = process.env.PUBLIC_SITE_NAME || 'trang web Bud';
+const STAFF_IN_APP = `Ứng dụng Bud dành cho phụ huynh. Tài khoản nhân viên và quản trị vui lòng đăng nhập trên ${SITE_LABEL}.`;
 
 /**
  * The signed-in user as the client sees it. The tier rides along so the
@@ -178,7 +178,7 @@ export default async function authRoutes(fastify) {
     await deleteCustomerAccount(fastify.prisma, { userId: req.user.id, password });
     // The sessions are gone already; this clears the website's cookie.
     await fastify.clearSession(req, reply);
-    return { message: 'Tài khoản đã được xoá. Cảm ơn gia đình đã đồng hành cùng Sprouty.' };
+    return { message: 'Tài khoản đã được xoá. Cảm ơn gia đình đã đồng hành cùng Bud.' };
   });
 
   // POST /api/v1/auth/logout

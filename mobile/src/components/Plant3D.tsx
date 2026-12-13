@@ -74,7 +74,7 @@ export function Plant3D({ plant, width, height, isNight, scene = 'natural', deco
         const horizontal = next.count === 1 ? (next.x - last.x) * 2 * Math.PI / height : 0;
         const vertical = next.count === 1 ? (next.y - last.y) * 2 * Math.PI / height : 0;
         const zoom = next.count > 1 && next.distance > 0 && last.distance > 0 ? last.distance / next.distance : 1;
-        web.current?.injectJavaScript(`window.__sproutyOrbit?.(${horizontal},${vertical},${zoom}); true;`);
+        web.current?.injectJavaScript(`window.__budOrbit?.(${horizontal},${vertical},${zoom}); true;`);
       },
       onPanResponderRelease: end,
       onPanResponderTerminate: end,
@@ -119,11 +119,11 @@ export function Plant3D({ plant, width, height, isNight, scene = 'natural', deco
 
   const key = JSON.stringify(opts);
   useEffect(() => {
-    if (ready) web.current?.injectJavaScript(`window.__sproutyPlant && window.__sproutyPlant(${key}); true;`);
+    if (ready) web.current?.injectJavaScript(`window.__budPlant && window.__budPlant(${key}); true;`);
   }, [key, ready]);
 
   useEffect(() => {
-    if (ready && resetVersion > 0) web.current?.injectJavaScript('window.__sproutyResetView?.(); true;');
+    if (ready && resetVersion > 0) web.current?.injectJavaScript('window.__budResetView?.(); true;');
   }, [resetVersion, ready]);
 
   function openFullscreen() {
@@ -138,7 +138,7 @@ export function Plant3D({ plant, width, height, isNight, scene = 'natural', deco
     const position = fullCamera.current;
     if (position) {
       camera.current = position;
-      web.current?.injectJavaScript(`window.__sproutySetView?.(${JSON.stringify(position)}); true;`);
+      web.current?.injectJavaScript(`window.__budSetView?.(${JSON.stringify(position)}); true;`);
     }
     setFullscreen(false);
     onInteractionChange?.(false);
@@ -147,7 +147,7 @@ export function Plant3D({ plant, width, height, isNight, scene = 'natural', deco
   function onMessage(e: WebViewMessageEvent) {
     if (e.nativeEvent.data === 'ready') {
       if (!initialApplied.current && startingView.current) {
-        web.current?.injectJavaScript(`window.__sproutySetView?.(${JSON.stringify(startingView.current)}); true;`);
+        web.current?.injectJavaScript(`window.__budSetView?.(${JSON.stringify(startingView.current)}); true;`);
       }
       initialApplied.current = true;
       setReady(true);

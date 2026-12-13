@@ -8,7 +8,7 @@
  * child with one star knows what to do better next time.
  */
 import type { HarvestRecord } from '@/types/plant';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import './HarvestCertificate.css';
 
 const dateVi = (iso: string) => new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -38,7 +38,7 @@ export function Stars({ value, size = 22 }: { value: number; size?: number }) {
 export function HarvestCertificate({ harvest }: { harvest: HarvestRecord }) {
   return (
     <article className="hc-card" aria-label={`Chứng nhận thu hoạch ${harvest.plantName}`}>
-      <span className="hc-kicker"><SproutyIcon name="trophy" size={16} /> Chứng nhận Nhà nông nhí</span>
+      <span className="hc-kicker"><BudIcon name="trophy" size={16} /> Chứng nhận Nhà nông nhí</span>
       <h3 className="hc-name">{harvest.plantName}</h3>
       <p className="hc-sub">{harvest.speciesLabel} · thu hoạch {harvest.harvestLabel}{pickingLabel(harvest)}{harvest.season > 1 ? ` · vụ ${harvest.season}` : ''}</p>
       <Stars value={harvest.stars} />
@@ -49,7 +49,7 @@ export function HarvestCertificate({ harvest }: { harvest: HarvestRecord }) {
         <li><b>{harvest.avgHealth}%</b><span>sức khoẻ</span></li>
       </ul>
       <p className="hc-why">{starReasons(harvest).join(' · ')}</p>
-      <p className="hc-date">Ngày {dateVi(harvest.createdAt)} · Sprouty</p>
+      <p className="hc-date">Ngày {dateVi(harvest.createdAt)} · Bud</p>
     </article>
   );
 }
@@ -111,7 +111,7 @@ export async function downloadCertificate(h: HarvestRecord) {
   ctx.fillText(starReasons(h).join('  ·  '), W / 2, 650, W - 200);
   ctx.fillStyle = '#8CA591'; ctx.font = `400 22px ${body}`;
   const siteLabel = (import.meta.env.VITE_SITE_LABEL as string | undefined)
-    || (typeof window !== 'undefined' && window.location.host ? window.location.host : 'Sprouty');
+    || (typeof window !== 'undefined' && window.location.host ? window.location.host : 'Bud');
   ctx.fillText(`Ngày ${dateVi(h.createdAt)}  ·  ${siteLabel}`, W / 2, 740);
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));

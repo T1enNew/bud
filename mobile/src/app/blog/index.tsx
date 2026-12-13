@@ -57,7 +57,7 @@ function PostRow({ post, last }: { post: BlogPost; last: boolean }) {
   );
 }
 
-/** Góc chia sẻ: Sprouty's articles on growing things with children. */
+/** Góc chia sẻ: Bud's articles on growing things with children. */
 export default function Blog() {
   const [query, setQuery] = useState('');
   const [search, setSearch] = useState('');
@@ -101,7 +101,7 @@ export default function Blog() {
       {error ? <ErrorNote message={error} onRetry={() => load(1)} /> : null}
       {loading && !posts.length && <Loading />}
       {!loading && !error && posts.length === 0 && (
-        <Empty icon="book" title={search ? 'Không có bài viết phù hợp' : 'Chưa có bài viết'} text={search ? 'Thử một từ khoá khác nhé.' : 'Sprouty sẽ sớm chia sẻ thêm.'} />
+        <Empty icon="book" title={search ? 'Không có bài viết phù hợp' : 'Chưa có bài viết'} text={search ? 'Thử một từ khoá khác nhé.' : 'Bud sẽ sớm chia sẻ thêm.'} />
       )}
 
       {featured && <Featured post={featured} />}

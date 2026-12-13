@@ -17,7 +17,7 @@ export interface ReminderSettings {
   workshops: boolean;
 }
 
-const KEY = 'sprouty.reminders';
+const KEY = 'bud.reminders';
 const DEFAULTS: ReminderSettings = { care: false, careAt: '18:30', workshops: true };
 
 /*
@@ -111,7 +111,7 @@ export async function setCareReminder(on: boolean, careAt: string, plantName?: s
     await Notifications.scheduleNotificationAsync({
       content: {
         title: plantName ? `${plantName} đang chờ bé đấy!` : 'Đến giờ chăm cây rồi!',
-        body: 'Mở Sprouty xem cây có khát nước không, rồi chụp một tấm ảnh kỷ niệm nhé.',
+        body: 'Mở Bud xem cây có khát nước không, rồi chụp một tấm ảnh kỷ niệm nhé.',
         data: { kind: 'care', url: '/garden' },
       },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour, minute, channelId: 'care' },

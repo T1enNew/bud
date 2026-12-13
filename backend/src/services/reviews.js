@@ -87,9 +87,9 @@ export function cleanTags(tags, kind = 'product') {
  * Anonymous reviews are signed by the shop's customers as a whole.
  */
 export function reviewerName(fullName, anonymous) {
-  if (anonymous) return 'Khách hàng Sprouty';
+  if (anonymous) return 'Khách hàng Bud';
   const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'Khách hàng Sprouty';
+  if (parts.length === 0) return 'Khách hàng Bud';
   if (parts.length === 1) return parts[0];
   return `${parts.slice(1).join(' ')} ${parts[0].charAt(0).toUpperCase()}.`;
 }
@@ -220,7 +220,7 @@ export function ownWorkshopReview(r) {
 /**
  * The sessions this parent may review: bookings of theirs that staff checked
  * in at the door. A seat that was paid for but never used says nothing about
- * the day, so it does not count; neither does a session Sprouty called off.
+ * the day, so it does not count; neither does a session Bud called off.
  */
 export async function reviewableWorkshops(prisma, userId) {
   const rows = await prisma.workshopRegistration.findMany({

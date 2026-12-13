@@ -1,7 +1,7 @@
 /**
  * Icons for the staff area.
  *
- * Deliberately nothing like SproutyIcon. That set is drawn for a six-year-old:
+ * Deliberately nothing like BudIcon. That set is drawn for a six-year-old:
  * thick crayon strokes, a colour fill behind every line. This one is drawn for
  * someone who looks at the same screen for six hours: one weight, no fill, no
  * colour of its own, sized to sit on a line of text without shouting.

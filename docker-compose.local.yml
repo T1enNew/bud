@@ -11,15 +11,15 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: sprouty
-      POSTGRES_USER: sprouty
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sprouty_local_pass}
+      POSTGRES_DB: bud
+      POSTGRES_USER: bud
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bud_local_pass}
     ports:
       - "5432:5432"
     volumes:
       - postgres_local_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sprouty -d sprouty"]
+      test: ["CMD-SHELL", "pg_isready -U bud -d bud"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -30,7 +30,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://sprouty:${POSTGRES_PASSWORD_URLENC:-sprouty_local_pass}@postgres:5432/sprouty?schema=public
+      DATABASE_URL: postgresql://bud:${POSTGRES_PASSWORD_URLENC:-bud_local_pass}@postgres:5432/bud?schema=public
       NODE_ENV: development
       COOKIE_SECURE: "false"
       ALLOW_FAKE_PAYMENTS: "true"

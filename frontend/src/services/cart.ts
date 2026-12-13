@@ -20,7 +20,7 @@ export interface CartLine {
   qty: number;
 }
 
-const STORAGE_KEY = 'sprouty_cart';
+const STORAGE_KEY = 'bud_cart';
 
 let items: CartLine[] = [];
 let catalog: Record<number, any> = {};

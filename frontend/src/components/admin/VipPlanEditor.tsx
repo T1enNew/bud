@@ -7,7 +7,7 @@ import { showToast } from '@/services/toast';
 import { planLength, planPerMonth } from '@/services/membership';
 import { formatPrice } from '@/types/product';
 import type { AdminProduct } from '@/components/ProductEditor';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { VIP_PERKS } from '@/data/vip-perks';
 
 /** The lengths plans are usually sold in; any other is typed in days. */
@@ -253,7 +253,7 @@ export function VipPlanEditor({
             <strong>Gói nào cũng có</strong>
             <ul>
               {VIP_PERKS.map((perk) => (
-                <li key={perk.label}><SproutyIcon name={perk.icon} size={14} />{perk.label}</li>
+                <li key={perk.label}><BudIcon name={perk.icon} size={14} />{perk.label}</li>
               ))}
             </ul>
           </div>

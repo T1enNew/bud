@@ -86,7 +86,7 @@ export function ThumbStudio() {
     }
     clearTimeout(idle.current);
     busy.current = key;
-    web.current?.injectJavaScript(`window.__sproutyThumb(${JSON.stringify(key)}, ${JSON.stringify(props)}); true;`);
+    web.current?.injectJavaScript(`window.__budThumb(${JSON.stringify(key)}, ${JSON.stringify(props)}); true;`);
   }
 
   useEffect(() => {

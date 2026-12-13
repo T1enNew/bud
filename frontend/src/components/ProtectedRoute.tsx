@@ -1,6 +1,6 @@
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { roleLandingPath, useAuth } from '@/contexts/AuthContext';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { loginHref } from '@/services/auth-nav';
 
 /**
@@ -22,7 +22,7 @@ export function ProtectedRoute({ role }: { role?: 'employee' | 'admin' }) {
     return (
       <div className="route-gate">
         <span className="route-gate-icon">
-          <SproutyIcon name="clock" size={30} />
+          <BudIcon name="clock" size={30} />
         </span>
         <p>Đang kiểm tra quyền truy cập…</p>
       </div>
@@ -46,7 +46,7 @@ export function ProtectedRoute({ role }: { role?: 'employee' | 'admin' }) {
     return (
       <div className="route-gate">
         <span className="route-gate-icon denied">
-          <SproutyIcon name="lock" size={30} />
+          <BudIcon name="lock" size={30} />
         </span>
         <h2>Trang này không dành cho tài khoản của bạn</h2>
         <p>

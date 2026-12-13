@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { CartLine } from '@/services/cart';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 
 const CATEGORY_BG: Record<string, string> = {
   kit: 'var(--terra-bg)',
@@ -25,7 +25,7 @@ export function CartThumb({ item, size }: { item: CartLine; size: number }) {
   return (
     <span className="ct-thumb" style={{ width: size, height: size, background: CATEGORY_BG[item.cat] ?? 'var(--cream)' }}>
       {failed ? (
-        <SproutyIcon name="pot" size={Math.round(size * 0.4)} />
+        <BudIcon name="pot" size={Math.round(size * 0.4)} />
       ) : (
         <img src={lineImage(item)} alt="" onError={() => setFailed(true)} />
       )}

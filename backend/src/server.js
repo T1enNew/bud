@@ -137,12 +137,12 @@ await app.register(fastifyCors, {
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'X-CSRF-Token', 'Authorization', 'X-Sprouty-Client'],
+  allowedHeaders: ['Content-Type', 'X-CSRF-Token', 'Authorization', 'X-Bud-Client'],
 });
 
 // Cookie parser (needed for session cookie reading)
 const cookieSecret = process.env.COOKIE_SECRET
-  || 'sprouty-dev-change-this-in-production-use-32-char-random-string';
+  || 'bud-dev-change-this-in-production-use-32-char-random-string';
 if (!isProd && !process.env.COOKIE_SECRET) {
   console.warn('WARN: COOKIE_SECRET not set, using insecure development default.');
 }
@@ -241,4 +241,4 @@ app.setErrorHandler(errorHandler);
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
 await app.listen({ port: PORT, host: HOST });
-console.log(`🚀 Sprouty backend · http://${HOST}:${PORT}`);
+console.log(`🚀 Bud backend · http://${HOST}:${PORT}`);

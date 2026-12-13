@@ -1,5 +1,5 @@
 /**
- * Ships the website's product photos and Sprouty illustrations inside the app,
+ * Ships the website's product photos and Bud illustrations inside the app,
  * scaled for a phone.
  *
  * The API names seeded product photos by their website path
@@ -27,12 +27,12 @@ const to = resolve(root, 'assets/web');
  */
 const FOLDERS = [
   ['assets/images/products', 900],
-  ['assets/images/sprouty-icons', 360],
+  ['assets/images/bud-icons', 360],
   ['assets/images/workshop/register', 800, 'photo'],
 ];
-/** Single pictures outside those folders: the Sprouty AI mark. */
+/** Single pictures outside those folders: the Bud AI mark. */
 const FILES = [
-  ['assets/images/sprouty-mark.png', 160],
+  ['assets/images/bud-mark.png', 160],
 ];
 const IMAGE = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 

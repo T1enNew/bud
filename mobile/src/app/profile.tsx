@@ -9,7 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { formatDate } from '@/lib/format';
 import { colors, fonts, radius } from '@/theme';
 
-/** Thông tin tài khoản: the name Sprouty uses, and the password. */
+/** Thông tin tài khoản: the name Bud uses, and the password. */
 export default function Profile() {
   const { user, ready, setUser } = useAuth();
   const toast = useToast();

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FAQ_DATA, type FaqGroupKey } from '@/data/faq';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import './Faq.css';
 
 const GROUPS: Array<{ key: FaqGroupKey; icon: IconName; title: string }> = [
@@ -57,7 +57,7 @@ export default function Faq() {
             Tìm câu trả lời nhanh cho mọi thắc mắc về sản phẩm, đặt hàng và Cây Kỷ Niệm.
           </p>
           <div className="faq-search-wrap">
-            <span className="faq-search-icon"><SproutyIcon name="search" size={18} /></span>
+            <span className="faq-search-icon"><BudIcon name="search" size={18} /></span>
             <input
               className="faq-search"
               type="text"
@@ -80,7 +80,7 @@ export default function Faq() {
                   className={`faq-nav-item${activeNav === group.key ? ' active' : ''}`}
                   onClick={() => scrollToGroup(group.key)}
                 >
-                  <SproutyIcon name={group.icon} size={16} /> {group.title}
+                  <BudIcon name={group.icon} size={16} /> {group.title}
                 </button>
               ))}
             </aside>
@@ -95,7 +95,7 @@ export default function Faq() {
                   }}
                 >
                   <div className="faq-group-title">
-                    <div className="faq-group-icon"><SproutyIcon name={group.icon} size={22} /></div>
+                    <div className="faq-group-icon"><BudIcon name={group.icon} size={22} /></div>
                     {group.title}
                   </div>
 
@@ -121,7 +121,7 @@ export default function Faq() {
 
               {nothingFound && (
                 <div className="faq-empty">
-                  <div className="faq-empty-icon"><SproutyIcon name="search" size={40} /></div>
+                  <div className="faq-empty-icon"><BudIcon name="search" size={40} /></div>
                   <p>
                     Không tìm thấy kết quả cho &ldquo;{query.trim()}&rdquo;.
                     <br />
@@ -132,17 +132,17 @@ export default function Faq() {
 
               {!nothingFound && (
                 <div className="contact-cta">
-                  <div className="faq-cta-icon"><SproutyIcon name="chat" size={44} /></div>
+                  <div className="faq-cta-icon"><BudIcon name="chat" size={44} /></div>
                   <h3>Chưa tìm thấy câu trả lời?</h3>
                   <p>
-                    Đội ngũ hỗ trợ Sprouty luôn sẵn sàng giải đáp mọi thắc mắc của bạn trong vòng 24 giờ.
+                    Đội ngũ hỗ trợ Bud luôn sẵn sàng giải đáp mọi thắc mắc của bạn trong vòng 24 giờ.
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap' }}>
                     <Link to="/contact" className="btn btn-white btn-lg">
-                      <SproutyIcon name="mail" size={17} /> Liên hệ ngay
+                      <BudIcon name="mail" size={17} /> Liên hệ ngay
                     </Link>
                     <Link to="/ai" className="btn btn-white-ol btn-lg">
-                      <SproutyIcon name="chat" size={17} /> Hỏi AI Sprouty
+                      <BudIcon name="chat" size={17} /> Hỏi AI Bud
                     </Link>
                   </div>
                 </div>

@@ -19,7 +19,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { API } from '@/services/api';
 import { showToast } from '@/services/toast';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 const PlantViewer3D = lazy(() => import('@/components/PlantViewer3D'));
 import { GardenStyle, type GardenBenefits } from '@/components/GardenStyle';
 import { SpeciesProfile } from '@/components/SpeciesProfile';
@@ -139,7 +139,7 @@ function MetricRing({
           <circle cx="32" cy="32" r={R} className="ring-track" />
         </svg>
         <span className="ring-icon">
-          <SproutyIcon name={off.locked ? 'lock' : icon} size={20} />
+          <BudIcon name={off.locked ? 'lock' : icon} size={20} />
         </span>
         <div className="ring-read">
           <strong>Chưa đo</strong>
@@ -148,7 +148,7 @@ function MetricRing({
             <span className="ring-lock">Mở ở chặng {off.locked}</span>
           ) : (
             <button type="button" className="ring-plug" title={`Cắm ${off.sensor} vào bảng mạch`} onClick={off.onPlug}>
-              <SproutyIcon name="plus" size={12} /> Nối cảm biến
+              <BudIcon name="plus" size={12} /> Nối cảm biến
             </button>
           )}
         </div>
@@ -173,7 +173,7 @@ function MetricRing({
         />
       </svg>
       <span className="ring-icon">
-        <SproutyIcon name={icon} size={20} />
+        <BudIcon name={icon} size={20} />
       </span>
       <div className="ring-read">
         {/* The plain-words verdict leads; the measurement follows it. */}
@@ -290,7 +290,7 @@ function PlantVideos({
   return (
     <div ref={anchorRef} className={`pd-panel pd-log pd-videos${open ? ' open' : ''}`}>
       <button className="pd-log-toggle" aria-expanded={open} onClick={() => onToggle(!open)}>
-        <SproutyIcon name="camera" size={20} />
+        <BudIcon name="camera" size={20} />
         <span>
           <strong>Video hướng dẫn</strong>
           <em>
@@ -299,7 +299,7 @@ function PlantVideos({
             {open ? '' : ' · bấm để xem'}
           </em>
         </span>
-        <SproutyIcon name="arrow-down" size={18} className="pd-log-chevron" />
+        <BudIcon name="arrow-down" size={18} className="pd-log-chevron" />
       </button>
       {open && (
         <div className="pd-log-body">
@@ -588,16 +588,16 @@ export default function PlantDetail() {
       ]);
     } catch (err: any) {
       // Take the question back out: it was never recorded, and leaving it in
-      // the thread would imply Sprouty AI chose not to answer.
+      // the thread would imply Bud AI chose not to answer.
       setMessages((prev) => prev.filter((m) => m.id !== pending.id));
-      showToast(err?.message || 'Sprouty AI đang nghỉ một chút, thử lại sau nhé.', 'error');
+      showToast(err?.message || 'Bud AI đang nghỉ một chút, thử lại sau nhé.', 'error');
     } finally {
       setCoachBusy(false);
     }
   }
 
   async function clearCoach() {
-    if (!await confirmAction('Xoá toàn bộ lịch sử trò chuyện với Sprouty AI?')) return;
+    if (!await confirmAction('Xoá toàn bộ lịch sử trò chuyện với Bud AI?')) return;
     try {
       await API.plants.clearCoach(plantId);
       setMessages([]);
@@ -722,9 +722,9 @@ export default function PlantDetail() {
             </div>
 
             <Link to={`/tree?id=${plant.productId}&plant=${plant.id}`} className="pd-hero-album">
-              <SproutyIcon name="album" size={19} />
+              <BudIcon name="album" size={19} />
               Album kỷ niệm
-              <SproutyIcon name="arrow-right" size={16} />
+              <BudIcon name="arrow-right" size={16} />
             </Link>
           </div>
 
@@ -778,7 +778,7 @@ export default function PlantDetail() {
                   wind={wind}
                 /></Suspense>
                 <div className="pd-clock">
-                  <SproutyIcon name={garden?.scene === 'night' ? 'moon' : garden && garden.scene !== 'natural' ? 'sparkle' : plant.environment.isDay ? 'sun' : 'moon'} size={17} />
+                  <BudIcon name={garden?.scene === 'night' ? 'moon' : garden && garden.scene !== 'natural' ? 'sparkle' : plant.environment.isDay ? 'sun' : 'moon'} size={17} />
                   {/* A VIP scene is the same place at any hour, so the pill names
                       the scene instead of claiming it is daytime under a night sky. */}
                   {garden && garden.scene !== 'natural'
@@ -806,7 +806,7 @@ export default function PlantDetail() {
               {dead && (
                 <div className="pd-dead" role="status">
                   <span className="pd-dead-icon">
-                    <SproutyIcon name="leaf" size={30} />
+                    <BudIcon name="leaf" size={30} />
                   </span>
                   <strong>Cây đã héo khô</strong>
                   <p>
@@ -814,7 +814,7 @@ export default function PlantDetail() {
                     miễn phí, lần này nhớ ghé chăm đều tay nhé.
                   </p>
                   <button className="btn btn-primary" disabled={replanting} onClick={() => void replant()}>
-                    <SproutyIcon name="seed" size={18} /> {replanting ? 'Đang gieo…' : 'Gieo lại từ hạt'}
+                    <BudIcon name="seed" size={18} /> {replanting ? 'Đang gieo…' : 'Gieo lại từ hạt'}
                   </button>
                 </div>
               )}
@@ -850,7 +850,7 @@ export default function PlantDetail() {
                         setRenaming(true);
                       }}
                     >
-                      <SproutyIcon name="pencil" size={17} />
+                      <BudIcon name="pencil" size={17} />
                     </button>
                   </>
                 )}
@@ -861,7 +861,7 @@ export default function PlantDetail() {
 
               <div className="pd-badges">
                 <span className={`pd-badge pd-badge-health pd-h-${plant.healthState.id}`}>
-                  <SproutyIcon name="heart" size={17} />
+                  <BudIcon name="heart" size={17} />
                   {plant.healthState.label}{dead ? '' : ` ${Math.round(plant.health)}%`}
                 </span>
                 {plant.keeper.on && !dead && (
@@ -869,31 +869,31 @@ export default function PlantDetail() {
                     className="pd-badge pd-badge-keeper"
                     title="Bộ chăm tự động (VIP) đang bật: khi cây sắp héo nó tự tưới, bón phân, bắt sâu để cây không héo khô. Cây vẫn chỉ lớn khi bạn tự chăm."
                   >
-                    <SproutyIcon name="shield" size={17} />
+                    <BudIcon name="shield" size={17} />
                     Bộ chăm tự động
                   </span>
                 )}
                 {plant.attempt > 1 && (
                   <span className="pd-badge pd-badge-attempt">
-                    <SproutyIcon name="seed" size={17} />
+                    <BudIcon name="seed" size={17} />
                     Lần trồng thứ {plant.attempt}
                   </span>
                 )}
                 {plant.season > 1 && (
                   <span className="pd-badge pd-badge-attempt">
-                    <SproutyIcon name="seed" size={17} />
+                    <BudIcon name="seed" size={17} />
                     Vụ {plant.season}
                   </span>
                 )}
                 {plant.harvestCount > 0 && (
                   <span className="pd-badge pd-badge-harvest">
-                    <SproutyIcon name="harvest" size={17} />
+                    <BudIcon name="harvest" size={17} />
                     {harvested ? `Đã hái ${plant.harvestCount} đợt` : `Đã hái ${plant.harvestCount}/${plant.harvestsMax} đợt`}
                   </span>
                 )}
                 {plant.careStreak > 0 && (
                   <span className="pd-badge pd-badge-streak">
-                    <SproutyIcon name="bolt" size={17} />
+                    <BudIcon name="bolt" size={17} />
                     {plant.careStreak} ngày liên tục
                   </span>
                 )}
@@ -930,7 +930,7 @@ export default function PlantDetail() {
                     <ul>
                       {plant.tasks.map((t) => (
                         <li key={t.action} className={t.done >= t.need ? 'is-done' : ''}>
-                          <SproutyIcon name={t.done >= t.need ? 'check' : t.icon} size={14} />
+                          <BudIcon name={t.done >= t.need ? 'check' : t.icon} size={14} />
                           {t.label}
                           <b>
                             {t.done}/{t.need}
@@ -949,7 +949,7 @@ export default function PlantDetail() {
               {!dead && (
                 <div className={`pd-todo${harvested ? ' is-done' : ''}${critical ? ' is-danger' : ''}`}>
                   <span className="pd-todo-icon">
-                    <SproutyIcon name={harvested ? 'trophy' : critical ? 'warning' : plant.nextStep.icon} size={24} />
+                    <BudIcon name={harvested ? 'trophy' : critical ? 'warning' : plant.nextStep.icon} size={24} />
                   </span>
                   <div>
                     <span className="pd-todo-kicker">
@@ -976,26 +976,26 @@ export default function PlantDetail() {
                     {critical && !plant.keeper.vip && (
                       <Link className="pd-todo-vip" to="/vip">
                         Bận quá? VIP có Bộ chăm tự động giữ cây không bao giờ héo khô
-                        <SproutyIcon name="arrow-right" size={14} />
+                        <BudIcon name="arrow-right" size={14} />
                       </Link>
                     )}
                     {critical && plant.keeper.vip && !plant.keeper.on && (
                       <button type="button" className="pd-todo-vip" onClick={() => openIot('auto_care')}>
                         Lắp và bật Bộ chăm tự động trong Trạm IoT để cây không héo khô
-                        <SproutyIcon name="arrow-right" size={14} />
+                        <BudIcon name="arrow-right" size={14} />
                       </button>
                     )}
                     {/* Finished: its certificate, and its seeds for a new season. */}
                     {harvested && lastHarvest && (
                       <div className="pd-todo-actions">
                         <button type="button" className="btn btn-primary btn-sm" onClick={() => openCertificate(lastHarvest)}>
-                          <SproutyIcon name="trophy" size={15} /> Xem chứng nhận
+                          <BudIcon name="trophy" size={15} /> Xem chứng nhận
                         </button>
                         {plant.seedsReady && (plant.seedsNeedVip ? (
                           <Link to="/vip" className="btn btn-ghost btn-sm">Gieo vụ tiếp với VIP</Link>
                         ) : (
                           <button type="button" className="btn btn-ghost btn-sm" onClick={sowSeeds} disabled={sowing}>
-                            <SproutyIcon name="seed" size={15} /> {sowing ? 'Đang gieo…' : 'Gieo vụ mới'}
+                            <BudIcon name="seed" size={15} /> {sowing ? 'Đang gieo…' : 'Gieo vụ mới'}
                           </button>
                         ))}
                       </div>
@@ -1006,12 +1006,12 @@ export default function PlantDetail() {
 
               <div className="pd-guide-row">
                 <button className="guide-open-btn pd-guide-btn" onClick={openGuide}>
-                  <SproutyIcon name="info" size={17} />
+                  <BudIcon name="info" size={17} />
                   Cây cần gì? Xem hướng dẫn
                 </button>
                 {videoCount > 0 && (
                   <button className="guide-open-btn pd-guide-btn" onClick={openVideos}>
-                    <SproutyIcon name="camera" size={17} />
+                    <BudIcon name="camera" size={17} />
                     Video hướng dẫn ({videoCount})
                   </button>
                 )}
@@ -1031,7 +1031,7 @@ export default function PlantDetail() {
                 >
                   {i > 0 && <span className="pdj-line" aria-hidden="true" />}
                   <span className="pdj-dot">
-                    <SproutyIcon name={s.reached && !s.current ? 'check' : s.icon} size={18} />
+                    <BudIcon name={s.reached && !s.current ? 'check' : s.icon} size={18} />
                   </span>
                   <span className="pdj-label">{s.label}</span>
                 </div>
@@ -1046,12 +1046,12 @@ export default function PlantDetail() {
               drawn with. */}
           <div className={`pd-panel pd-log pd-garden${gardenOpen ? ' open' : ''}`}>
             <button className="pd-log-toggle" aria-expanded={gardenOpen} onClick={() => setGardenOpen((v) => !v)}>
-              <SproutyIcon name="pot" size={20} />
+              <BudIcon name="pot" size={20} />
               <span>
                 <strong>Trang trí vườn</strong>
                 <em>Khung cảnh và chậu cho cây 3D</em>
               </span>
-              <SproutyIcon name="arrow-down" size={18} className="pd-log-chevron" />
+              <BudIcon name="arrow-down" size={18} className="pd-log-chevron" />
             </button>
             <div className="pd-log-body" hidden={!gardenOpen}>
               <GardenStyle onChange={setGarden} />
@@ -1062,12 +1062,12 @@ export default function PlantDetail() {
           {plant.harvests.length > 0 && (
             <div className={`pd-panel pd-log pd-garden pd-harvests${harvestsOpen ? ' open' : ''}`}>
               <button className="pd-log-toggle" aria-expanded={harvestsOpen} onClick={() => setHarvestsOpen((v) => !v)}>
-                <SproutyIcon name="trophy" size={20} />
+                <BudIcon name="trophy" size={20} />
                 <span>
                   <strong>Thành quả · {plant.harvests.length} lần thu hoạch</strong>
                   <em>Giấy chứng nhận và món ngon từ cây</em>
                 </span>
-                <SproutyIcon name="arrow-down" size={18} className="pd-log-chevron" />
+                <BudIcon name="arrow-down" size={18} className="pd-log-chevron" />
               </button>
               <div className="pd-log-body" hidden={!harvestsOpen}>
                 <ul className="pd-harvest-list">
@@ -1084,7 +1084,7 @@ export default function PlantDetail() {
                 </ul>
                 {plant.recipe && (
                   <div className="pd-recipe">
-                    <h3><SproutyIcon name="heart" size={17} /> {plant.recipe.title}</h3>
+                    <h3><BudIcon name="heart" size={17} /> {plant.recipe.title}</h3>
                     <ol>{plant.recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
                     <p>{plant.recipe.note}</p>
                   </div>
@@ -1099,12 +1099,12 @@ export default function PlantDetail() {
           {(plant.speciesProfile || plant.cultivation) && (
             <div className={`pd-panel pd-log pd-garden pd-species${speciesOpen ? ' open' : ''}`}>
               <button className="pd-log-toggle" aria-expanded={speciesOpen} onClick={() => setSpeciesOpen((v) => !v)}>
-                <SproutyIcon name="book" size={20} />
+                <BudIcon name="book" size={20} />
                 <span>
                   <strong>Hồ sơ giống · {plant.speciesLabel}</strong>
                   <em>Xuất xứ, câu chuyện, cách trồng ngoài đời thật</em>
                 </span>
-                <SproutyIcon name="arrow-down" size={18} className="pd-log-chevron" />
+                <BudIcon name="arrow-down" size={18} className="pd-log-chevron" />
               </button>
               <div className="pd-log-body" hidden={!speciesOpen}>
                 {plant.speciesProfile && <SpeciesProfile label={plant.speciesLabel} profile={plant.speciesProfile} bare />}
@@ -1112,9 +1112,9 @@ export default function PlantDetail() {
                   <div className="pd-realgrow">
                     <h3>Trồng ngoài đời thật · <em>{plant.cultivation.name}</em></h3>
                     <ol>
-                      <li><SproutyIcon name="seed" size={18} /><span><strong>Gieo</strong>{plant.cultivation.sow}</span></li>
-                      <li><SproutyIcon name="sprout" size={18} /><span><strong>Chăm</strong>{plant.cultivation.support}</span></li>
-                      <li><SproutyIcon name="harvest" size={18} /><span><strong>Thu hoạch</strong>{plant.cultivation.mature}</span></li>
+                      <li><BudIcon name="seed" size={18} /><span><strong>Gieo</strong>{plant.cultivation.sow}</span></li>
+                      <li><BudIcon name="sprout" size={18} /><span><strong>Chăm</strong>{plant.cultivation.support}</span></li>
+                      <li><BudIcon name="harvest" size={18} /><span><strong>Thu hoạch</strong>{plant.cultivation.mature}</span></li>
                     </ol>
                     <small>Mô phỏng giáo dục: thời gian và thang độ ẩm được giản lược. Cây thật còn phụ thuộc giống, đất và khí hậu.</small>
                   </div>
@@ -1136,7 +1136,7 @@ export default function PlantDetail() {
               <div className="pd-panel pd-iot" ref={iotRef}>
                 <div className="pd-panel-head">
                   <h2>
-                    <SproutyIcon name="chart" size={21} /> Trạm IoT
+                    <BudIcon name="chart" size={21} /> Trạm IoT
                   </h2>
                   <p>
                     Mỗi chỉ số cần cảm biến của nó: cắm vào bảng mạch là đọc được ngay, và linh kiện
@@ -1218,7 +1218,7 @@ export default function PlantDetail() {
 
                 <details className="pd-iot-chart">
                   <summary>
-                    <SproutyIcon name="chart" size={17} /> Biểu đồ cảm biến 24 giờ
+                    <BudIcon name="chart" size={17} /> Biểu đồ cảm biến 24 giờ
                   </summary>
                   <SensorChart readings={plant.readings} wired={connected} />
                 </details>
@@ -1243,7 +1243,7 @@ export default function PlantDetail() {
                   aria-expanded={logOpen}
                   onClick={() => setLogOpen((open) => !open)}
                 >
-                  <SproutyIcon name="clock" size={20} />
+                  <BudIcon name="clock" size={20} />
                   <span>
                     <strong>Nhật ký</strong>
                     <em>
@@ -1253,7 +1253,7 @@ export default function PlantDetail() {
                     </em>
                   </span>
                   {!logOpen && feed.length > 0 && <i className="pd-log-dot" />}
-                  <SproutyIcon name="arrow-down" size={18} className="pd-log-chevron" />
+                  <BudIcon name="arrow-down" size={18} className="pd-log-chevron" />
                 </button>
 
                 {logOpen && (
@@ -1262,7 +1262,7 @@ export default function PlantDetail() {
                       <ul className="feed-list">
                         {groupFeed(feed).map((event, i) => (
                           <li key={i} className={`feed-item feed-${event.level}`}>
-                            <SproutyIcon
+                            <BudIcon
                               name={
                                 event.level === 'warn'
                                   ? 'warning'
@@ -1286,7 +1286,7 @@ export default function PlantDetail() {
                       {plant.history.map((entry) => (
                         <li key={entry.id} className={entry.auto ? 'is-auto' : entry.warned ? 'warned' : ''}>
                           <span className="history-icon">
-                            <SproutyIcon name={entry.auto ? 'shield' : entry.icon} size={17} />
+                            <BudIcon name={entry.auto ? 'shield' : entry.icon} size={17} />
                           </span>
                           <div>
                             <strong>
@@ -1314,7 +1314,7 @@ export default function PlantDetail() {
               </div>
             </div>
 
-            {/* Sprouty AI is pinned to the viewport rather than left to scroll
+            {/* Bud AI is pinned to the viewport rather than left to scroll
                 away with the page: the questions a child asks are about the
                 numbers in the left column, so both have to be readable at the
                 same moment. Pinning is also what earns the thread its own
@@ -1327,7 +1327,7 @@ export default function PlantDetail() {
                     <AiBrandMark size={24} />
                   </span>
                   <div className="coach-who">
-                    <strong>Sprouty AI</strong>
+                    <strong>Bud AI</strong>
                     <small className="coach-tagline">Bạn đồng hành chăm cây</small>
                     <span className={`coach-status${coachBusy ? ' busy' : ''}`}>
                       <i />
@@ -1341,7 +1341,7 @@ export default function PlantDetail() {
                       aria-label="Xoá lịch sử trò chuyện"
                       onClick={clearCoach}
                     >
-                      <SproutyIcon name="trash" size={16} />
+                      <BudIcon name="trash" size={16} />
                     </button>
                   )}
                 </header>
@@ -1356,7 +1356,7 @@ export default function PlantDetail() {
                         <AiBrandMark size={30} />
                       </span>
                       <p>
-                        Chào bạn! Mình là <b>Sprouty AI</b>. Mình nhìn được hết cảm biến của{' '}
+                        Chào bạn! Mình là <b>Bud AI</b>. Mình nhìn được hết cảm biến của{' '}
                         {plant.nickname} và sẽ nói cho bạn biết cây đang cần gì.
                       </p>
                       <button className="coach-ask" onClick={() => askCoach()}>
@@ -1392,7 +1392,7 @@ export default function PlantDetail() {
                       </span>
                       <div
                         className="coach-bubble coach-typing"
-                        aria-label="Sprouty AI đang trả lời"
+                        aria-label="Bud AI đang trả lời"
                       >
                         <i />
                         <i />
@@ -1406,7 +1406,7 @@ export default function PlantDetail() {
                     the alternative is yanking the thread down under them. */}
                 {!atBottom && messages.length > 0 && (
                   <button className="coach-jump" onClick={() => scrollThread('smooth')}>
-                    <SproutyIcon name="arrow-down" size={15} />
+                    <BudIcon name="arrow-down" size={15} />
                     Câu trả lời mới nhất
                   </button>
                 )}
@@ -1445,7 +1445,7 @@ export default function PlantDetail() {
                       disabled={coachBusy || !question.trim()}
                       onClick={() => askCoach(question.trim())}
                     >
-                      <SproutyIcon name="arrow-right" size={18} />
+                      <BudIcon name="arrow-right" size={18} />
                     </button>
                   </div>
                 </div>

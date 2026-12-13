@@ -161,7 +161,7 @@ function Tile({
                 <path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.6" fill="none" />
               </svg>
             ) : (
-              <img src="/assets/images/sprouty-icons/VIP.png" alt="" />
+              <img src="/assets/images/bud-icons/VIP.png" alt="" />
             )}
             VIP
           </span>
@@ -263,7 +263,7 @@ export function GardenStyle({ onChange }: { onChange: (value: GardenBenefits) =>
           <span className={`gs-badge${vip ? ' is-vip' : ''}`}>
             {vip ? (
               <>
-                <img src="/assets/images/sprouty-icons/VIP.png" alt="" />
+                <img src="/assets/images/bud-icons/VIP.png" alt="" />
                 VIP Garden
               </>
             ) : (

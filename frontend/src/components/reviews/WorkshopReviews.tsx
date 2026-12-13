@@ -13,7 +13,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { API } from '@/services/api';
 import { useAuth } from '@/contexts/AuthContext';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { formatWorkshopWhen } from '@/types/workshop';
 import { ReviewDialog } from './ReviewDialog';
 import { ReviewsPanel } from './ReviewsPanel';
@@ -65,19 +65,19 @@ export function WorkshopReviewsSection({ onSummary }: { onSummary?: (summary: Ra
         <br />Chia sẻ cảm nhận để giúp phụ huynh khác chọn buổi phù hợp.
       </p>
       <button type="button" className="rv-btn is-primary" onClick={() => setWriting(pending[0])}>
-        <SproutyIcon name="star" size={15} /> Viết đánh giá
+        <BudIcon name="star" size={15} /> Viết đánh giá
       </button>
     </>
   ) : mine && mine.reviews.length > 0 ? (
     <>
-      <p><b>Bạn đã đánh giá {mine.reviews.length} buổi</b><br />Cảm ơn bạn đã chia sẻ cùng Sprouty.</p>
+      <p><b>Bạn đã đánh giá {mine.reviews.length} buổi</b><br />Cảm ơn bạn đã chia sẻ cùng Bud.</p>
       <Link to="/my-workshops" className="rv-btn">
-        <SproutyIcon name="ticket" size={15} /> Workshop của tôi
+        <BudIcon name="ticket" size={15} /> Workshop của tôi
       </Link>
     </>
   ) : (
     <p className="rv-cta-muted">
-      <SproutyIcon name="check" size={15} /> Mọi đánh giá đều từ phụ huynh đã đưa bé tham gia và được điểm danh tại buổi học.
+      <BudIcon name="check" size={15} /> Mọi đánh giá đều từ phụ huynh đã đưa bé tham gia và được điểm danh tại buổi học.
     </p>
   );
 
@@ -102,7 +102,7 @@ export function WorkshopReviewsSection({ onSummary }: { onSummary?: (summary: Ra
           onSummary={report}
           context={(r) => r.workshop && (
             <span className="rv-item-context">
-              <SproutyIcon name="ticket" size={14} />
+              <BudIcon name="ticket" size={14} />
               <span>{r.workshop.title} · {reviewDate(r.workshop.dateTime)}</span>
             </span>
           )}

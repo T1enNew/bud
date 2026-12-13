@@ -65,7 +65,7 @@ const noHtml = (label) => z.string().refine(
   { message: `${label} không được chứa ký tự < hoặc >.` }
 );
 
-// shippingAddress is optional, and no longer asked for at checkout: Sprouty
+// shippingAddress is optional, and no longer asked for at checkout: Bud
 // sells simulated plants now, so there is no parcel for any product in the
 // catalogue. The column and this field stay because historic orders carry real
 // addresses, and because `requiresShipping` below is the one place to change
@@ -114,7 +114,7 @@ function buildPurchaseRedeemCode(orderId, userId, productId, unit = 0) {
     if (process.env.NODE_ENV === 'production') {
       throw new AppError('Máy chủ chưa được cấu hình đúng (REDEEM_CODE_SECRET).', 500);
     }
-    return buildWithSecret('sprouty-dev-redeem-code-secret', orderId, userId, productId, unit);
+    return buildWithSecret('bud-dev-redeem-code-secret', orderId, userId, productId, unit);
   }
   return buildWithSecret(secret, orderId, userId, productId, unit);
 }
@@ -476,7 +476,7 @@ export default async function orderRoutes(fastify) {
       return reply.code(409).send({
         message: order.status === 'cancelled'
           ? 'Đơn đã huỷ.'
-          : 'Đơn đã được gửi đi — vui lòng liên hệ Sprouty để đổi địa chỉ giao hàng.',
+          : 'Đơn đã được gửi đi — vui lòng liên hệ Bud để đổi địa chỉ giao hàng.',
       });
     }
 
@@ -490,7 +490,7 @@ export default async function orderRoutes(fastify) {
     } else {
       // The payment page no longer has an address field, so a customer fixing
       // a typo in their name sends none. Keep whatever the order already had —
-      // orders placed before Sprouty went digital carry a real address, and
+      // orders placed before Bud went digital carry a real address, and
       // overwriting it with the placeholder would destroy a delivery record
       // staff may still need.
       shippingAddress = shippingAddress || order.shippingAddress || NO_SHIPPING_PLACEHOLDER;
@@ -507,7 +507,7 @@ export default async function orderRoutes(fastify) {
       },
     });
     if (!count) {
-      return reply.code(409).send({ message: 'Đơn vừa được gửi đi — vui lòng liên hệ Sprouty để đổi địa chỉ giao hàng.' });
+      return reply.code(409).send({ message: 'Đơn vừa được gửi đi — vui lòng liên hệ Bud để đổi địa chỉ giao hàng.' });
     }
     if (order.paidAt) {
       await auditLog(fastify.prisma, req.user.id, 'order.shipping.updated', 'Order', order.id, {

@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════
-   SPROUTY — Design System migration layer
-   Preserves the existing layout system with Sprouty identity.
+   BUD — Design System migration layer
+   Preserves the existing layout system with Bud identity.
    ═══════════════════════════════════════════════════════ */
 
 @import './fonts.css';
@@ -717,7 +717,7 @@ strong{color:var(--ink-2)}
 @media(max-width:1024px){.filter-mob-btn{display:flex}}
 
 /* ══════════════════════════════════════════════════════
-   SPROUTY — UI Polish v6.1
+   BUD — UI Polish v6.1
    Forms, inputs, selects — consistent premium feel
    ══════════════════════════════════════════════════════ */
 
@@ -1063,7 +1063,7 @@ input[type="range"]::-webkit-slider-thumb:hover { transform:scale(1.2) }
 }
 
 /* ══════════════════════════════════════════════════════
-   SPROUTY — UI Polish v6.2: Missing classes + PDP fixes
+   BUD — UI Polish v6.2: Missing classes + PDP fixes
    ══════════════════════════════════════════════════════ */
 
 /* ── Page hero base ─────────────────────────────────── */
@@ -1575,7 +1575,7 @@ input[type="range"]::-webkit-slider-thumb:hover { transform:scale(1.2) }
   position:relative; overflow:hidden;
   border-radius:16px; cursor:pointer;
   background:linear-gradient(135deg,var(--sage-bg),var(--orange-pale));
-  /* Sprouty icon gallery keeps the editorial grid without old workshop photos */
+  /* Bud icon gallery keeps the editorial grid without old workshop photos */
 }
 .ws-photo img {
   width:100%; height:100%;

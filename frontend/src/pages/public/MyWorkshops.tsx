@@ -6,7 +6,7 @@ import { API } from '@/services/api';
 import { showToast } from '@/services/toast';
 import { formatPrice } from '@/types/product';
 import { TicketQr } from '@/components/TicketQr';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { refreshRewards } from '@/components/PromoBanner';
 import { Pager } from '@/components/Pager';
 import {
@@ -37,12 +37,12 @@ type ReviewSession = Pick<MyWorkshopRegistration['workshop'], 'id' | 'title' | '
  * because paying is the approval and an unpaid seat is not held regardless of
  * what anyone ticked.
  */
-/** Sprouty called the session off: the booking itself was never cancelled. */
+/** Bud called the session off: the booking itself was never cancelled. */
 const sessionCancelled = (r: MyWorkshopRegistration) => r.workshop.status === 'cancelled';
 
 function bookingState(r: MyWorkshopRegistration) {
   if (r.status === 'cancelled') return { label: 'Đã huỷ', cls: 'cancelled' };
-  if (sessionCancelled(r)) return { label: 'Sprouty huỷ buổi', cls: 'cancelled' };
+  if (sessionCancelled(r)) return { label: 'Bud huỷ buổi', cls: 'cancelled' };
   // Attending outranks paying once it has happened: by then the question
   // is no longer whether the seat is held, it is whether the child went.
   if (r.checkedInAt) return { label: 'Đã tham gia', cls: 'attended' };
@@ -143,7 +143,7 @@ export default function MyWorkshops() {
       <main className="container section-sm">
         <h1>Workshop của tôi</h1>
         <div className="myws-empty">
-          <div className="myws-empty-icon"><SproutyIcon name="lock" size={36} /></div>
+          <div className="myws-empty-icon"><BudIcon name="lock" size={36} /></div>
           <p>Đăng nhập để xem các buổi workshop bạn đã đăng ký.</p>
         </div>
       </main>
@@ -170,7 +170,7 @@ export default function MyWorkshops() {
     return (
       <article className={`myws-card${reg.status === 'cancelled' || dropped ? ' cancelled' : ''}`} key={reg.id}>
         <div className="myws-photo">
-          {w.imageUrl ? <img src={w.imageUrl} alt="" /> : <span><SproutyIcon name="ticket" size={30} /></span>}
+          {w.imageUrl ? <img src={w.imageUrl} alt="" /> : <span><BudIcon name="ticket" size={30} /></span>}
         </div>
 
         <div className="myws-main">
@@ -182,17 +182,17 @@ export default function MyWorkshops() {
           </div>
 
           <div className="myws-meta">
-            <span><SproutyIcon name="calendar" size={15} /> {formatWorkshopWhen(w)}</span>
+            <span><BudIcon name="calendar" size={15} /> {formatWorkshopWhen(w)}</span>
             <span>
-              <SproutyIcon name="pin" size={15} /> {formatWorkshopLocation(w)}
+              <BudIcon name="pin" size={15} /> {formatWorkshopLocation(w)}
               <a className="myws-map" href={mapsLink(placeOf(w))} target="_blank" rel="noopener noreferrer">
                 Chỉ đường
               </a>
             </span>
-            <span><SproutyIcon name="child" size={15} /> {reg.childCount} bé{reg.childAge ? ` · ${reg.childAge}` : ''}</span>
+            <span><BudIcon name="child" size={15} /> {reg.childCount} bé{reg.childAge ? ` · ${reg.childAge}` : ''}</span>
           </div>
 
-          {reg.note && <div className="myws-note"><SproutyIcon name="pencil" size={15} /> {reg.note}</div>}
+          {reg.note && <div className="myws-note"><BudIcon name="pencil" size={15} /> {reg.note}</div>}
 
           <div className="myws-pay">
             {reg.amount === 0 ? (
@@ -212,16 +212,16 @@ export default function MyWorkshops() {
 
           {dropped && (
             <div className="myws-warn">
-              <SproutyIcon name="warning" size={16} /> Sprouty đã huỷ buổi này.{' '}
+              <BudIcon name="warning" size={16} /> Bud đã huỷ buổi này.{' '}
               {reg.paidAt
-                ? `Bạn đã thanh toán ${formatPrice(reg.amount)} — vui lòng liên hệ Sprouty để được hoàn tiền.`
+                ? `Bạn đã thanh toán ${formatPrice(reg.amount)} — vui lòng liên hệ Bud để được hoàn tiền.`
                 : 'Bạn không cần làm gì thêm.'}
             </div>
           )}
 
           {needsPayment && reg.paymentMethod === 'onsite' && (
             <div className="myws-warn">
-              <SproutyIcon name="warning" size={16} /> Suất này chưa được đảm bảo. Khi buổi học kín chỗ, chúng tôi ưu tiên những người
+              <BudIcon name="warning" size={16} /> Suất này chưa được đảm bảo. Khi buổi học kín chỗ, chúng tôi ưu tiên những người
               đã thanh toán trước.
             </div>
           )}
@@ -264,7 +264,7 @@ export default function MyWorkshops() {
                 disabled={busyId === reg.id}
                 onClick={() => openPayment(reg)}
               >
-                {busyId === reg.id ? 'Đang tải…' : <><SproutyIcon name="card" size={16} /> Thanh toán ngay</>}
+                {busyId === reg.id ? 'Đang tải…' : <><BudIcon name="card" size={16} /> Thanh toán ngay</>}
               </button>
             )}
             {reg.upcoming && reg.status !== 'cancelled' && !dropped && !reg.checkedInAt && (
@@ -284,7 +284,7 @@ export default function MyWorkshops() {
               </button>
             ) : canReview.has(w.id) && reg.checkedInAt ? (
               <button type="button" className="myws-review" onClick={() => setWriting({ session: w, existing: null })}>
-                <SproutyIcon name="star" size={15} /> Đánh giá buổi học
+                <BudIcon name="star" size={15} /> Đánh giá buổi học
               </button>
             ) : null}
           </div>
@@ -301,7 +301,7 @@ export default function MyWorkshops() {
       {state === 'loading' && <div className="myws-empty">Đang tải…</div>}
       {state === 'error' && (
         <div className="myws-empty">
-          <div className="myws-empty-icon"><SproutyIcon name="warning" size={36} /></div>
+          <div className="myws-empty-icon"><BudIcon name="warning" size={36} /></div>
           <p>{error}</p>
           <button className="btn btn-ghost btn-sm" onClick={load}>
             Thử lại
@@ -311,7 +311,7 @@ export default function MyWorkshops() {
 
       {state === 'ready' && rows.length === 0 && (
         <div className="myws-empty">
-          <div className="myws-empty-icon"><SproutyIcon name="ticket" size={36} /></div>
+          <div className="myws-empty-icon"><BudIcon name="ticket" size={36} /></div>
           <p>Bạn chưa đăng ký buổi workshop nào.</p>
           <Link to="/workshop" className="btn btn-primary" style={{ marginTop: 12 }}>
             Xem lịch workshop
@@ -324,7 +324,7 @@ export default function MyWorkshops() {
       {state === 'ready' && toReview.length > 0 && (
         <div className="myws-review-ask">
           <span className="myws-review-ask-thumb">
-            {toReview[0].workshop.imageUrl ? <img src={toReview[0].workshop.imageUrl} alt="" /> : <SproutyIcon name="ticket" size={20} />}
+            {toReview[0].workshop.imageUrl ? <img src={toReview[0].workshop.imageUrl} alt="" /> : <BudIcon name="ticket" size={20} />}
           </span>
           <span className="myws-review-ask-text">
             <b>{toReview.length === 1 ? `Bé thấy buổi "${toReview[0].workshop.title}" thế nào?` : `${toReview.length} buổi bé đã tham gia đang chờ bạn đánh giá`}</b>
@@ -396,7 +396,7 @@ export default function MyWorkshops() {
               ✕
             </button>
             <div className="ws-done">
-              <div className="ws-done-icon"><SproutyIcon name="card" size={36} /></div>
+              <div className="ws-done-icon"><BudIcon name="card" size={36} /></div>
               <h3>Chuyển khoản giữ chỗ</h3>
               <p>
                 Quét mã để thanh toán <strong>{payment.reg.workshop.title}</strong>. Suất được xác

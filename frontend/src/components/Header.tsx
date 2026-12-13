@@ -4,7 +4,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useCart } from '@/contexts/CartContext';
 import { loginHref } from '@/services/auth-nav';
 import { tierLabel } from '@/services/membership';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudLogo } from '@/components/BudLogo';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 
 const ROLE_VN = { customer: 'Khách hàng', employee: 'Nhân viên', admin: 'Quản trị viên' } as const;
 
@@ -87,7 +88,7 @@ function UserMenu({ onClose }: { onClose: () => void }) {
       </div>
       {items.map((item, i) => (
         <div key={i} className={`user-menu-item${item.danger ? ' is-danger' : ''}`} onClick={item.onClick}>
-          <SproutyIcon name={item.icon} size={18} />
+          <BudIcon name={item.icon} size={18} />
           {item.label}
         </div>
       ))}
@@ -106,14 +107,8 @@ export function Header() {
     <>
       <header className="site-header">
         <div className="container navbar">
-          <Link className="brand" to="/">
-            <img
-              className="brand-logo"
-              src="/assets/images/logo.png"
-              alt="Sprouty"
-              loading="eager"
-              onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
-            />
+          <Link className="brand" to="/" aria-label="Bud — trang chủ">
+            <BudLogo variant="light" height={36} className="brand-logo" />
           </Link>
 
           <nav className="nav-links">
@@ -126,7 +121,7 @@ export function Header() {
 
           <div className="nav-right">
             <button className="nav-cart-btn" onClick={() => navigate('/cart')} title="Giỏ hàng">
-              <img src="/assets/images/sprouty-icons/Cart.png" alt="Giỏ hàng" className="nav-cart-icon" />
+              <img src="/assets/images/bud-icons/Cart.png" alt="Giỏ hàng" className="nav-cart-icon" />
               <span className={`cart-count${count > 0 ? ' show' : ''}`}>{count}</span>
             </button>
 
@@ -139,7 +134,7 @@ export function Header() {
                 <span className="nav-user-avatar">
                   {user!.name.charAt(0).toUpperCase()}
                   {user!.isVip && (
-                    <img className="nav-user-vip" src="/assets/images/sprouty-icons/VIP.png" alt="VIP" />
+                    <img className="nav-user-vip" src="/assets/images/bud-icons/VIP.png" alt="VIP" />
                   )}
                 </span>
                 <span className="nav-user-name">{user!.name.split(' ').slice(-1)[0]}</span>

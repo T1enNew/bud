@@ -11,7 +11,7 @@ export default function Privacy() {
           </div>
           <span className="eyebrow" style={{ background: "rgba(255,255,255,.12)", color: "rgba(255,255,255,.82)", borderColor: "rgba(255,255,255,.18)" }}>Cập nhật lần cuối: 22/10/2026</span>
           <h1>Chính sách quyền riêng tư & sử dụng hình ảnh</h1>
-          <p>Sprouty được xây dựng cho gia đình và trẻ em. Kỷ niệm, ảnh, video và nhật ký cây của bạn thuộc về gia đình bạn; chúng tôi chỉ lưu trữ để bạn xem lại trong Cây Kỷ Niệm.</p>
+          <p>Bud được xây dựng cho gia đình và trẻ em. Kỷ niệm, ảnh, video và nhật ký cây của bạn thuộc về gia đình bạn; chúng tôi chỉ lưu trữ để bạn xem lại trong Cây Kỷ Niệm.</p>
         </div>
       </section>
 
@@ -36,17 +36,17 @@ export default function Privacy() {
                 <li><strong>Phụ huynh quyết định:</strong> chỉ phụ huynh/người giám hộ hợp pháp nên tạo tài khoản và tải ảnh của trẻ lên.</li>
                 <li><strong>Bảo mật nghiêm ngặt:</strong> dữ liệu được bảo vệ bằng hạ tầng đám mây và quy tắc truy cập chặt chẽ.</li>
                 <li><strong>Quyền được xóa:</strong> khi bạn xóa, nội dung được gỡ khỏi hệ thống theo quy trình xóa dữ liệu.</li>
-                <li><strong>Không bán dữ liệu:</strong> Sprouty không bán thông tin gia đình cho bên thứ ba hoặc công ty quảng cáo.</li>
+                <li><strong>Không bán dữ liệu:</strong> Bud không bán thông tin gia đình cho bên thứ ba hoặc công ty quảng cáo.</li>
               </ul>
             </div>
 
             <article className="privacy-card" id="so-huu">
               <h2>1. Quyền sở hữu & giấy phép giới hạn</h2>
-              <p>Sprouty tin rằng kỷ niệm của gia đình thuộc về chính gia đình bạn.</p>
+              <p>Bud tin rằng kỷ niệm của gia đình thuộc về chính gia đình bạn.</p>
               <ul>
                 <li>Phụ huynh/người giám hộ giữ quyền sở hữu đối với ảnh, video, nhật ký và nội dung tải lên.</li>
-                <li>Bạn chỉ cấp cho Sprouty quyền lưu trữ và hiển thị nội dung để bạn và người thân có thể xem lại trong Cây Kỷ Niệm.</li>
-                <li>Sprouty không dùng hình ảnh, video hoặc dữ liệu gia đình để quảng cáo hoặc huấn luyện AI nếu không có sự đồng ý rõ ràng.</li>
+                <li>Bạn chỉ cấp cho Bud quyền lưu trữ và hiển thị nội dung để bạn và người thân có thể xem lại trong Cây Kỷ Niệm.</li>
+                <li>Bud không dùng hình ảnh, video hoặc dữ liệu gia đình để quảng cáo hoặc huấn luyện AI nếu không có sự đồng ý rõ ràng.</li>
               </ul>
             </article>
 
@@ -72,36 +72,36 @@ export default function Privacy() {
               <h2>4. Quyền được lãng quên</h2>
               <ul>
                 <li>Bạn có thể xóa ảnh, video, nhật ký hoặc yêu cầu xóa tài khoản gia đình.</li>
-                <li>Trong ứng dụng Sprouty, bạn tự xóa tài khoản tại <strong>Của tôi → Xoá tài khoản</strong>: cây, album, ảnh, đánh giá và thông tin đăng nhập bị xóa ngay; đơn hàng đã thanh toán chỉ còn số tiền và ngày cho sổ sách kế toán, không còn tên, số điện thoại hay địa chỉ.</li>
+                <li>Trong ứng dụng Bud, bạn tự xóa tài khoản tại <strong>Của tôi → Xoá tài khoản</strong>: cây, album, ảnh, đánh giá và thông tin đăng nhập bị xóa ngay; đơn hàng đã thanh toán chỉ còn số tiền và ngày cho sổ sách kế toán, không còn tên, số điện thoại hay địa chỉ.</li>
                 <li>Sau khi xóa, nội dung được gỡ khỏi hệ thống theo quy trình xóa dữ liệu và không được dùng cho mục đích khác.</li>
-                <li>Nếu cần hỗ trợ xóa tài khoản hoặc dữ liệu, hãy liên hệ đội ngũ Sprouty qua trang Liên hệ.</li>
+                <li>Nếu cần hỗ trợ xóa tài khoản hoặc dữ liệu, hãy liên hệ đội ngũ Bud qua trang Liên hệ.</li>
               </ul>
             </article>
 
             <article className="privacy-card" id="chia-se">
               <h2>5. Không chia sẻ dữ liệu cho bên thứ ba</h2>
               <ul>
-                <li>Sprouty không phân tích ảnh của trẻ để hiển thị quảng cáo.</li>
-                <li>Sprouty không bán dữ liệu gia đình cho bên môi giới dữ liệu hoặc công ty quảng cáo.</li>
+                <li>Bud không phân tích ảnh của trẻ để hiển thị quảng cáo.</li>
+                <li>Bud không bán dữ liệu gia đình cho bên môi giới dữ liệu hoặc công ty quảng cáo.</li>
                 <li>Thông tin chỉ được chia sẻ với đối tác hạ tầng cần thiết hoặc cơ quan có thẩm quyền khi pháp luật yêu cầu.</li>
               </ul>
             </article>
 
             <article className="privacy-card" id="ung-dung">
-              <h2>6. Ứng dụng Sprouty trên điện thoại</h2>
+              <h2>6. Ứng dụng Bud trên điện thoại</h2>
               <ul>
                 <li><strong>Đăng nhập:</strong> ứng dụng lưu một mã phiên đăng nhập trong bộ nhớ riêng của ứng dụng để bạn không phải đăng nhập lại mỗi ngày. Mã này không được sao lưu lên đám mây và bị xóa khi bạn đăng xuất.</li>
                 <li><strong>Máy ảnh và thư viện ảnh:</strong> chỉ được dùng khi bạn chủ động chọn chụp hoặc tải ảnh lên album, đánh giá hay Plant Buddy.</li>
-                <li><strong>Thông báo:</strong> lời nhắc chăm cây và lịch workshop được hẹn giờ ngay trên điện thoại của bạn; Sprouty không theo dõi bạn qua thông báo.</li>
-                <li><strong>Thanh toán:</strong> khi bạn chọn mở app ngân hàng, Sprouty chỉ chuyển số tài khoản nhận, số tiền và nội dung chuyển khoản sang app ngân hàng bạn chọn. Sprouty không đọc được tài khoản ngân hàng của bạn.</li>
+                <li><strong>Thông báo:</strong> lời nhắc chăm cây và lịch workshop được hẹn giờ ngay trên điện thoại của bạn; Bud không theo dõi bạn qua thông báo.</li>
+                <li><strong>Thanh toán:</strong> khi bạn chọn mở app ngân hàng, Bud chỉ chuyển số tài khoản nhận, số tiền và nội dung chuyển khoản sang app ngân hàng bạn chọn. Bud không đọc được tài khoản ngân hàng của bạn.</li>
                 <li>Ứng dụng không chứa quảng cáo và không dùng công cụ theo dõi quảng cáo.</li>
               </ul>
             </article>
 
             <article className="privacy-card" id="lien-he">
               <h2>Liên hệ về quyền riêng tư</h2>
-              <p>Nếu có câu hỏi về cách Sprouty bảo vệ kỷ niệm của gia đình bạn, vui lòng liên hệ đội ngũ Hỗ trợ & Bảo vệ Dữ liệu của Sprouty.</p>
-              <p style={{ marginTop: "14px" }}><Link className="btn btn-primary" to="/contact">Liên hệ Sprouty</Link></p>
+              <p>Nếu có câu hỏi về cách Bud bảo vệ kỷ niệm của gia đình bạn, vui lòng liên hệ đội ngũ Hỗ trợ & Bảo vệ Dữ liệu của Bud.</p>
+              <p style={{ marginTop: "14px" }}><Link className="btn btn-primary" to="/contact">Liên hệ Bud</Link></p>
             </article>
           </main>
         </div>

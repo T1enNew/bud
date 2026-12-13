@@ -26,7 +26,7 @@ const CATEGORY_LABEL: Record<string, string> = { kit: 'Bộ kit trồng cây', b
 /** What is in the box shows this many lines until "Xem thêm". */
 const BOX_SHOWN = 5;
 
-/** What Sprouty promises on every kit, a word or two each. */
+/** What Bud promises on every kit, a word or two each. */
 const PROMISES: Array<{ icon: IconName; title: string; tint: string; ink: string }> = [
   { icon: 'bolt', title: 'Có mã ngay', tint: '#FFEBD0', ink: colors.warn },
   { icon: 'gift', title: 'Giao tận nhà', tint: colors.mint, ink: colors.greenDark },
@@ -97,7 +97,7 @@ function FoldRow({ icon, title, sub, open, onToggle, last, children }: {
 
 /**
  * One kit, kept short: the photos; the name, stars and price with the key
- * facts as tags; the version and how many in one panel; Sprouty's promises
+ * facts as tags; the version and how many in one panel; Bud's promises
  * as a strip of icons. What is in the box, the plant and the specifications
  * are below the tabs, the long parts folded. The total and the buttons stay
  * pinned in reach of a thumb, on one line.
@@ -331,7 +331,7 @@ export default function ProductScreen() {
                     {r.images.map((src) => <Image key={src} source={imageSource(src)} style={s.reviewImg} contentFit="cover" />)}
                   </ScrollView>
                 ) : null}
-                {r.reply ? <View style={s.reply}><Text style={s.replyHead}>Sprouty trả lời</Text><T>{r.reply.content}</T></View> : null}
+                {r.reply ? <View style={s.reply}><Text style={s.replyHead}>Bud trả lời</Text><T>{r.reply.content}</T></View> : null}
               </Card>
             ))}
             {reviews.data && !reviews.data.reviews?.length && (

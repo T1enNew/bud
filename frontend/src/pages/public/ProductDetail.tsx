@@ -9,7 +9,7 @@ import { API } from '@/services/api';
 import { normalizeProduct, productFallbackImage, productGalleryImages } from '@/services/products';
 import { Cart } from '@/services/cart';
 import { formatPrice, type Product } from '@/types/product';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { SpeciesProfile } from '@/components/SpeciesProfile';
 import './ProductDetail.css';
 
@@ -154,7 +154,7 @@ export default function ProductDetail() {
   }, [id, navigate]);
 
   useEffect(() => {
-    if (product) document.title = `${product.name} — Sprouty`;
+    if (product) document.title = `${product.name} — Bud`;
   }, [product]);
 
   const price = useMemo(() => {
@@ -180,7 +180,7 @@ export default function ProductDetail() {
     return (
       <div className="pdp-state">
         <span className="pdp-state-icon">
-          <SproutyIcon name={missing ? 'info' : 'warning'} size={34} />
+          <BudIcon name={missing ? 'info' : 'warning'} size={34} />
         </span>
         <h2>{missing ? 'Không tìm thấy sản phẩm' : 'Không thể tải sản phẩm'}</h2>
         <p>
@@ -279,7 +279,7 @@ export default function ProductDetail() {
                         name: 'Tiêu chuẩn',
                         price: product.price,
                         note: 'Bộ kit trồng cây, không kèm thiết bị IoT.',
-                        img: '/assets/images/sprouty-icons/StandardVariant.png',
+                        img: '/assets/images/bud-icons/StandardVariant.png',
                       },
                       {
                         key: 'smart',
@@ -290,7 +290,7 @@ export default function ProductDetail() {
                         note: product.smartInc.length
                           ? `Bộ kit kèm ${product.smartInc.length} thiết bị IoT thật.`
                           : 'Bộ kit kèm thiết bị IoT thật.',
-                        img: '/assets/images/sprouty-icons/SmartVariant.png',
+                        img: '/assets/images/bud-icons/SmartVariant.png',
                       },
                     ] as const
                   ).map((v) => (
@@ -309,7 +309,7 @@ export default function ProductDetail() {
                         <small>{v.note}</small>
                       </span>
                       <span className="pdp-variant-check" aria-hidden="true">
-                        {variant === v.key && <SproutyIcon name="check" size={13} />}
+                        {variant === v.key && <BudIcon name="check" size={13} />}
                       </span>
                     </button>
                   ))}
@@ -319,7 +319,7 @@ export default function ProductDetail() {
                 // The 3D plant is the same for both: its IoT devices arrive
                 // stage by stage, the way a child sets up the real ones.
                 <p className="pdp-variant-note">
-                  <SproutyIcon name="sprout" size={15} /> Cả hai bản đều có cây 3D trên web và app — thiết bị IoT trong trò chơi
+                  <BudIcon name="sprout" size={15} /> Cả hai bản đều có cây 3D trên web và app — thiết bị IoT trong trò chơi
                   mở dần theo từng chặng cây lớn.
                 </p>
               )}
@@ -335,7 +335,7 @@ export default function ProductDetail() {
                   </button>
                 </div>
                 <button className="btn btn-outline pdp-add" onClick={addToCart}>
-                  <SproutyIcon name="cart" size={18} />
+                  <BudIcon name="cart" size={18} />
                   Thêm vào giỏ
                 </button>
                 <button
@@ -346,7 +346,7 @@ export default function ProductDetail() {
                   }}
                 >
                   Mua ngay
-                  <SproutyIcon name="arrow-right" size={17} />
+                  <BudIcon name="arrow-right" size={17} />
                 </button>
               </div>
             </div>
@@ -354,7 +354,7 @@ export default function ProductDetail() {
             <ul className="pdp-promises">
               {promises.map((p) => (
                 <li key={p.text}>
-                  <SproutyIcon name={p.icon} size={17} />
+                  <BudIcon name={p.icon} size={17} />
                   {p.text}
                 </li>
               ))}
@@ -367,7 +367,7 @@ export default function ProductDetail() {
           {facts.map((f) => (
             <li key={f.label}>
               <span className="pdp-fact-icon">
-                <SproutyIcon name={f.icon} size={20} />
+                <BudIcon name={f.icon} size={20} />
               </span>
               <span>
                 <em>{f.label}</em>
@@ -403,7 +403,7 @@ export default function ProductDetail() {
             <div className="pdp-overview">
               <div className="pdp-panel">
                 <h3>
-                  <SproutyIcon name="gift" size={19} /> Bộ kit gồm có
+                  <BudIcon name="gift" size={19} /> Bộ kit gồm có
                 </h3>
                 {product.inc.length > 0 ? (
                   <ul className="pdp-includes">
@@ -421,7 +421,7 @@ export default function ProductDetail() {
                   // The real IoT devices the Smart variant adds to the box.
                   <div className={`pdp-smart-inc${variant === 'smart' ? ' is-on' : ''}`}>
                     <h4>
-                      <SproutyIcon name="bolt" size={16} /> Bản Smart · IoT có thêm
+                      <BudIcon name="bolt" size={16} /> Bản Smart · IoT có thêm
                       {variant !== 'smart' && <em>chọn bản Smart để nhận kèm</em>}
                     </h4>
                     <ul className="pdp-includes">
@@ -438,7 +438,7 @@ export default function ProductDetail() {
 
               <div className="pdp-panel">
                 <h3>
-                  <SproutyIcon name="info" size={19} /> Thông số
+                  <BudIcon name="info" size={19} /> Thông số
                 </h3>
                 <dl className="pdp-specs">
                   <div>
@@ -471,7 +471,7 @@ export default function ProductDetail() {
                   </div>
                   <div>
                     <dt>Phát triển bởi</dt>
-                    <dd>Sprouty · Việt Nam</dd>
+                    <dd>Bud · Việt Nam</dd>
                   </div>
                 </dl>
               </div>
@@ -508,7 +508,7 @@ export default function ProductDetail() {
               </div>
               <Link to="/shop" className="btn btn-outline btn-sm">
                 Xem tất cả
-                <SproutyIcon name="arrow-right" size={15} />
+                <BudIcon name="arrow-right" size={15} />
               </Link>
             </div>
             <div className="grid-4">
@@ -528,7 +528,7 @@ export default function ProductDetail() {
           {variantChoice && <em>{variant === 'smart' ? 'Smart · IoT' : 'Tiêu chuẩn'}</em>}
         </span>
         <button className="btn btn-primary" onClick={addToCart}>
-          <SproutyIcon name="cart" size={17} /> Thêm vào giỏ
+          <BudIcon name="cart" size={17} /> Thêm vào giỏ
         </button>
       </div>
     </>

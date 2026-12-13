@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import type { PlantDevice } from '@/types/plant';
 import './IotDock.css';
 
@@ -83,14 +83,14 @@ export function IotDock({
         <div className="iotd-pop" role="dialog" aria-label="Lắp linh kiện">
           <div className="iotd-pop-head">
             <span className="iotd-pop-icon">
-              <SproutyIcon name="plus" size={20} />
+              <BudIcon name="plus" size={20} />
             </span>
             <div>
               <strong>Lắp linh kiện</strong>
               <em>Cắm vào chậu, chỉ số hiện ngay trên cây</em>
             </div>
             <button type="button" className="iotd-close" aria-label="Đóng" onClick={() => setOpen(null)}>
-              <SproutyIcon name="close" size={14} />
+              <BudIcon name="close" size={14} />
             </button>
           </div>
           {spare.length === 0 ? (
@@ -99,9 +99,9 @@ export function IotDock({
             <div className="iotd-spare">
               {spare.map((d) => (
                 <button type="button" key={d.type} className={`iotd-spare-item is-${d.kind}`} onClick={() => onPlace(d.type)}>
-                  <SproutyIcon name={d.icon} size={16} />
+                  <BudIcon name={d.icon} size={16} />
                   <span>{d.label}</span>
-                  <SproutyIcon name="plus" size={14} />
+                  <BudIcon name="plus" size={14} />
                 </button>
               ))}
             </div>
@@ -125,7 +125,7 @@ export function IotDock({
         <div className="iotd-pop" role="dialog" aria-label={current.label}>
           <div className="iotd-pop-head">
             <span className={`iotd-pop-icon is-${current.kind}`}>
-              <SproutyIcon name={current.icon} size={20} />
+              <BudIcon name={current.icon} size={20} />
             </span>
             <div>
               <strong>{current.label}</strong>
@@ -134,7 +134,7 @@ export function IotDock({
               </em>
             </div>
             <button type="button" className="iotd-close" aria-label="Đóng" onClick={() => setOpen(null)}>
-              <SproutyIcon name="close" size={14} />
+              <BudIcon name="close" size={14} />
             </button>
           </div>
 
@@ -197,7 +197,7 @@ export function IotDock({
       <div className="iotd-bar" role="toolbar" aria-label="Linh kiện IoT trên cây">
         {on.length === 0 ? (
           <button type="button" className="iotd-wide" aria-expanded={open === 'add'} onClick={() => toggle('add')}>
-            <SproutyIcon name="plus" size={15} /> Lắp linh kiện IoT
+            <BudIcon name="plus" size={15} /> Lắp linh kiện IoT
           </button>
         ) : (
           <>
@@ -212,7 +212,7 @@ export function IotDock({
                   title={d.label}
                   onClick={() => toggle(d.type)}
                 >
-                  <SproutyIcon name={d.icon} size={15} />
+                  <BudIcon name={d.icon} size={15} />
                   <b>{r?.value ?? '…'}</b>
                 </button>
               );
@@ -228,7 +228,7 @@ export function IotDock({
                 aria-label={`${d.label}: ${running(d) ? 'đang bật' : 'đang tắt'}`}
                 onClick={() => toggle(d.type)}
               >
-                <SproutyIcon name={d.icon} size={16} />
+                <BudIcon name={d.icon} size={16} />
               </button>
             ))}
             {spare.length > 0 && (
@@ -240,7 +240,7 @@ export function IotDock({
                 aria-label="Lắp thêm linh kiện"
                 onClick={() => toggle('add')}
               >
-                <SproutyIcon name="plus" size={16} />
+                <BudIcon name="plus" size={16} />
               </button>
             )}
           </>

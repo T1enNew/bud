@@ -168,7 +168,7 @@ export default function RedeemCodes() {
     setBusy(true);
     try {
       const { codes: made } = await API.admin.redeemCodes.create({
-        label: label.trim() || 'Mã Sprouty',
+        label: label.trim() || 'Mã Bud',
         features: selectedFeatures,
         productId: parseInt(productId, 10) || null,
         quantity: count,

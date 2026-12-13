@@ -83,7 +83,7 @@ function CalDay({ weekday, day }: { weekday?: string; day?: string | number }) {
  * Trang chủ. For a family already growing something, the first thing on the
  * screen is their garden in a green panel with the day's numbers, then the
  * plants themselves; then what is waiting on them, then kits, sessions and
- * reading. A visitor sees what Sprouty is and two ways in.
+ * reading. A visitor sees what Bud is and two ways in.
  */
 export default function Home() {
   const { width } = useWindowDimensions();
@@ -144,8 +144,8 @@ export default function Home() {
   const header = (
     <View style={s.head}>
       <View style={s.brand}>
-        <Image source={imageSource('/assets/images/sprouty-mark.png') as number} style={{ width: 30, height: 30 }} contentFit="contain" />
-        <Text style={s.brandText}>Sprouty</Text>
+        <Image source={imageSource('/assets/images/bud-mark.png') as number} style={{ width: 30, height: 30 }} contentFit="contain" />
+        <Text style={s.brandText}>Bud</Text>
       </View>
       <IconButton icon="cart" label="Giỏ hàng" boxed badge={count} onPress={() => router.push('/cart')} />
     </View>

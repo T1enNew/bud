@@ -17,7 +17,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { loginHref } from '@/services/auth-nav';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { useAiChat } from '@/contexts/AiChatContext';
 import { renderMarkup } from '@/services/ai-markup';
 import './AiBubble.css';
@@ -35,7 +35,7 @@ function hiddenOn(pathname: string) {
   return pathname === '/ai' || pathname.startsWith('/plant/');
 }
 
-const NUDGE_KEY = 'sprouty.ai-nudge-seen';
+const NUDGE_KEY = 'bud.ai-nudge-seen';
 
 export function AiBubble() {
   const { pathname } = useLocation();
@@ -119,21 +119,21 @@ export function AiBubble() {
               dismissNudge();
             }}
           >
-            <SproutyIcon name="close" size={13} />
+            <BudIcon name="close" size={13} />
           </button>
           <strong>Chào bạn!</strong>
-          <span>Mình là trợ lý Sprouty. Có gì thắc mắc cứ hỏi mình nhé.</span>
+          <span>Mình là trợ lý Bud. Có gì thắc mắc cứ hỏi mình nhé.</span>
         </div>
       )}
 
       {open && (
-        <div className="aib-panel" role="dialog" aria-label="Trợ lý Sprouty">
+        <div className="aib-panel" role="dialog" aria-label="Trợ lý Bud">
           <header className="aib-head">
             <span className="aib-avatar">
               <AiBrandMark size={22} />
             </span>
             <div className="aib-who">
-              <strong>Trợ lý Sprouty</strong>
+              <strong>Trợ lý Bud</strong>
               <span className={`aib-status${typing ? ' busy' : ''}`}>
                 <i />
                 {typing ? 'đang trả lời…' : 'luôn sẵn sàng'}
@@ -142,7 +142,7 @@ export function AiBubble() {
 
             {messages.length > 0 && (
               <button className="aib-icon-btn" title="Xoá cuộc trò chuyện" onClick={clear}>
-                <SproutyIcon name="trash" size={16} />
+                <BudIcon name="trash" size={16} />
               </button>
             )}
             <Link
@@ -152,10 +152,10 @@ export function AiBubble() {
               aria-label="Mở toàn màn hình"
               onClick={() => setOpen(false)}
             >
-              <SproutyIcon name="arrow-right" size={17} />
+              <BudIcon name="arrow-right" size={17} />
             </Link>
             <button className="aib-icon-btn" title="Đóng" onClick={() => setOpen(false)}>
-              <SproutyIcon name="close" size={17} />
+              <BudIcon name="close" size={17} />
             </button>
           </header>
 
@@ -216,7 +216,7 @@ export function AiBubble() {
               question be typed, sent, and refused by the server. */}
           {!isLoggedIn ? (
             <div className="aib-locked">
-              <p>Đăng nhập để trò chuyện với trợ lý Sprouty nhé.</p>
+              <p>Đăng nhập để trò chuyện với trợ lý Bud nhé.</p>
               <a className="btn btn-primary btn-sm" href={loginHref()}>
                 Đăng nhập
               </a>
@@ -246,7 +246,7 @@ export function AiBubble() {
                   disabled={typing || !input.trim()}
                   onClick={() => ask(input)}
                 >
-                  <SproutyIcon name="arrow-right" size={18} />
+                  <BudIcon name="arrow-right" size={18} />
                 </button>
               </div>
             </div>
@@ -260,7 +260,7 @@ export function AiBubble() {
         aria-expanded={open}
         onClick={launch}
       >
-        {open ? <SproutyIcon name="close" size={26} /> : <AiBrandMark size={30} />}
+        {open ? <BudIcon name="close" size={26} /> : <AiBrandMark size={30} />}
       </button>
     </div>
   );

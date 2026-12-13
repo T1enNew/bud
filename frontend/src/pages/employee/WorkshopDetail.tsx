@@ -292,7 +292,7 @@ export default function EmployeeWorkshopDetail() {
                         ))}
                       </div>
                     )}
-                    {r.reply && <p className="ew-fb-reply"><b>Sprouty đã trả lời:</b> {r.reply.content}</p>}
+                    {r.reply && <p className="ew-fb-reply"><b>Bud đã trả lời:</b> {r.reply.content}</p>}
                   </li>
                 ))}
               </ul>

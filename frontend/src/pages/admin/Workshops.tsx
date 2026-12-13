@@ -1108,7 +1108,7 @@ export default function Workshops() {
                 value={form.capacity}
                 onChange={(e) => set('capacity')(e.target.value)}
               />
-              {/* The room sizes Sprouty actually runs, so the usual case is
+              {/* The room sizes Bud actually runs, so the usual case is
                   one click rather than a typed number. */}
               <PresetChips
                 options={CAPACITY_PRESETS}

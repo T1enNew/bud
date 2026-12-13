@@ -1,4 +1,4 @@
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import './Pager.css';
 
 /**
@@ -62,7 +62,7 @@ export function Pager({
           onClick={() => onChange(page - 1)}
           aria-label="Trang trước"
         >
-          <SproutyIcon name="arrow-right" size={17} className="pager-back" />
+          <BudIcon name="arrow-right" size={17} className="pager-back" />
         </button>
 
         {pageWindow(page, pages).map((entry, i) =>
@@ -88,7 +88,7 @@ export function Pager({
           onClick={() => onChange(page + 1)}
           aria-label="Trang sau"
         >
-          <SproutyIcon name="arrow-right" size={17} />
+          <BudIcon name="arrow-right" size={17} />
         </button>
       </div>
     </nav>

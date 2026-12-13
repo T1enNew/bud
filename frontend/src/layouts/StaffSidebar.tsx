@@ -6,6 +6,7 @@ import { StaffPasswordModal } from '@/components/StaffPasswordModal';
 // They used to be imported by AdminLayout alone, even though the employee pages
 // reuse the same tables, panels and modals.
 import { AdminIcon } from '@/components/icons/AdminIcon';
+import { BudLogo } from '@/components/BudLogo';
 import './admin.css';
 import './admin-ui.css';
 // Redefines the tokens the two above use, so the staff area reads as a tool
@@ -46,7 +47,7 @@ export function StaffSidebar({ subtitle, groups }: { subtitle: string; groups: S
 
       <aside className={`staff-sidebar${open ? ' open' : ''}`}>
         <div className="sb-brand">
-          <img src="/assets/images/logo-footer.png" alt="Sprouty" className="sb-logo" />
+          <BudLogo variant="dark" height={34} className="sb-logo" />
           <span className="brand-sub">{subtitle}</span>
         </div>
 

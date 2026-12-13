@@ -18,7 +18,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 const DEFAULT_TTL_SECONDS = 6 * 60 * 60;
 
 function secret() {
-  return process.env.COOKIE_SECRET || 'sprouty-dev-change-this-in-production-use-32-char-random-string';
+  return process.env.COOKIE_SECRET || 'bud-dev-change-this-in-production-use-32-char-random-string';
 }
 
 function signature(payload) {

@@ -4,7 +4,7 @@ import { useAuth, type User } from '@/contexts/AuthContext';
 import { API } from '@/services/api';
 import { showToast } from '@/services/toast';
 import { formatVipDate, vipDaysLeft } from '@/services/membership';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { ChangePassword } from './ChangePassword';
 import './ProfilePanel.css';
 
@@ -112,7 +112,7 @@ export function ProfilePanel() {
         <div className="prf-card-top">
           <span className="prf-avatar">
             {initial}
-            {user.isVip && <img src="/assets/images/sprouty-icons/VIP.png" alt="VIP" />}
+            {user.isVip && <img src="/assets/images/bud-icons/VIP.png" alt="VIP" />}
           </span>
           <strong className="prf-name">{user.name}</strong>
           <span className="prf-email">{user.email}</span>
@@ -143,17 +143,17 @@ export function ProfilePanel() {
 
         <nav className="prf-links" aria-label="Lối tắt">
           <Link to="/account">
-            <SproutyIcon name="cart" size={17} /> Đơn hàng của tôi
+            <BudIcon name="cart" size={17} /> Đơn hàng của tôi
           </Link>
           <Link to="/my-plants">
-            <SproutyIcon name="sprout" size={17} /> Cây của tôi
+            <BudIcon name="sprout" size={17} /> Cây của tôi
             {plants?.harvested ? <em>{plants.harvested} đã thu hoạch</em> : null}
           </Link>
           <Link to="/my-workshops">
-            <SproutyIcon name="ticket" size={17} /> Workshop của tôi
+            <BudIcon name="ticket" size={17} /> Workshop của tôi
           </Link>
           <Link to="/vip">
-            <SproutyIcon name="sparkle" size={17} /> {user.isVip ? 'Gói VIP của tôi' : 'Nâng cấp VIP Garden'}
+            <BudIcon name="sparkle" size={17} /> {user.isVip ? 'Gói VIP của tôi' : 'Nâng cấp VIP Garden'}
           </Link>
         </nav>
       </aside>
@@ -162,7 +162,7 @@ export function ProfilePanel() {
       <div className="prf-sections">
         <section className="prf-section">
           <header>
-            <SproutyIcon name="heart" size={20} />
+            <BudIcon name="heart" size={20} />
             <div>
               <h3>Thông tin cá nhân</h3>
               <p>Tên hiển thị trên đơn hàng, vé workshop và lời chào của Plant Buddy.</p>
@@ -182,7 +182,7 @@ export function ProfilePanel() {
                     setEditing(true);
                   }}
                 >
-                  <SproutyIcon name="pencil" size={15} /> Sửa
+                  <BudIcon name="pencil" size={15} /> Sửa
                 </button>
               )
             }
@@ -219,7 +219,7 @@ export function ProfilePanel() {
             label="Email đăng nhập"
             action={
               <span className="prf-muted">
-                <SproutyIcon name="lock" size={14} /> Không đổi được
+                <BudIcon name="lock" size={14} /> Không đổi được
               </span>
             }
           >
@@ -240,7 +240,7 @@ export function ProfilePanel() {
         {isCustomer && (
           <section className={`prf-section prf-member${user.isVip ? ' is-vip' : ''}`}>
             <header>
-              <SproutyIcon name="sparkle" size={20} />
+              <BudIcon name="sparkle" size={20} />
               <div>
                 <h3>Gói thành viên</h3>
                 <p>
@@ -255,9 +255,9 @@ export function ProfilePanel() {
               <div className="prf-member-state">
                 <span className="prf-member-badge">
                   {user.isVip ? (
-                    <img src="/assets/images/sprouty-icons/VIP.png" alt="" />
+                    <img src="/assets/images/bud-icons/VIP.png" alt="" />
                   ) : (
-                    <SproutyIcon name="sprout" size={22} />
+                    <BudIcon name="sprout" size={22} />
                   )}
                 </span>
                 <div>
@@ -293,7 +293,7 @@ export function ProfilePanel() {
 
         <section className="prf-section">
           <header>
-            <SproutyIcon name="lock" size={20} />
+            <BudIcon name="lock" size={20} />
             <div>
               <h3>Bảo mật</h3>
               <p>Mật khẩu và phiên đăng nhập trên thiết bị này.</p>

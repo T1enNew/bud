@@ -12,7 +12,7 @@ import { API } from '@/services/api';
 import { showToast } from '@/services/toast';
 import { confirmAction } from '@/services/dialog';
 import { useAuth } from '@/contexts/AuthContext';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { StarPicker } from './Stars';
 import { RATING_LABELS, maskedName, type OwnReview, type ReviewOptions } from '@/types/review';
 import './Reviews.css';
@@ -35,7 +35,7 @@ const COPY = {
   workshop: {
     title: 'Đánh giá buổi workshop',
     noStars: 'Chọn số sao cho buổi học.',
-    placeholder: 'Bé thích hoạt động nào nhất? Hướng dẫn viên thế nào? Sprouty nên làm gì tốt hơn?',
+    placeholder: 'Bé thích hoạt động nào nhất? Hướng dẫn viên thế nào? Bud nên làm gì tốt hơn?',
     note: 'Đánh giá hiển thị công khai trên trang Workshop, kèm nhãn "Đã tham gia".',
     gone: 'Đánh giá sẽ biến mất khỏi trang Workshop.',
     // Children are in these photos; a parent should choose that knowingly.
@@ -184,7 +184,7 @@ export function ReviewDialog({
       <div className="rv-dialog" role="dialog" aria-modal="true" aria-labelledby="rv-title">
         <header className="rv-head">
           <span className="rv-head-thumb">
-            {target.image ? <img src={target.image} alt="" /> : <SproutyIcon name={target.kind === 'workshop' ? 'ticket' : 'pot'} size={22} />}
+            {target.image ? <img src={target.image} alt="" /> : <BudIcon name={target.kind === 'workshop' ? 'ticket' : 'pot'} size={22} />}
           </span>
           <div className="rv-head-text">
             <span>{existing ? 'Sửa đánh giá' : copy.title}</span>
@@ -192,14 +192,14 @@ export function ReviewDialog({
             {target.kind === 'workshop' && target.when && <em>{target.when}</em>}
           </div>
           <button type="button" className="rv-icon-btn" onClick={onClose} disabled={busy} aria-label="Đóng">
-            <SproutyIcon name="close" size={16} />
+            <BudIcon name="close" size={16} />
           </button>
         </header>
 
         <div className="rv-body">
           {existing?.status === 'hidden' && (
             <p className="rv-banner is-warn">
-              <SproutyIcon name="warning" size={16} />
+              <BudIcon name="warning" size={16} />
               <span>Đánh giá này đang bị ẩn{existing.hiddenReason ? `: ${existing.hiddenReason}` : ''}. Bạn vẫn sửa được.</span>
             </p>
           )}
@@ -220,7 +220,7 @@ export function ReviewDialog({
                     aria-pressed={tags.includes(tag)}
                     onClick={() => toggleTag(tag)}
                   >
-                    {tags.includes(tag) && <SproutyIcon name="check" size={13} />}
+                    {tags.includes(tag) && <BudIcon name="check" size={13} />}
                     {tag}
                   </button>
                 ))}
@@ -244,13 +244,13 @@ export function ReviewDialog({
 
           <section className="rv-block">
             <span className="rv-label">Ảnh thực tế <em>(tối đa {opts.maxImages})</em></span>
-            {copy.photoHint && <span className="rv-hint"><SproutyIcon name="shield" size={14} /> {copy.photoHint}</span>}
+            {copy.photoHint && <span className="rv-hint"><BudIcon name="shield" size={14} /> {copy.photoHint}</span>}
             <div className="rv-photos">
               {images.map((url) => (
                 <span className="rv-photo" key={url}>
                   <img src={url} alt="" />
                   <button type="button" className="rv-photo-x" onClick={() => setImages((list) => list.filter((u) => u !== url))} aria-label="Bỏ ảnh này">
-                    <SproutyIcon name="close" size={12} />
+                    <BudIcon name="close" size={12} />
                   </button>
                 </span>
               ))}
@@ -259,7 +259,7 @@ export function ReviewDialog({
               ))}
               {images.length + uploading < opts.maxImages && (
                 <label className="rv-photo-add">
-                  <SproutyIcon name="camera" size={20} />
+                  <BudIcon name="camera" size={20} />
                   <span>Thêm ảnh</span>
                   <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => addPhotos(e.target.files)} />
                 </label>

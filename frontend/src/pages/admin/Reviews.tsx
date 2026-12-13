@@ -66,17 +66,17 @@ const KINDS: Record<Kind, {
       {
         when: (r) => r >= 4,
         label: 'Cảm ơn',
-        text: 'Cảm ơn anh/chị đã dành thời gian đánh giá! Sprouty rất vui khi bé thích bạn cây của mình. Chúc bé và cây cùng lớn thật khoẻ nhé!',
+        text: 'Cảm ơn anh/chị đã dành thời gian đánh giá! Bud rất vui khi bé thích bạn cây của mình. Chúc bé và cây cùng lớn thật khoẻ nhé!',
       },
       {
         when: (r) => r === 3,
         label: 'Ghi nhận góp ý',
-        text: 'Cảm ơn anh/chị đã góp ý! Sprouty ghi nhận và sẽ cải thiện để lần sau bé có trải nghiệm tốt hơn. Nếu cần hỗ trợ thêm, anh/chị cứ nhắn cho Sprouty nhé.',
+        text: 'Cảm ơn anh/chị đã góp ý! Bud ghi nhận và sẽ cải thiện để lần sau bé có trải nghiệm tốt hơn. Nếu cần hỗ trợ thêm, anh/chị cứ nhắn cho Bud nhé.',
       },
       {
         when: (r) => r <= 3,
         label: 'Xin lỗi và hỗ trợ',
-        text: 'Sprouty thành thật xin lỗi vì trải nghiệm chưa tốt. Bộ phận chăm sóc khách hàng sẽ liên hệ anh/chị trong 24 giờ để hỗ trợ đổi bộ kit hoặc hoàn tiền theo chính sách.',
+        text: 'Bud thành thật xin lỗi vì trải nghiệm chưa tốt. Bộ phận chăm sóc khách hàng sẽ liên hệ anh/chị trong 24 giờ để hỗ trợ đổi bộ kit hoặc hoàn tiền theo chính sách.',
       },
     ],
   },
@@ -92,17 +92,17 @@ const KINDS: Record<Kind, {
       {
         when: (r) => r >= 4,
         label: 'Cảm ơn',
-        text: 'Cảm ơn anh/chị đã đưa bé đến workshop của Sprouty! Cả đội rất vui khi bé có một buổi học vui vẻ. Hẹn gặp lại bé ở những buổi tiếp theo nhé!',
+        text: 'Cảm ơn anh/chị đã đưa bé đến workshop của Bud! Cả đội rất vui khi bé có một buổi học vui vẻ. Hẹn gặp lại bé ở những buổi tiếp theo nhé!',
       },
       {
         when: (r) => r === 3,
         label: 'Ghi nhận góp ý',
-        text: 'Cảm ơn anh/chị đã góp ý! Sprouty ghi nhận và sẽ cải thiện cách tổ chức để những buổi sau bé có trải nghiệm tốt hơn.',
+        text: 'Cảm ơn anh/chị đã góp ý! Bud ghi nhận và sẽ cải thiện cách tổ chức để những buổi sau bé có trải nghiệm tốt hơn.',
       },
       {
         when: (r) => r <= 3,
         label: 'Xin lỗi và hỗ trợ',
-        text: 'Sprouty thành thật xin lỗi vì buổi học chưa được như mong đợi. Bộ phận chăm sóc khách hàng sẽ liên hệ anh/chị trong 24 giờ để lắng nghe thêm và hỗ trợ theo chính sách của Sprouty.',
+        text: 'Bud thành thật xin lỗi vì buổi học chưa được như mong đợi. Bộ phận chăm sóc khách hàng sẽ liên hệ anh/chị trong 24 giờ để lắng nghe thêm và hỗ trợ theo chính sách của Bud.',
       },
     ],
   },
@@ -641,7 +641,7 @@ function ReviewBoard({
             ) : (
               <section className="arv-detail-block">
                 <h3>
-                  Phản hồi của Sprouty
+                  Phản hồi của Bud
                   {open.repliedAt && <em> · đã gửi {reviewDate(open.repliedAt)}</em>}
                 </h3>
                 <div className="arv-templates">
@@ -659,7 +659,7 @@ function ReviewBoard({
                   aria-label="Phản hồi"
                 />
                 <div className="arv-reply-bar">
-                  <span className="arv-help">Hiển thị là "Phản hồi từ Sprouty" · {replyText.length}/1000</span>
+                  <span className="arv-help">Hiển thị là "Phản hồi từ Bud" · {replyText.length}/1000</span>
                   {open.reply && (
                     <button type="button" className="btn btn-ghost btn-sm arv-danger-text" disabled={busy} onClick={() => sendReply('')}>Gỡ phản hồi</button>
                   )}

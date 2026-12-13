@@ -8,7 +8,7 @@ import { readRememberedContact, rememberContact } from '@/services/checkout-cont
 import { formatPrice } from '@/types/product';
 import { CheckoutSteps } from '@/components/CheckoutSteps';
 import { CartThumb, lineSaving, lineTotal } from '@/components/CartThumb';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import {
   AddressFields,
   EMPTY_ADDRESS,
@@ -109,12 +109,12 @@ export default function Checkout() {
     return (
       <div className="container ct-body">
         <div className="ct-empty">
-          <span className="ct-empty-icon"><SproutyIcon name="cart" size={34} /></span>
+          <span className="ct-empty-icon"><BudIcon name="cart" size={34} /></span>
           <h2>Giỏ hàng đang trống</h2>
           <p>Thêm một bộ kit vào giỏ rồi quay lại đây để nhập thông tin nhận hàng.</p>
           <Link to="/shop" className="btn btn-primary btn-lg">
             Xem bộ kit
-            <SproutyIcon name="arrow-right" size={18} />
+            <BudIcon name="arrow-right" size={18} />
           </Link>
         </div>
       </div>
@@ -142,7 +142,7 @@ export default function Checkout() {
           <div className="ck-form">
             <section className="ct-card ck-section">
               <header className="ck-section-head">
-                <span className="ck-section-icon"><SproutyIcon name="user" size={18} /></span>
+                <span className="ck-section-icon"><BudIcon name="user" size={18} /></span>
                 <div>
                   <h2>Người nhận</h2>
                   <p>Người giao hàng gọi số này khi tới nơi.</p>
@@ -180,7 +180,7 @@ export default function Checkout() {
 
             <section className={`ct-card ck-section${errors.address ? ' has-error' : ''}`}>
               <header className="ck-section-head">
-                <span className="ck-section-icon"><SproutyIcon name="pin" size={18} /></span>
+                <span className="ck-section-icon"><BudIcon name="pin" size={18} /></span>
                 <div>
                   <h2>Địa chỉ giao hàng</h2>
                   <p>Phường/xã và tỉnh/thành theo địa giới mới (không còn quận/huyện).</p>
@@ -192,7 +192,7 @@ export default function Checkout() {
 
             <section className="ct-card ck-section">
               <header className="ck-section-head">
-                <span className="ck-section-icon"><SproutyIcon name="pencil" size={17} /></span>
+                <span className="ck-section-icon"><BudIcon name="pencil" size={17} /></span>
                 <div>
                   <h2>Ghi chú <em>(không bắt buộc)</em></h2>
                   <p>Lời nhắn cho người giao hàng.</p>
@@ -209,7 +209,7 @@ export default function Checkout() {
             </section>
 
             {remembered && (
-              <p className="ct-remember"><SproutyIcon name="info" size={14} /> Đã điền sẵn thông tin bạn dùng lần trước trên máy này.</p>
+              <p className="ct-remember"><BudIcon name="info" size={14} /> Đã điền sẵn thông tin bạn dùng lần trước trên máy này.</p>
             )}
           </div>
 
@@ -260,9 +260,9 @@ export default function Checkout() {
               {failure && <div className="form-error ck-failure" role="alert">{failure}</div>}
               <button type="button" className="btn btn-primary btn-block btn-lg ct-cta" disabled={busy} onClick={submit}>
                 {busy ? 'Đang tạo đơn…' : 'Tới bước thanh toán'}
-                {!busy && <SproutyIcon name="arrow-right" size={18} />}
+                {!busy && <BudIcon name="arrow-right" size={18} />}
               </button>
-              <p className="ck-next"><SproutyIcon name="lock" size={14} /> Bước sau: quét mã QR để chuyển khoản, trang tự xác nhận.</p>
+              <p className="ck-next"><BudIcon name="lock" size={14} /> Bước sau: quét mã QR để chuyển khoản, trang tự xác nhận.</p>
             </div>
           </aside>
         </div>
@@ -276,7 +276,7 @@ export default function Checkout() {
         </span>
         <button type="button" className="btn btn-primary" disabled={busy} onClick={submit}>
           {busy ? 'Đang tạo đơn…' : 'Thanh toán'}
-          {!busy && <SproutyIcon name="arrow-right" size={17} />}
+          {!busy && <BudIcon name="arrow-right" size={17} />}
         </button>
       </div>
     </>

@@ -13,7 +13,7 @@
 
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { loginHref } from '@/services/auth-nav';
 import './LoginRequiredDialog.css';
 
@@ -73,17 +73,17 @@ export function LoginRequiredDialog({
         </button>
 
         <span className="lrq-icon">
-          <SproutyIcon name={gate.icon ?? 'lock'} size={34} />
+          <BudIcon name={gate.icon ?? 'lock'} size={34} />
         </span>
 
         <h2 id="lrq-title">Cần đăng nhập để {gate.action}</h2>
         <p>
-          Sprouty cần biết đây là tài khoản nào để gửi mã kích hoạt và lưu lại đơn của bạn.
+          Bud cần biết đây là tài khoản nào để gửi mã kích hoạt và lưu lại đơn của bạn.
         </p>
 
         {gate.reassurance && (
           <p className="lrq-keep">
-            <SproutyIcon name="check" size={17} />
+            <BudIcon name="check" size={17} />
             {gate.reassurance}
           </p>
         )}
@@ -91,7 +91,7 @@ export function LoginRequiredDialog({
         <div className="lrq-actions">
           <button className="lrq-primary" onClick={() => go('login')}>
             Đăng nhập
-            <SproutyIcon name="arrow-right" size={18} />
+            <BudIcon name="arrow-right" size={18} />
           </button>
           <button className="lrq-secondary" onClick={() => go('register')}>
             Tạo tài khoản mới

@@ -100,7 +100,7 @@ export default function Vip() {
               <Text style={s.heroTitle}>Thêm không gian cho cây kỷ niệm của bé</Text>
               <Text style={s.heroText}>Cây được trông khi bé bận, kỷ niệm lưu thoải mái.</Text>
             </View>
-            <Image source={imageSource('/assets/images/sprouty-icons/VIP.png') as number} style={s.crown} contentFit="contain" />
+            <Image source={imageSource('/assets/images/bud-icons/VIP.png') as number} style={s.crown} contentFit="contain" />
           </View>
           {status && (
             <View style={[s.status, status.vip && { backgroundColor: '#FCE9C4' }]}>

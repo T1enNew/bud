@@ -15,8 +15,8 @@ test('a reviewer is named by given name and family initial, or not at all', () =
   assert.equal(reviewerName('Nguyễn Mai Anh', false), 'Mai Anh N.');
   assert.equal(reviewerName('  Trần   Quốc Bảo ', false), 'Quốc Bảo T.');
   assert.equal(reviewerName('Bảo', false), 'Bảo');
-  assert.equal(reviewerName('Nguyễn Mai Anh', true), 'Khách hàng Sprouty');
-  assert.equal(reviewerName('', false), 'Khách hàng Sprouty');
+  assert.equal(reviewerName('Nguyễn Mai Anh', true), 'Khách hàng Bud');
+  assert.equal(reviewerName('', false), 'Khách hàng Bud');
 });
 
 test('only the offered remarks are kept, once each', () => {

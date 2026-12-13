@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { showToast } from '@/services/toast';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 
 const SUBJECTS = [
   { value: 'order', label: 'Hỏi về đặt hàng / thanh toán' },
@@ -67,7 +67,7 @@ export function ContactForm() {
     return (
       <div className="contact-form-card">
         <div className="form-success">
-          <div className="form-success-icon"><SproutyIcon name="check" size={44} /></div>
+          <div className="form-success-icon"><BudIcon name="check" size={44} /></div>
           <h3 style={{ marginBottom: 8, color: 'var(--green)' }}>Đã gửi thành công!</h3>
           <p className="contact-success-text">
             Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi email <strong>{sentTo}</strong> trong vòng 4
@@ -182,7 +182,7 @@ export function ContactForm() {
           onChange={(e) => setConsent(e.target.checked)}
         />
         <label htmlFor="ctConsent">
-          Tôi đồng ý để Sprouty lưu trữ thông tin liên hệ để phản hồi yêu cầu này theo{' '}
+          Tôi đồng ý để Bud lưu trữ thông tin liên hệ để phản hồi yêu cầu này theo{' '}
           <Link to="/privacy">chính sách bảo mật</Link>.
         </label>
       </div>

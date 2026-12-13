@@ -235,7 +235,7 @@ export const AGE_PRESETS = [
   '3–11 tuổi',
 ] as const;
 
-/** Room sizes Sprouty actually runs. */
+/** Room sizes Bud actually runs. */
 export const CAPACITY_PRESETS = [8, 10, 12, 16, 20, 24, 30] as const;
 
 /*

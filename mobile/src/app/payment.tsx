@@ -283,7 +283,7 @@ export default function PaymentScreen() {
             ) : (
               <>
                 <CardTitle icon="info">Chưa cấu hình cổng thanh toán</CardTitle>
-                <T muted>Liên hệ Sprouty để được hướng dẫn thanh toán đơn {shortOrderId(order.id)}.</T>
+                <T muted>Liên hệ Bud để được hướng dẫn thanh toán đơn {shortOrderId(order.id)}.</T>
               </>
             )}
             {canSimulate && (
@@ -341,7 +341,7 @@ export default function PaymentScreen() {
       {order && phase === 'ready' && !pending && (
         vip && !cancelled ? (
           <View style={s.success}>
-            <View style={s.vipArt}><Image source={imageSource('/assets/images/sprouty-icons/VIP.png') as number} style={{ width: 84, height: 84 }} contentFit="contain" /></View>
+            <View style={s.vipArt}><Image source={imageSource('/assets/images/bud-icons/VIP.png') as number} style={{ width: 84, height: 84 }} contentFit="contain" /></View>
             <H style={{ textAlign: 'center' }}>Đã lên VIP Garden!</H>
             {membership?.isVip && <Pill tone="gold" icon="star">{`Đến ${formatDate(membership.vipUntil)} · còn ${daysLeft(membership.vipUntil)} ngày`}</Pill>}
             <Button block title="Xem quyền lợi VIP" onPress={() => router.replace('/vip')} />
@@ -355,7 +355,7 @@ export default function PaymentScreen() {
               </View>
               <H style={{ textAlign: 'center', color: cancelled ? colors.bad : colors.ink }}>{cancelled ? 'Đơn hàng đã bị huỷ' : 'Thanh toán thành công!'}</H>
               <T muted style={{ textAlign: 'center' }}>
-                {cancelled ? `Đơn ${shortOrderId(order.id)} đã huỷ. Liên hệ Sprouty nếu cần hỗ trợ.`
+                {cancelled ? `Đơn ${shortOrderId(order.id)} đã huỷ. Liên hệ Bud nếu cần hỗ trợ.`
                   : codes.length ? 'Một chạm là bé gieo hạt xong.' : `Đơn ${shortOrderId(order.id)} đã được ghi nhận.`}
               </T>
             </View>

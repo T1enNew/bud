@@ -71,7 +71,7 @@ function suggestPassword() {
   const words = ['Cay', 'Hat', 'Nang', 'Mam', 'Vuon', 'La', 'Hoa', 'Dat'];
   const word = words[Math.floor(Math.random() * words.length)];
   const digits = String(Math.floor(1000 + Math.random() * 9000));
-  return `Sprouty${word}${digits}`;
+  return `Bud${word}${digits}`;
 }
 
 /**
@@ -118,7 +118,7 @@ function AddUserModal({ onClose, onCreated }: { onClose: () => void; onCreated: 
 
   async function copy() {
     if (!created) return;
-    const text = `Sprouty — ${created.name}\nEmail: ${created.email}\nMật khẩu tạm: ${created.password}\nĐăng nhập: ${location.origin}/login`;
+    const text = `Bud — ${created.name}\nEmail: ${created.email}\nMật khẩu tạm: ${created.password}\nĐăng nhập: ${location.origin}/login`;
     try {
       await navigator.clipboard.writeText(text);
       showToast('Đã sao chép thông tin đăng nhập', 'success');

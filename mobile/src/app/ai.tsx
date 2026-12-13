@@ -12,7 +12,7 @@ import { callName, formatPrice, plainAiText } from '@/lib/format';
 import { pickMedia, toDataUrl } from '@/lib/photos';
 import { colors, fonts, gutter, maxWidth, radius, shadow, surface } from '@/theme';
 
-const aiMark = imageSource('/assets/images/sprouty-mark.png') as number;
+const aiMark = imageSource('/assets/images/bud-mark.png') as number;
 const CONTEXT_TURNS = 6;
 
 /** Ready questions: two words on a tile; the full question is what gets sent. */
@@ -29,7 +29,7 @@ interface Suggested { id: number; name: string; price: number; ageRange?: string
 interface Message { id: string; role: 'user' | 'ai'; text: string; image?: string; products?: Suggested[] }
 
 /**
- * Plant Buddy, the Sprouty assistant: questions about kits, care and the
+ * Plant Buddy, the Bud assistant: questions about kits, care and the
  * child's plant, with a photo when words are not enough ("lá bị vàng thế
  * này là sao?"). The kits it names come back as cards to open.
  */

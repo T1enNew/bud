@@ -1,7 +1,7 @@
 #!/bin/bash
 # Force-rebuild the backend clean (no cache), confirm it's actually running
 # the latest code, then walk through the AI chat "Hệ thống đang bảo trì" /
-# "lỗi kết nối" diagnosis. Run from /opt/sprouty on the VPS:
+# "lỗi kết nối" diagnosis. Run from /opt/bud on the VPS:
 #   ./docker/diagnose-ai.sh
 set -e
 cd "$(dirname "$0")/.."

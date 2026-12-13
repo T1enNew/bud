@@ -110,7 +110,7 @@ test('concurrent account updates return a retryable conflict', async () => {
 });
 
 test('changing email normalises it, revokes sessions, and rejects duplicates', async () => {
-  const target = { id: 'target', name: 'Old', email: 'old@sprouty.local', role: 'employee', status: 'active' };
+  const target = { id: 'target', name: 'Old', email: 'old@bud.local', role: 'employee', status: 'active' };
   const db = database(target);
   db.user.findUnique = async ({ where }) => {
     if (where.id) return target;

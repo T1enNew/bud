@@ -9,10 +9,10 @@ import { webUrl } from './config';
  */
 export const HELP_PAGES = [
   { path: '/faq', label: 'Câu hỏi thường gặp', icon: 'info' },
-  { path: '/contact', label: 'Liên hệ Sprouty', icon: 'phone' },
+  { path: '/contact', label: 'Liên hệ Bud', icon: 'phone' },
   { path: '/returns', label: 'Đổi trả & hoàn tiền', icon: 'return' },
   { path: '/privacy', label: 'Chính sách bảo mật', icon: 'shield' },
-  { path: '/about', label: 'Về Sprouty', icon: 'leaf' },
+  { path: '/about', label: 'Về Bud', icon: 'leaf' },
 ] as const;
 
 /** Any web address, in the in-app browser. */

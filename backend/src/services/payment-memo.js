@@ -1,8 +1,8 @@
 const VIETINBANK_CODES = new Set(['ICB', 'VIETINBANK', '970415']);
-const MEMO_RE = /SPROUTY([A-Z0-9]{6,16})/i;
+const MEMO_RE = /BUD([A-Z0-9]{6,16})/i;
 
 export function paymentMemo(bank, id, workshop = false) {
-  const reference = `SPROUTY${workshop ? 'WS' : ''}${id.slice(-8).toUpperCase()}`;
+  const reference = `BUD${workshop ? 'WS' : ''}${id.slice(-8).toUpperCase()}`;
   // VietinBank API Banking only reports transfers starting with SEVQR.
   return VIETINBANK_CODES.has(String(bank).trim().toUpperCase())
     ? `SEVQR ${reference}`

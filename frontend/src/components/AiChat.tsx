@@ -11,7 +11,7 @@ import { loginHref } from '@/services/auth-nav';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAiChat } from '@/contexts/AiChatContext';
 import { renderMarkup } from '@/services/ai-markup';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { showToast } from '@/services/toast';
 
 const PROMPTS = [
@@ -111,12 +111,12 @@ export function AiChat() {
               key={prompt.label}
               onClick={() => { setInput(prompt.text); inputRef.current?.focus(); }}
             >
-              <SproutyIcon name={prompt.icon} size={21} /><span>{prompt.label}</span><SproutyIcon name="arrow-right" size={15} />
+              <BudIcon name={prompt.icon} size={21} /><span>{prompt.label}</span><BudIcon name="arrow-right" size={15} />
             </button>
           ))}
         </div>
 
-        <div className="buddy-sidebar-note"><SproutyIcon name="pot" size={42} /><strong>Chậm một chút, hiểu cây hơn.</strong><p>Kể mình nghe tên cây và điều bạn quan sát được để mình gợi ý cụ thể hơn nhé.</p></div>
+        <div className="buddy-sidebar-note"><BudIcon name="pot" size={42} /><strong>Chậm một chút, hiểu cây hơn.</strong><p>Kể mình nghe tên cây và điều bạn quan sát được để mình gợi ý cụ thể hơn nhé.</p></div>
 
         {!isLoggedIn && (
           <div className="ai-sb-login">
@@ -143,9 +143,9 @@ export function AiChat() {
             <div className="chat-ai-av"><AiBrandMark size={25} /></div>
             <div>
               <div style={{ fontSize: '.88rem', fontWeight: 700, color: 'var(--ink)' }}>
-                Trợ lý Sprouty
+                Trợ lý Bud
               </div>
-              <div className="chat-online">Trợ lý AI của Sprouty</div>
+              <div className="chat-online">Trợ lý AI của Bud</div>
             </div>
           </div>
           <button
@@ -154,7 +154,7 @@ export function AiChat() {
             disabled={typing || messages.length === 0}
             onClick={clear}
           >
-            <SproutyIcon name="trash" size={17} /> Xoá trò chuyện
+            <BudIcon name="trash" size={17} /> Xoá trò chuyện
           </button>
         </div>
 
@@ -187,7 +187,7 @@ export function AiChat() {
           {typing && (
             <div className="msg ai">
               <div className="msg-av"><AiBrandMark size={20} /></div>
-              <div className="typing-indicator" role="status" aria-label="Sprouty đang trả lời">
+              <div className="typing-indicator" role="status" aria-label="Bud đang trả lời">
                 <div className="td" />
                 <div className="td" />
                 <div className="td" />
@@ -201,7 +201,7 @@ export function AiChat() {
             <div className="img-preview">
               <span>{imageUrl && <img src={imageUrl} alt="Ảnh đính kèm" />}</span>
               <span>{image.name}</span>
-              <button onClick={clearImage} aria-label="Bỏ ảnh đính kèm"><SproutyIcon name="close" size={17} /></button>
+              <button onClick={clearImage} aria-label="Bỏ ảnh đính kèm"><BudIcon name="close" size={17} /></button>
             </div>
           )}
 
@@ -210,8 +210,8 @@ export function AiChat() {
               <textarea
                 ref={inputRef}
                 rows={2}
-                aria-label="Câu hỏi cho Sprouty"
-                placeholder="Hỏi Sprouty một điều bạn đang tò mò…"
+                aria-label="Câu hỏi cho Bud"
+                placeholder="Hỏi Bud một điều bạn đang tò mò…"
                 maxLength={500}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -226,7 +226,7 @@ export function AiChat() {
                 disabled={!isLoggedIn}
                 onClick={() => { if (isLoggedIn) fileInput.current?.click(); else window.location.href = loginHref(); }}
               >
-                <SproutyIcon name="camera" size={20} />
+                <BudIcon name="camera" size={20} />
               </button>
               <button
                 className={`ic-btn ic-voice${recording ? ' recording' : ''}`}
@@ -236,16 +236,16 @@ export function AiChat() {
                 disabled={!isLoggedIn}
                 onClick={toggleVoice}
               >
-                <SproutyIcon name="microphone" size={20} />
+                <BudIcon name="microphone" size={20} />
               </button>
             </div>
             <button className="send-btn" title="Gửi" aria-label="Gửi câu hỏi" disabled={locked || typing || (!input.trim() && !image)} onClick={submit}>
-              <SproutyIcon name="arrow-right" size={23} />
+              <BudIcon name="arrow-right" size={23} />
             </button>
           </div>
 
           <div className="buddy-input-hint"><span>Enter để gửi · Shift + Enter xuống dòng</span><span>{input.length}/500</span></div>
-          <p className="buddy-ai-note">Sprouty là trợ lý AI, câu trả lời có thể chưa chính xác.</p>
+          <p className="buddy-ai-note">Bud là trợ lý AI, câu trả lời có thể chưa chính xác.</p>
           <input
             ref={fileInput}
             type="file"

@@ -80,8 +80,8 @@ jobs:
 
           ssh vps '
             set -e
-            cd /var/www/sprouty
-            sudo tar xzf /tmp/backend.tar.gz -C /var/www/sprouty
+            cd /var/www/bud
+            sudo tar xzf /tmp/backend.tar.gz -C /var/www/bud
             rm -f /tmp/backend.tar.gz
             echo "backend/ updated"
           '
@@ -90,7 +90,7 @@ jobs:
         run: |
           ssh vps '
             set -e
-            cd /var/www/sprouty
+            cd /var/www/bud
             # The container runs `prisma migrate deploy` itself on start, so
             # migrations apply here without a separate step.
             sudo docker compose up -d --build backend
@@ -100,13 +100,13 @@ jobs:
         run: |
           ssh vps '
             for i in $(seq 1 60); do
-              status=$(sudo docker inspect -f "{{.State.Health.Status}}" sprouty-backend-1 2>/dev/null || echo missing)
+              status=$(sudo docker inspect -f "{{.State.Health.Status}}" bud-backend-1 2>/dev/null || echo missing)
               [ "$status" = healthy ] && { echo "healthy after ${i}0s"; exit 0; }
               [ "$status" = unhealthy ] && break
               sleep 10
             done
             echo "::error::backend did not become healthy"
-            sudo docker compose -f /var/www/sprouty/docker-compose.yml logs backend --tail 60
+            sudo docker compose -f /var/www/bud/docker-compose.yml logs backend --tail 60
             exit 1
           '
 
@@ -115,7 +115,7 @@ jobs:
           # nginx resolves `backend` once at startup, so a recreated container
           # leaves it proxying to an address that no longer exists — which
           # presents as a 502 from a backend that is perfectly healthy.
-          ssh vps 'cd /var/www/sprouty && sudo docker compose restart nginx'
+          ssh vps 'cd /var/www/bud && sudo docker compose restart nginx'
 
       - name: Verify the public API
         env:

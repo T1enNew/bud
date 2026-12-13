@@ -6,7 +6,7 @@ import { formatPrice } from '@/types/product';
 import type { PublicWorkshop, WorkshopPayment } from '@/types/workshop';
 import { formatWorkshopLocation, formatWorkshopWhen } from '@/types/workshop';
 import { refreshRewards, useRewards } from '@/components/PromoBanner';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 
 /**
  * Booking one specific session.
@@ -144,7 +144,7 @@ export function WorkshopRegisterModal({
         {done ? (
           <div className="ws-done">
             <div className="ws-done-icon">
-              <SproutyIcon
+              <BudIcon
                 name={payment ? 'ticket' : rewardUsed ? 'gift' : 'check'}
                 size={48}
               />
@@ -260,10 +260,10 @@ export function WorkshopRegisterModal({
                   {workshop.title}
                 </h3>
                 <div className="ws-modal-meta">
-                  <SproutyIcon name="calendar" size={15} /> {formatWorkshopWhen(workshop)}
+                  <BudIcon name="calendar" size={15} /> {formatWorkshopWhen(workshop)}
                   <br />
-                  <SproutyIcon name="pin" size={15} /> {formatWorkshopLocation(workshop)}
-                  {workshop.ageRange && <> · <SproutyIcon name="child" size={15} /> {workshop.ageRange}</>}
+                  <BudIcon name="pin" size={15} /> {formatWorkshopLocation(workshop)}
+                  {workshop.ageRange && <> · <BudIcon name="child" size={15} /> {workshop.ageRange}</>}
                 </div>
                 <div className="ws-modal-seats">
                   Còn <strong>{workshop.seatsLeft}</strong>/{workshop.capacity} chỗ
@@ -355,7 +355,7 @@ export function WorkshopRegisterModal({
                 <div className="form-group">
                   <div className={`ws-reward${usedRewards > 0 ? ' active' : ''}`}>
                     <span className="ws-reward-icon">
-                      <SproutyIcon name="ticket" size={24} />
+                      <BudIcon name="ticket" size={24} />
                     </span>
 
                     <span className="ws-reward-copy">
@@ -424,7 +424,7 @@ export function WorkshopRegisterModal({
                         onChange={() => setPayMethod('online')}
                       />
                       <div>
-                        <strong><SproutyIcon name="card" size={16} /> Thanh toán online ngay</strong>
+                        <strong><BudIcon name="card" size={16} /> Thanh toán online ngay</strong>
                         <div className="ws-pay-choice-hint ok">
                           Quét QR chuyển khoản — chỗ được giữ chắc chắn cho bé.
                         </div>
@@ -439,9 +439,9 @@ export function WorkshopRegisterModal({
                         onChange={() => setPayMethod('onsite')}
                       />
                       <div>
-                        <strong><SproutyIcon name="ticket" size={16} /> Thanh toán tại buổi học</strong>
+                        <strong><BudIcon name="ticket" size={16} /> Thanh toán tại buổi học</strong>
                         <div className="ws-pay-choice-hint warn">
-                          <SproutyIcon name="warning" size={15} /> Chưa chắc chắn còn chỗ. Khi buổi học kín, suất sẽ ưu tiên cho những
+                          <BudIcon name="warning" size={15} /> Chưa chắc chắn còn chỗ. Khi buổi học kín, suất sẽ ưu tiên cho những
                           người đã thanh toán online trước.
                         </div>
                       </div>

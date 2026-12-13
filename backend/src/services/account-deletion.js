@@ -25,7 +25,7 @@ import { storageProvider } from './storage/index.js';
  */
 
 /** What the husk is called afterwards. Unique per account, never deliverable. */
-export const deletedEmail = (userId) => `deleted-${userId}@deleted.sprouty.invalid`;
+export const deletedEmail = (userId) => `deleted-${userId}@deleted.bud.invalid`;
 export const DELETED_NAME = 'Tài khoản đã xoá';
 
 /** Why the account cannot go yet, or null. */
@@ -48,7 +48,7 @@ export async function deletionBlocker(prisma, userId, now = new Date()) {
     },
   });
   if (paidSeats > 0) {
-    return 'Bạn còn suất workshop đã thanh toán chưa diễn ra. Hãy liên hệ Sprouty để huỷ và hoàn tiền trước khi xoá tài khoản.';
+    return 'Bạn còn suất workshop đã thanh toán chưa diễn ra. Hãy liên hệ Bud để huỷ và hoàn tiền trước khi xoá tài khoản.';
   }
   return null;
 }

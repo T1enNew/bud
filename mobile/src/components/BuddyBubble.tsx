@@ -5,7 +5,7 @@ import { imageSource } from '@/lib/api';
 import { colors, shadow } from '@/theme';
 import { Press } from './ui';
 
-const mark = imageSource('/assets/images/sprouty-mark.png') as number;
+const mark = imageSource('/assets/images/bud-mark.png') as number;
 
 /**
  * Plant Buddy, a round button floating in the bottom-right corner — the AI is

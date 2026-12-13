@@ -35,7 +35,7 @@ const sessionCancelled = (r: MyWorkshopRegistration) => r.workshop.status === 'c
 
 function bookingState(r: MyWorkshopRegistration): { label: string; tone: Tone } {
   if (r.status === 'cancelled') return { label: 'Đã huỷ', tone: 'neutral' };
-  if (sessionCancelled(r)) return { label: 'Sprouty huỷ buổi', tone: 'bad' };
+  if (sessionCancelled(r)) return { label: 'Bud huỷ buổi', tone: 'bad' };
   if (r.checkedInAt) return { label: 'Đã tham gia', tone: 'info' };
   if (!r.upcoming) return { label: 'Đã diễn ra', tone: 'neutral' };
   if (r.amount === 0) return { label: 'Đã giữ chỗ', tone: 'good' };
@@ -86,7 +86,7 @@ function BookingSheet({ workshop, rewards, onClose, onBooked }: {
     setBusy(false);
     setDone(null);
     // The phone from the last checkout on this phone, so it is not typed twice.
-    AsyncStorage.getItem(`sprouty.checkout.contact.${user?.id ?? 'guest'}`)
+    AsyncStorage.getItem(`bud.checkout.contact.${user?.id ?? 'guest'}`)
       .then((raw) => setPhone(raw ? JSON.parse(raw).phone || '' : ''))
       .catch(() => setPhone(''));
   }, [workshop, user]);
@@ -136,8 +136,8 @@ function BookingSheet({ workshop, rewards, onClose, onBooked }: {
             : done.rewardUsed && total === 0
               ? 'Đã dùng suất miễn phí — chỗ của bé đã được giữ. Hẹn gặp bé ở buổi học!'
               : payMethod === 'online' && total > 0
-                ? 'Đã ghi nhận đăng ký. Thanh toán online đang tạm dừng — Sprouty sẽ gọi xác nhận trong 24 giờ.'
-                : `Cảm ơn bạn đã đăng ký cho ${seats} bé. Sprouty sẽ gọi xác nhận trong 24 giờ.`}
+                ? 'Đã ghi nhận đăng ký. Thanh toán online đang tạm dừng — Bud sẽ gọi xác nhận trong 24 giờ.'
+                : `Cảm ơn bạn đã đăng ký cho ${seats} bé. Bud sẽ gọi xác nhận trong 24 giờ.`}
         </T>
         {done.payment && <PayPanel transfer={done.payment} returnPath="/workshop?tab=tickets" />}
         <Group>
@@ -427,7 +427,7 @@ export default function Workshop() {
   }
 
   function cancel(reg: MyWorkshopRegistration) {
-    Alert.alert('Huỷ đăng ký?', `Huỷ “${reg.workshop.title}”? Chỗ sẽ được mở lại cho người khác, suất miễn phí đã dùng được trả lại.${reg.paidAt ? '\n\nBạn đã thanh toán — vui lòng liên hệ Sprouty để được hoàn tiền.' : ''}`, [
+    Alert.alert('Huỷ đăng ký?', `Huỷ “${reg.workshop.title}”? Chỗ sẽ được mở lại cho người khác, suất miễn phí đã dùng được trả lại.${reg.paidAt ? '\n\nBạn đã thanh toán — vui lòng liên hệ Bud để được hoàn tiền.' : ''}`, [
       { text: 'Không', style: 'cancel' },
       { text: 'Huỷ đăng ký', style: 'destructive', onPress: async () => {
         setBusyId(reg.id);
@@ -487,7 +487,7 @@ export default function Workshop() {
               </Press>
             )}
           </View>
-          {dropped && <Card tone="danger"><T>Sprouty đã huỷ buổi này. Nếu bạn đã thanh toán, Sprouty sẽ liên hệ hoàn tiền.</T></Card>}
+          {dropped && <Card tone="danger"><T>Bud đã huỷ buổi này. Nếu bạn đã thanh toán, Bud sẽ liên hệ hoàn tiền.</T></Card>}
           {needsPayment && reg.paymentMethod === 'onsite' && (
             <View style={s.warnLine}><Icon name="warning" size={14} color={colors.warn} /><Text style={s.warnText}>Trả tại buổi học — chỗ chưa giữ chắc</Text></View>
           )}
@@ -566,7 +566,7 @@ export default function Workshop() {
           {schedule.error ? <ErrorNote message={schedule.error} onRetry={schedule.reload} /> : null}
           {schedule.loading && !schedule.data && <Loading label="Đang tải lịch workshop…" />}
           {schedule.data && upcoming.length === 0 && (
-            <Empty art={imageSource('/assets/images/sprouty-icons/Workshop.png') as number} title="Chưa có buổi nào mở" text="Sprouty sẽ báo lịch mới sớm. Quay lại sau nhé!" />
+            <Empty art={imageSource('/assets/images/bud-icons/Workshop.png') as number} title="Chưa có buổi nào mở" text="Bud sẽ báo lịch mới sớm. Quay lại sau nhé!" />
           )}
           {upcoming.length > 0 && filtered.length === 0 && (
             <Empty icon="calendar" title="Tháng này đã kín chỗ" text="Chọn tháng khác, hoặc bỏ lọc “Còn chỗ”." />

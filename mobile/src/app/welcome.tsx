@@ -9,7 +9,7 @@ import { imageSource } from '@/lib/api';
 import { ONBOARDED_KEY } from '@/lib/config';
 import { colors, fonts, gutter } from '@/theme';
 
-const art = (name: string) => imageSource(`/assets/images/sprouty-icons/${name}.png`) as number;
+const art = (name: string) => imageSource(`/assets/images/bud-icons/${name}.png`) as number;
 
 const SLIDES = [
   { art: 'Tree', title: 'Gieo hạt thật,\nnuôi cây cùng bé', text: 'Chậu cây thật ở nhà, cây 3D lớn lên trong app.' },

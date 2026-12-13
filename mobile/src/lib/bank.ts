@@ -58,7 +58,7 @@ async function cached<T>(key: string, load: () => Promise<T>): Promise<T | null>
 /** Banking apps that accept VietQR deeplinks on this platform, autofilling ones first. */
 export async function bankApps(): Promise<BankApp[]> {
   const list = Platform.OS === 'ios' ? 'ios-app-deeplinks' : 'android-app-deeplinks';
-  const apps = await cached(`sprouty.vietqr.${list}`, async () => {
+  const apps = await cached(`bud.vietqr.${list}`, async () => {
     const res = await fetch(`https://api.vietqr.io/v2/${list}`);
     return ((await res.json()).apps || []) as BankApp[];
   });
@@ -68,7 +68,7 @@ export async function bankApps(): Promise<BankApp[]> {
 async function receivingBankCode(bankCode?: string): Promise<string | null> {
   const wanted = squash(bankCode);
   if (!wanted) return null;
-  const banks = await cached('sprouty.vietqr.banks', async () => {
+  const banks = await cached('bud.vietqr.banks', async () => {
     const res = await fetch('https://api.vietqr.io/v2/banks');
     return ((await res.json()).data || []).map((b: any) => ({ code: b.code, names: [b.code, b.shortName, b.short_name, b.name].map(squash) }));
   });
@@ -92,9 +92,9 @@ export async function openBankApp(app: BankApp, transfer: Transfer, returnPath: 
 
 /** Saves the QR picture and offers it to the share sheet (Photos, Zalo, Messenger…). */
 export async function shareQrImage(transfer: Transfer) {
-  const name = `sprouty-qr-${(transfer.memo || String(Date.now())).replace(/[^a-z0-9]/gi, '')}.png`;
+  const name = `bud-qr-${(transfer.memo || String(Date.now())).replace(/[^a-z0-9]/gi, '')}.png`;
   const target = new File(Paths.cache, name);
   if (target.exists) target.delete();
   const file = await File.downloadFileAsync(transfer.qrUrl, target);
-  await Sharing.shareAsync(file.uri, { mimeType: 'image/png', dialogTitle: 'Mã QR chuyển khoản Sprouty' });
+  await Sharing.shareAsync(file.uri, { mimeType: 'image/png', dialogTitle: 'Mã QR chuyển khoản Bud' });
 }

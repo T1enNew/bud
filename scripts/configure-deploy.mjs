@@ -4,7 +4,7 @@
  * nginx configs so the repo points to your own backend and frontend domains.
  *
  * Usage:
- *   node scripts/configure-deploy.mjs --api https://sprouty-api.onrender.com --web https://my-sprouty.vercel.app
+ *   node scripts/configure-deploy.mjs --api https://bud-api.onrender.com --web https://my-bud.vercel.app
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';

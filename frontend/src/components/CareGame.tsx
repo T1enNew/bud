@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { PlantArt, type PlantStageId } from '@/components/PlantArt';
 import type { FruitShape, PlantForm } from '@/components/PlantForms';
 import type { CareActionId } from '@/types/plant';
@@ -246,13 +246,13 @@ export function CareGame({
 
         {playing && (
           <div className="cg-status" role="status">
-            {playingTool && <SproutyIcon name={playingTool.icon} size={16} />}
+            {playingTool && <BudIcon name={playingTool.icon} size={16} />}
             {verb}
           </div>
         )}
         {gain && (
           <div className="cg-gain" key={gain.key} role="status">
-            <SproutyIcon name="sparkle" size={16} /> {gain.text}
+            <BudIcon name="sparkle" size={16} /> {gain.text}
           </div>
         )}
 
@@ -260,7 +260,7 @@ export function CareGame({
           <div className="cg-tip">
             {rec ? (
               <>
-                <SproutyIcon name={rec.icon} size={15} /> Cây đang cần <b>{rec.label.toLowerCase()}</b> — kéo dụng cụ lên cây
+                <BudIcon name={rec.icon} size={15} /> Cây đang cần <b>{rec.label.toLowerCase()}</b> — kéo dụng cụ lên cây
               </>
             ) : (
               <>Kéo một dụng cụ lên cây và giữ yên đến khi vòng tròn đầy</>
@@ -285,7 +285,7 @@ export function CareGame({
             )}
             {lockedCount > 0 && (
               <span className="cg-more" title={`${lockedCount} việc chăm nữa sẽ mở khi cây lớn hơn`}>
-                <SproutyIcon name="lock" size={12} /> {lockedCount} việc sắp mở
+                <BudIcon name="lock" size={12} /> {lockedCount} việc sắp mở
               </span>
             )}
           </div>
@@ -310,7 +310,7 @@ export function CareGame({
             >
               {t.recommended && t.state === 'ready' && <span className="cg-flag">Nên làm</span>}
               <span className="cg-tool-icon">
-                <SproutyIcon name={t.state === 'locked' ? 'lock' : t.icon} size={22} />
+                <BudIcon name={t.state === 'locked' ? 'lock' : t.icon} size={22} />
                 {/* Ready is the normal look; only waiting says anything. */}
                 {t.state === 'cooldown' && <span className="cg-tool-wait">{shortWait(t.wait)}</span>}
                 {t.state === 'busy' && <span className="cg-tool-wait">…</span>}
@@ -337,7 +337,7 @@ export function CareGame({
       {/* The tool, following the pointer. */}
       {dragTool && drag?.moved && (
         <div className={`cg-ghost${over ? ' is-over' : ''}`} style={{ left: drag.x, top: drag.y }} aria-hidden="true">
-          <SproutyIcon name={dragTool.icon} size={34} />
+          <BudIcon name={dragTool.icon} size={34} />
         </div>
       )}
     </div>

@@ -110,7 +110,7 @@ function AddressSheet({ order, onClose, onSaved }: { order: Order | null; onClos
       <Field label="Số điện thoại *" value={phone} keyboardType="phone-pad" autoComplete="tel" onChangeText={(t) => { setPhone(t.replace(/[^\d]/g, '').slice(0, 11)); setError(''); }} />
       <AddressFields value={address} onChange={(next) => { setAddress(next); setError(''); }} />
       {error ? <T style={{ color: colors.bad }}>{error}</T> : null}
-      <T muted style={{ fontSize: 13 }}>Sửa được cho tới lúc Sprouty gửi hộp đi.</T>
+      <T muted style={{ fontSize: 13 }}>Sửa được cho tới lúc Bud gửi hộp đi.</T>
     </Sheet>
   );
 }
@@ -180,7 +180,7 @@ function OrderCard({ order, reviews, onChanged, onReview, onAddress, onReceived 
           return (
             <View key={i} style={s.item}>
               <View style={s.thumb}>
-                {vip ? <Image source={imageSource('/assets/images/sprouty-icons/VIP.png')} style={{ width: 34, height: 34 }} contentFit="contain" />
+                {vip ? <Image source={imageSource('/assets/images/bud-icons/VIP.png')} style={{ width: 34, height: 34 }} contentFit="contain" />
                   : imageSource(image) ? <Image source={imageSource(image)} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Icon name="pot" size={20} color={colors.greenDark} />}
               </View>
               <View style={{ flex: 1, gap: 2 }}>

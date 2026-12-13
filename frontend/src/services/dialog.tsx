@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import './dialog.css';
 
 type Options = { title?: string; confirmLabel?: string; danger?: boolean };
@@ -18,17 +18,17 @@ function Popup({ message, options, finish }: { message: string; options: Options
     cancel.current?.focus();
     return () => { dialog.close(); document.body.style.overflow = overflow; };
   }, []);
-  return <dialog ref={ref} className={`sprouty-dialog${danger ? ' is-danger' : ''}`} aria-labelledby="sprouty-dialog-title" aria-describedby="sprouty-dialog-message" onCancel={(event) => { event.preventDefault(); finish(false); }}>
-    <div className="sprouty-dialog-content">
-      <span className="sprouty-dialog-icon"><SproutyIcon name={danger ? 'warning' : 'leaf'} size={28} /></span>
-      <button className="sprouty-dialog-close" aria-label="Đóng" onClick={() => finish(false)}><SproutyIcon name="close" size={20} /></button>
-      <span className="sprouty-dialog-eyebrow">SPROUTY</span>
-      <h2 id="sprouty-dialog-title">{options.title || (danger ? 'Xác nhận thao tác' : 'Bạn muốn tiếp tục?')}</h2>
-      <p id="sprouty-dialog-message">{message}</p>
+  return <dialog ref={ref} className={`bud-dialog${danger ? ' is-danger' : ''}`} aria-labelledby="bud-dialog-title" aria-describedby="bud-dialog-message" onCancel={(event) => { event.preventDefault(); finish(false); }}>
+    <div className="bud-dialog-content">
+      <span className="bud-dialog-icon"><BudIcon name={danger ? 'warning' : 'leaf'} size={28} /></span>
+      <button className="bud-dialog-close" aria-label="Đóng" onClick={() => finish(false)}><BudIcon name="close" size={20} /></button>
+      <span className="bud-dialog-eyebrow">BUD</span>
+      <h2 id="bud-dialog-title">{options.title || (danger ? 'Xác nhận thao tác' : 'Bạn muốn tiếp tục?')}</h2>
+      <p id="bud-dialog-message">{message}</p>
     </div>
-    <div className="sprouty-dialog-actions">
-      <button ref={cancel} className="sprouty-dialog-cancel" onClick={() => finish(false)}>Hủy</button>
-      <button className="sprouty-dialog-confirm" onClick={() => finish(true)}>{options.confirmLabel || 'Xác nhận'}</button>
+    <div className="bud-dialog-actions">
+      <button ref={cancel} className="bud-dialog-cancel" onClick={() => finish(false)}>Hủy</button>
+      <button className="bud-dialog-confirm" onClick={() => finish(true)}>{options.confirmLabel || 'Xác nhận'}</button>
     </div>
   </dialog>;
 }

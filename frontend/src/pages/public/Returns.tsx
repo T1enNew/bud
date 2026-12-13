@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import './Returns.css';
 
 /**
@@ -44,17 +44,17 @@ export default function Returns() {
               <a href="#khong-chap-nhan" className="toc-link">3. Khi nào không hoàn tiền</a>
               <a href="#quy-trinh" className="toc-link">4. Quy trình yêu cầu</a>
               <a href="#hoan-tien" className="toc-link">5. Thời gian hoàn tiền</a>
-              <a href="#loi-he-thong" className="toc-link">6. Lỗi từ phía Sprouty</a>
+              <a href="#loi-he-thong" className="toc-link">6. Lỗi từ phía Bud</a>
               <a href="#workshop" className="toc-link">7. Workshop & gói VIP</a>
               <a href="#lien-he" className="toc-link">8. Liên hệ hỗ trợ</a>
             </aside>
 
             {/* Content */}
             <div className="policy-content">
-              <div className="last-updated"><SproutyIcon name="calendar" size={15} /> Cập nhật lần cuối: 13/10/2026</div>
+              <div className="last-updated"><BudIcon name="calendar" size={15} /> Cập nhật lần cuối: 13/10/2026</div>
 
               <div className="policy-card green" style={{ marginBottom: "32px" }}>
-                <h4><SproutyIcon name="shield" size={18} /> Cam kết của Sprouty</h4>
+                <h4><BudIcon name="shield" size={18} /> Cam kết của Bud</h4>
                 <p>
                   <strong>Mã chưa kích hoạt — hoàn tiền 100%, không hỏi lý do</strong>, trong vòng 7
                   ngày kể từ khi thanh toán (hộp kit đã gửi thì gửi trả lại hộp còn nguyên). Hộp
@@ -71,18 +71,18 @@ export default function Returns() {
                 đầu nuôi cây 3D cùng bộ thiết bị IoT ảo trên web, kể cả khi hộp chưa tới.
               </p>
               <p>
-                Hộp kit giao tới bị <strong>hỏng, thiếu món hoặc sai giống</strong>: báo Sprouty trong
+                Hộp kit giao tới bị <strong>hỏng, thiếu món hoặc sai giống</strong>: báo Bud trong
                 7 ngày kể từ khi nhận (kèm ảnh) để được gửi bù miễn phí. Với việc hoàn tiền, ranh giới
                 là: <strong>mã đã được kích hoạt hay chưa</strong>.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", margin: "20px 0" }}>
                 <div className="policy-card green">
-                  <h4><SproutyIcon name="check" size={18} /> Mã chưa kích hoạt</h4>
+                  <h4><BudIcon name="check" size={18} /> Mã chưa kích hoạt</h4>
                   <p>Hoàn tiền 100% trong 7 ngày, không cần nêu lý do. Nếu hộp kit đã được gửi, bạn gửi trả hộp còn nguyên.</p>
                 </div>
                 <div className="policy-card orange">
-                  <h4><SproutyIcon name="warning" size={18} /> Mã đã kích hoạt</h4>
-                  <p>Sản phẩm đã được sử dụng. Chỉ hoàn tiền nếu lỗi thuộc về Sprouty (xem mục 6).</p>
+                  <h4><BudIcon name="warning" size={18} /> Mã đã kích hoạt</h4>
+                  <p>Sản phẩm đã được sử dụng. Chỉ hoàn tiền nếu lỗi thuộc về Bud (xem mục 6).</p>
                 </div>
               </div>
               <p style={{ fontSize: ".9rem", color: "var(--ink-4)" }}>
@@ -97,7 +97,7 @@ export default function Returns() {
               <ul>
                 <li>Trong vòng <strong>7 ngày</strong> kể từ khi thanh toán thành công</li>
                 <li>Mã kích hoạt <strong>chưa được sử dụng</strong></li>
-                <li>Đơn hàng mua trực tiếp trên trang web chính thức của Sprouty</li>
+                <li>Đơn hàng mua trực tiếp trên trang web chính thức của Bud</li>
               </ul>
 
               <h3>Hoàn tiền không giới hạn thời gian (lỗi từ chúng tôi):</h3>
@@ -112,7 +112,7 @@ export default function Returns() {
 
               <h2 id="khong-chap-nhan">3. Khi nào không hoàn tiền</h2>
               <div className="policy-card red">
-                <h4><SproutyIcon name="close" size={18} /> Các trường hợp không được hoàn tiền</h4>
+                <h4><BudIcon name="close" size={18} /> Các trường hợp không được hoàn tiền</h4>
                 <p>Nêu rõ từ đầu để không ai mất thời gian tranh luận về sau:</p>
               </div>
               <ul>
@@ -124,11 +124,11 @@ export default function Returns() {
                 <li>Cây phát triển chậm hoặc héo <strong>do không chăm sóc</strong> — đây là cơ chế của trò chơi, không phải lỗi sản phẩm</li>
                 <li>Không hài lòng vì <strong>chưa đọc kỹ mô tả</strong> giống cây hoặc bản Tiêu chuẩn/Smart · IoT trước khi mua</li>
                 <li>Tài khoản bị <strong>khoá do vi phạm</strong> điều khoản sử dụng</li>
-                <li>Mã nhận được từ <strong>bên thứ ba</strong> hoặc tặng lại, không mua trực tiếp từ Sprouty</li>
+                <li>Mã nhận được từ <strong>bên thứ ba</strong> hoặc tặng lại, không mua trực tiếp từ Bud</li>
                 <li>Mã đã dùng để nhận <strong>ưu đãi workshop miễn phí</strong> và suất đó đã diễn ra</li>
               </ul>
               <div className="policy-card blue">
-                <h4><SproutyIcon name="bulb" size={18} /> Chưa chắc có hợp không?</h4>
+                <h4><BudIcon name="bulb" size={18} /> Chưa chắc có hợp không?</h4>
                 <p>
                   Cứ <Link to="/contact" style={{ fontWeight: 700 }}>liên hệ</Link> và kể rõ chuyện
                   gì đã xảy ra. Chúng tôi xử lý theo tinh thần thiện chí — nếu bạn mất tiền mà không
@@ -210,9 +210,9 @@ export default function Returns() {
                   </tbody>
                 </table>
               </div>
-              <p><em>Thời gian tính từ lúc Sprouty xác nhận hoàn tiền, không phải lúc bạn gửi yêu cầu.</em></p>
+              <p><em>Thời gian tính từ lúc Bud xác nhận hoàn tiền, không phải lúc bạn gửi yêu cầu.</em></p>
 
-              <h2 id="loi-he-thong">6. Lỗi từ phía Sprouty</h2>
+              <h2 id="loi-he-thong">6. Lỗi từ phía Bud</h2>
               <p>
                 Nếu hệ thống của chúng tôi khiến bạn không dùng được thứ đã mua — mã không kích hoạt
                 được, cây không lưu tiến độ, mất dữ liệu chăm cây — thì đó là lỗi của chúng tôi, và
@@ -225,7 +225,7 @@ export default function Returns() {
                 <li>Bạn được chọn: nhận mã kích hoạt mới, hoặc hoàn tiền</li>
               </ul>
               <div className="policy-card blue">
-                <h4><SproutyIcon name="camera" size={18} /> Giúp chúng tôi xử lý nhanh hơn</h4>
+                <h4><BudIcon name="camera" size={18} /> Giúp chúng tôi xử lý nhanh hơn</h4>
                 <p>
                   Chụp màn hình thông báo lỗi kèm mã đơn hàng. Hệ thống có lưu nhật ký, nhưng ảnh
                   của bạn giúp chúng tôi tìm đúng chỗ ngay thay vì dò tìm.
@@ -237,7 +237,7 @@ export default function Returns() {
               <ul>
                 <li>Huỷ <strong>trước 24 giờ</strong> so với giờ bắt đầu: hoàn tiền 100%</li>
                 <li>Huỷ <strong>trong vòng 24 giờ</strong> hoặc vắng mặt: không hoàn tiền, nhưng có thể chuyển suất cho buổi khác nếu báo trước</li>
-                <li>Sprouty huỷ buổi học: hoàn tiền 100% hoặc chuyển sang buổi bạn chọn</li>
+                <li>Bud huỷ buổi học: hoàn tiền 100% hoặc chuyển sang buổi bạn chọn</li>
                 <li>
                   Suất miễn phí từ ưu đãi <strong>mua 3 tặng 1</strong>: huỷ trước 24 giờ thì suất
                   được trả lại tài khoản để dùng cho buổi khác
@@ -253,18 +253,18 @@ export default function Returns() {
               <h2 id="lien-he">8. Liên hệ hỗ trợ</h2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", margin: "20px 0" }}>
                 <div className="policy-card orange">
-                  <h4><SproutyIcon name="mail" size={18} /> Email hỗ trợ</h4>
+                  <h4><BudIcon name="mail" size={18} /> Email hỗ trợ</h4>
                   <p><Link to="/contact" style={{ color: "var(--orange)", fontWeight: "700" }}>Gửi yêu cầu hỗ trợ</Link><br /><span style={{ fontSize: ".8rem", color: "var(--ink-4)" }}>Phản hồi trong 4 giờ (T2–T7, 8h–18h)</span></p>
                 </div>
                 <div className="policy-card green">
-                  <h4><SproutyIcon name="phone" size={18} /> Hotline</h4>
+                  <h4><BudIcon name="phone" size={18} /> Hotline</h4>
                   <p><Link to="/contact" style={{ color: "var(--green)", fontWeight: "700" }}>Trang liên hệ</Link><br /><span style={{ fontSize: ".8rem", color: "var(--ink-4)" }}>T2–T7: 8:00–18:00 | T8-CN: 9:00–15:00</span></p>
                 </div>
               </div>
               <div style={{ textAlign: "center", marginTop: "40px", padding: "36px", background: "var(--cream-2)", borderRadius: "var(--r-2xl)", border: "1.5px solid var(--parchment-2)" }}>
-                <div className="returns-cta-icon"><SproutyIcon name="heart" size={40} /></div>
+                <div className="returns-cta-icon"><BudIcon name="heart" size={40} /></div>
                 <h3 style={{ marginBottom: "8px" }}>Chúng tôi ở đây để giúp bạn</h3>
-                <p style={{ color: "var(--ink-3)", maxWidth: "420px", margin: "0 auto 24px" }}>Đội ngũ Sprouty luôn sẵn sàng hỗ trợ. Đừng ngại liên hệ — câu hỏi nào cũng có câu trả lời.</p>
+                <p style={{ color: "var(--ink-3)", maxWidth: "420px", margin: "0 auto 24px" }}>Đội ngũ Bud luôn sẵn sàng hỗ trợ. Đừng ngại liên hệ — câu hỏi nào cũng có câu trả lời.</p>
                 <div style={{ display: "flex", justifyContent: "center", gap: "14px", flexWrap: "wrap" }}>
                   <Link to="/contact" className="btn btn-primary btn-lg">Liên hệ ngay</Link>
                   <Link to="/faq" className="btn btn-outline btn-lg">Xem FAQ</Link>

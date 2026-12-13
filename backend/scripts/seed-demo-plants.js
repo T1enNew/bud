@@ -114,7 +114,7 @@ async function main() {
             // Draft: these exist to back the demo plants, and should not appear
             // in the shop next to the real catalogue.
             status: 'draft',
-            description: `Bộ kit demo dùng để xem trước hành trình của ${species.label.toLowerCase()} trên Sprouty.`,
+            description: `Bộ kit demo dùng để xem trước hành trình của ${species.label.toLowerCase()} trên Bud.`,
             price: 150000,
             category: 'kit',
             speciesKey: key,

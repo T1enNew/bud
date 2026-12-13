@@ -20,7 +20,7 @@ export interface CartLine {
 
 /** The most one order line accepts (backend/src/routes/orders.js). */
 export const MAX_QTY = 99;
-const KEY = 'sprouty.cart';
+const KEY = 'bud.cart';
 
 interface CartValue {
   lines: CartLine[];

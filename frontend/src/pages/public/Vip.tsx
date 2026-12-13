@@ -8,7 +8,7 @@ import { showToast } from '@/services/toast';
 import { bestValuePlanId, formatVipDate, planLength, planPerMonth, vipDaysLeft } from '@/services/membership';
 import { formatPrice } from '@/types/product';
 import { shortOrderId } from '@/types/order';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { VIP_PERKS } from '@/data/vip-perks';
 import './Vip.css';
 
@@ -124,7 +124,7 @@ export default function Vip() {
         <div className="container vip-hero-in">
           <div className="vip-hero-text">
             <span className="vip-kicker">
-              <img src="/assets/images/sprouty-icons/VIP.png" alt="" />
+              <img src="/assets/images/bud-icons/VIP.png" alt="" />
               VIP Garden
             </span>
             <h1>Thêm không gian cho Cây Kỷ Niệm của bé</h1>
@@ -139,9 +139,9 @@ export default function Vip() {
             <div className={`vip-me${isVip ? ' is-vip' : mine.vipExpired ? ' is-expired' : ''}`}>
               <span className="vip-me-icon">
                 {isVip ? (
-                  <img src="/assets/images/sprouty-icons/VIP.png" alt="" />
+                  <img src="/assets/images/bud-icons/VIP.png" alt="" />
                 ) : (
-                  <SproutyIcon name={mine.vipExpired ? 'clock' : 'sprout'} size={22} />
+                  <BudIcon name={mine.vipExpired ? 'clock' : 'sprout'} size={22} />
                 )}
               </span>
               <span className="vip-me-text">
@@ -162,7 +162,7 @@ export default function Vip() {
             </div>
           ) : ready && !isLoggedIn ? (
             <div className="vip-me">
-              <span className="vip-me-icon"><SproutyIcon name="user" size={22} /></span>
+              <span className="vip-me-icon"><BudIcon name="user" size={22} /></span>
               <span className="vip-me-text">
                 <em>Chưa đăng nhập</em>
                 <strong>VIP gắn vào tài khoản của bạn</strong>
@@ -179,7 +179,7 @@ export default function Vip() {
               order to start — paying both would buy the time twice. */}
           {pending && (
             <div className="vip-pending">
-              <SproutyIcon name="ticket" size={22} />
+              <BudIcon name="ticket" size={22} />
               <div className="vip-pending-text">
                 <strong>Bạn có đơn VIP chưa thanh toán</strong>
                 <span>
@@ -189,7 +189,7 @@ export default function Vip() {
               </div>
               <Link className="btn btn-primary" to={`/payment?orderId=${encodeURIComponent(pending.id)}`}>
                 Tiếp tục thanh toán
-                <SproutyIcon name="arrow-right" size={17} />
+                <BudIcon name="arrow-right" size={17} />
               </Link>
             </div>
           )}
@@ -230,7 +230,7 @@ export default function Vip() {
                     )}
                   </div>
                   <p className="vip-plan-per">
-                    <SproutyIcon name="calendar" size={15} />
+                    <BudIcon name="calendar" size={15} />
                     {planLength(plan.days)} VIP
                     {monthly ? <> · khoảng {formatPrice(monthly)}/tháng</> : null}
                   </p>
@@ -271,7 +271,7 @@ export default function Vip() {
             <ul>
               {VIP_PERKS.map((perk) => (
                 <li key={perk.label}>
-                  <span className="vip-perk-icon"><SproutyIcon name={perk.icon} size={18} /></span>
+                  <span className="vip-perk-icon"><BudIcon name={perk.icon} size={18} /></span>
                   {perk.label}
                 </li>
               ))}

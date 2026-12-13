@@ -34,9 +34,9 @@ const AMBIENT_FPS = 30;
 declare global {
   interface Window {
     /** Native gesture surface: radians horizontally/vertically, distance multiplier. */
-    __sproutyOrbit?: (horizontal: number, vertical: number, zoom: number) => void;
-    __sproutySetView?: (position: number[]) => void;
-    __sproutyResetView?: () => void;
+    __budOrbit?: (horizontal: number, vertical: number, zoom: number) => void;
+    __budSetView?: (position: number[]) => void;
+    __budResetView?: () => void;
   }
 }
 
@@ -94,7 +94,7 @@ export default function PlantViewer3D(props:Props) {
       camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(sphere));
       controls.update();
     };
-    if (el.closest('.plant-embed')) window.__sproutyOrbit = orbit;
+    if (el.closest('.plant-embed')) window.__budOrbit = orbit;
     const reportView = () => window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'view', position: camera.position.toArray() }));
     const setView = (position: number[]) => {
       if (!Array.isArray(position) || position.length !== 3 || !position.every(Number.isFinite)) return;
@@ -102,8 +102,8 @@ export default function PlantViewer3D(props:Props) {
     };
     const resetView = () => { controls.reset(); reportView(); };
     if (el.closest('.plant-embed')) {
-      window.__sproutySetView = setView;
-      window.__sproutyResetView = resetView;
+      window.__budSetView = setView;
+      window.__budResetView = resetView;
       controls.addEventListener('change', reportView);
     }
     const key=(event:KeyboardEvent)=>{
@@ -159,9 +159,9 @@ export default function PlantViewer3D(props:Props) {
     seen.observe(el);
 
     return ()=>{
-      if (window.__sproutyOrbit === orbit) delete window.__sproutyOrbit;
-      if (window.__sproutySetView === setView) delete window.__sproutySetView;
-      if (window.__sproutyResetView === resetView) delete window.__sproutyResetView;
+      if (window.__budOrbit === orbit) delete window.__budOrbit;
+      if (window.__budSetView === setView) delete window.__budSetView;
+      if (window.__budResetView === resetView) delete window.__budResetView;
       controls.removeEventListener('change', reportView);
       cancelAnimationFrame(frame);seen.disconnect();
       resize.disconnect();controls.removeEventListener('change',draw);controls.dispose();

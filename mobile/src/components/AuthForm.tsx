@@ -11,7 +11,7 @@ import { openWeb } from '@/lib/help';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, fonts, gutter } from '@/theme';
 
-const logo = imageSource('/assets/images/sprouty-icons/Tree.png') as number;
+const logo = imageSource('/assets/images/bud-icons/Tree.png') as number;
 
 /** Only paths inside the app, so a link cannot send someone off to another site after signing in. */
 function safeNext(next?: string) {
@@ -47,7 +47,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     try {
       const user = mode === 'login' ? await login(cleanEmail, password) : await register(name.trim(), cleanEmail, password);
       cheer();
-      toast(mode === 'login' ? `Chào ${callName(user.name) || 'bạn'}!` : 'Tạo tài khoản thành công. Chào mừng tới Sprouty!', 'success');
+      toast(mode === 'login' ? `Chào ${callName(user.name) || 'bạn'}!` : 'Tạo tài khoản thành công. Chào mừng tới Bud!', 'success');
       // Back to the screen that asked for an account, or on to it if it is not in the stack.
       router.dismissTo(next as never);
     } catch (err: any) {
@@ -64,7 +64,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         <View style={s.body}>
           <View style={{ alignItems: 'center', gap: 6 }}>
             <View style={s.logo}><Image source={logo} style={{ width: 76, height: 76 }} contentFit="contain" /></View>
-            <H size={26} style={{ textAlign: 'center' }}>{mode === 'login' ? 'Chào mừng trở lại' : 'Tạo tài khoản Sprouty'}</H>
+            <H size={26} style={{ textAlign: 'center' }}>{mode === 'login' ? 'Chào mừng trở lại' : 'Tạo tài khoản Bud'}</H>
             <T muted style={{ textAlign: 'center' }}>{mode === 'login' ? 'Đăng nhập để chăm cây cùng bé.' : 'Miễn phí, chỉ mất một phút.'}</T>
           </View>
           {mode === 'register' && <Field label="Họ và tên" value={name} onChangeText={setName} autoComplete="name" placeholder="Nguyễn Văn A" textContentType="name" />}
@@ -79,7 +79,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           {error ? <T style={{ color: colors.bad }}>{error}</T> : null}
           <Button title={busy ? 'Đang xử lý…' : mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'} busy={busy} onPress={submit} />
           {mode === 'login' && (
-            <Pressable onPress={() => openWeb('/contact')} style={s.link}><Text style={s.linkText}>Quên mật khẩu? Liên hệ Sprouty</Text></Pressable>
+            <Pressable onPress={() => openWeb('/contact')} style={s.link}><Text style={s.linkText}>Quên mật khẩu? Liên hệ Bud</Text></Pressable>
           )}
           <View style={s.switch}>
             <T muted>{mode === 'login' ? 'Chưa có tài khoản?' : 'Đã có tài khoản?'}</T>
@@ -88,7 +88,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
             </Pressable>
           </View>
           {mode === 'register' && (
-            <T muted style={{ textAlign: 'center', fontSize: 12.5 }}>Khi tạo tài khoản, bạn đồng ý với chính sách bảo mật của Sprouty.</T>
+            <T muted style={{ textAlign: 'center', fontSize: 12.5 }}>Khi tạo tài khoản, bạn đồng ý với chính sách bảo mật của Bud.</T>
           )}
           {mode === 'register' && (
             <Pressable onPress={() => openWeb('/privacy')} style={[s.link, { alignSelf: 'center' }]}><Text style={s.linkText}>Đọc chính sách bảo mật</Text></Pressable>

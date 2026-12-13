@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import type { SpeciesOption } from '@/types/plant';
 import { VideoPanel } from './VideoPanel';
 import { IncludesEditor } from './admin/IncludesEditor';
@@ -639,7 +639,7 @@ export function ProductEditor({
                             className="species-opt-icon"
                             style={{ ['--icon-accent' as string]: option.fruitColor }}
                           >
-                            <SproutyIcon name={option.icon} size={24} />
+                            <BudIcon name={option.icon} size={24} />
                           </span>
                           <span className="species-opt-body">
                             <strong>{option.label}</strong>
@@ -731,7 +731,7 @@ export function ProductEditor({
                   <div className="vpr">
                     <section className="vpr-card">
                       <header className="vpr-head">
-                        <img src="/assets/images/sprouty-icons/StandardVariant.png" alt="" />
+                        <img src="/assets/images/bud-icons/StandardVariant.png" alt="" />
                         <span>
                           <strong>Bản Tiêu chuẩn</strong>
                           <em>Bộ kit trồng cây, không kèm thiết bị IoT</em>
@@ -757,7 +757,7 @@ export function ProductEditor({
 
                     <section className={`vpr-card is-smart${smartOn ? ' is-on' : ''}`}>
                       <header className="vpr-head">
-                        <img src="/assets/images/sprouty-icons/SmartVariant.png" alt="" />
+                        <img src="/assets/images/bud-icons/SmartVariant.png" alt="" />
                         <span>
                           <strong>Bản Smart · IoT</strong>
                           <em>Cùng bộ kit, kèm thiết bị IoT thật</em>

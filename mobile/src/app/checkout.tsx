@@ -16,7 +16,7 @@ import { colors, fonts, radius } from '@/theme';
 type Errors = Partial<Record<'name' | 'phone' | 'address', string>>;
 
 /** Who received the last order on this phone, so the next checkout starts filled in (per account). */
-const contactKey = (userId?: string) => `sprouty.checkout.contact.${userId ?? 'guest'}`;
+const contactKey = (userId?: string) => `bud.checkout.contact.${userId ?? 'guest'}`;
 
 /**
  * Who receives the box, and where. The order is created here — the payment

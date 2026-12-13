@@ -3,7 +3,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { API } from '@/services/api';
 import { showToast } from '@/services/toast';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { PlantArt, type PlantStageId } from '@/components/PlantArt';
 import type { FruitShape, PlantForm } from '@/components/PlantForms';
 import './Tree.css';
@@ -98,7 +98,7 @@ function isVideo(leaf: Leaf) {
 
 function AlbumMedia({ src, video, title }: { src: string; video: boolean; title: string }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return <div className="album-media-fallback"><SproutyIcon name={video ? 'camera' : 'album'} size={36} /><strong>{title}</strong><p>Trình duyệt chưa xem trực tiếp được tệp này. Bạn vẫn có thể lưu vào album và mở bằng ứng dụng trên máy.</p><a href={src} target="_blank" rel="noopener noreferrer" download>Mở / tải tệp gốc ↗</a></div>;
+  if (failed) return <div className="album-media-fallback"><BudIcon name={video ? 'camera' : 'album'} size={36} /><strong>{title}</strong><p>Trình duyệt chưa xem trực tiếp được tệp này. Bạn vẫn có thể lưu vào album và mở bằng ứng dụng trên máy.</p><a href={src} target="_blank" rel="noopener noreferrer" download>Mở / tải tệp gốc ↗</a></div>;
   return video ? <video src={src} controls onError={() => setFailed(true)} /> : <img src={src} alt={title} onError={() => setFailed(true)} />;
 }
 
@@ -260,7 +260,7 @@ function ComposeModal({
               </div>
               <div className="lf-media-bar">
                 <span title={file.name}>
-                  <SproutyIcon name={video ? 'camera' : 'album'} size={15} />
+                  <BudIcon name={video ? 'camera' : 'album'} size={15} />
                   {file.name}
                 </span>
                 <button type="button" disabled={busy || suggesting} onClick={() => replaceInput.current?.click()}>Đổi tệp</button>
@@ -268,7 +268,7 @@ function ComposeModal({
             </>
           ) : (
             <button type="button" className="lf-media-empty" disabled={busy || suggesting} onClick={() => replaceInput.current?.click()}>
-              <SproutyIcon name="camera" size={32} />
+              <BudIcon name="camera" size={32} />
               <strong>Chọn ảnh hoặc video</strong>
               <span>Tên, nhật ký và chặng bạn chọn vẫn được giữ lại.</span>
             </button>
@@ -287,7 +287,7 @@ function ComposeModal({
               <h2>Một khoảnh khắc, một chiếc lá</h2>
             </div>
             <button type="button" className="lf-close" disabled={busy} onClick={onClose} aria-label="Đóng">
-              <SproutyIcon name="close" size={18} />
+              <BudIcon name="close" size={18} />
             </button>
           </header>
 
@@ -309,7 +309,7 @@ function ComposeModal({
                       onClick={() => setStage(item.id)}
                       title={full ? `Chặng này đã đủ ${perStage} lá` : undefined}
                     >
-                      <SproutyIcon name={item.icon as IconName} size={16} />
+                      <BudIcon name={item.icon as IconName} size={16} />
                       <span>
                         {item.label}
                         {item.id === currentStage && <i>hiện tại</i>}
@@ -335,7 +335,7 @@ function ComposeModal({
                 {/* Captioning looks at a photo, so it makes no sense for a clip. */}
                 {file && !video && (
                   <button type="button" className="lf-ai" disabled={suggesting || busy} onClick={suggest}>
-                    <SproutyIcon name="sparkle" size={15} />
+                    <BudIcon name="sparkle" size={15} />
                     {suggesting ? 'Đang xem…' : 'AI gợi ý'}
                   </button>
                 )}
@@ -358,7 +358,7 @@ function ComposeModal({
           <footer className="lf-foot">
             <button type="button" className="btn btn-ghost" disabled={busy} onClick={onClose}>Huỷ</button>
             <button type="button" className="btn btn-primary" disabled={busy || suggesting || !file || !stage} onClick={submit}>
-              <SproutyIcon name="sprout" size={17} />
+              <BudIcon name="sprout" size={17} />
               {busy ? 'Đang đăng…' : 'Đăng lên cây'}
             </button>
           </footer>
@@ -430,7 +430,7 @@ function LeafModal({
             {hidden ? (
               <p className="lf-media-note">Nội dung này đã được quản trị viên ẩn. Bạn vẫn có thể sửa tên, nhật ký hoặc xoá lá khỏi album.</p>
             ) : failed ? (
-              <div className="album-media-fallback"><SproutyIcon name="album" size={36} /><p>Trình duyệt chưa xem trực tiếp được tệp này.</p><a href={leaf.url} target="_blank" rel="noopener noreferrer" download>Mở / tải tệp gốc ↗</a></div>
+              <div className="album-media-fallback"><BudIcon name="album" size={36} /><p>Trình duyệt chưa xem trực tiếp được tệp này.</p><a href={leaf.url} target="_blank" rel="noopener noreferrer" download>Mở / tải tệp gốc ↗</a></div>
             ) : isVideo(leaf) ? (
               <video src={leaf.url} controls onError={() => setFailed(true)} />
             ) : (
@@ -452,7 +452,7 @@ function LeafModal({
               <h2>{leaf.title || 'Một ngày cây lớn lên'}</h2>
             </div>
             <button type="button" className="lf-close" disabled={busy} onClick={onClose} aria-label="Đóng">
-              <SproutyIcon name="close" size={18} />
+              <BudIcon name="close" size={18} />
             </button>
           </header>
 
@@ -476,7 +476,7 @@ function LeafModal({
 
           <footer className="lf-foot">
             <button type="button" className="btn btn-ghost lf-delete" disabled={busy} onClick={remove}>
-              <SproutyIcon name="trash" size={16} />
+              <BudIcon name="trash" size={16} />
               Xoá lá
             </button>
             <button type="button" className="btn btn-primary" disabled={busy || !dirty} onClick={save}>
@@ -688,7 +688,7 @@ export default function Tree() {
               </p>
               <div className="album-hero-meta">
                 <span className="album-count">
-                  <SproutyIcon name="album" size={16} />
+                  <BudIcon name="album" size={16} />
                   {leaves.length} khoảnh khắc · {perStage === null ? 'VIP, không giới hạn' : `${perStage} lá mỗi chặng`}
                 </span>
                 {(album?.plants?.length || 0) > 1 && (
@@ -707,13 +707,13 @@ export default function Tree() {
                 )}
                 {plant && (
                   <Link to={`/plant/${plant.id}`} className="album-back-plant">
-                    <SproutyIcon name="sprout" size={16} />
+                    <BudIcon name="sprout" size={16} />
                     Vào chăm cây
                   </Link>
                 )}
               </div>
             </div>
-            <div className="album-hero-sticker" aria-hidden="true"><SproutyIcon name="camera" size={32} /><strong>Chậm một chút,<br />ngắm cây lớn lên.</strong><span>made with love ♡</span></div>
+            <div className="album-hero-sticker" aria-hidden="true"><BudIcon name="camera" size={32} /><strong>Chậm một chút,<br />ngắm cây lớn lên.</strong><span>made with love ♡</span></div>
           </div>
         </div>
       </div>
@@ -727,11 +727,11 @@ export default function Tree() {
               {harvest.photo ? (
                 <button type="button" className="album-harvest-photo" onClick={() => setOpenLeaf(harvest.photo)} aria-label="Xem ảnh thu hoạch thật">
                   <img src={harvest.photo.url} alt="" loading="lazy" />
-                  <span><SproutyIcon name="check" size={14} /> Ảnh cây thật</span>
+                  <span><BudIcon name="check" size={14} /> Ảnh cây thật</span>
                 </button>
               ) : (
                 <button type="button" className="album-harvest-photo is-empty" onClick={() => pickFile(harvestTarget)} disabled={!harvestTarget || loading}>
-                  <SproutyIcon name="camera" size={30} />
+                  <BudIcon name="camera" size={30} />
                   <strong>Chụp thành quả thật</strong>
                   <em>Lưu vào chặng Thu hoạch</em>
                 </button>
@@ -757,7 +757,7 @@ export default function Tree() {
                 </ul>
                 {harvest.recipe && (
                   <p className="album-harvest-recipe">
-                    <SproutyIcon name="heart" size={15} /> Món ngon từ cây: <strong>{harvest.recipe.title}</strong>
+                    <BudIcon name="heart" size={15} /> Món ngon từ cây: <strong>{harvest.recipe.title}</strong>
                   </p>
                 )}
               </div>
@@ -767,21 +767,21 @@ export default function Tree() {
           <div className="album-section-intro"><div><span className="album-eyebrow">NHẬT KÝ CỦA CHÚNG MÌNH</span><h2>Gom từng chút xanh <span>♡</span></h2><p>Mỗi tấm ảnh là một dấu mốc trên hành trình lớn lên.</p></div><span className="album-total">{leaves.length} kỷ niệm đã lưu</span></div>
           {!!album?.stages.length && <div className="memory-tree-layout">
             <div className="memory-tree" aria-label="Cây kỷ niệm — chọn một nhánh để xem ảnh">
-              <div className="memory-tree-crown"><SproutyIcon name="sprout" size={30} /><span>CÂY KỶ NIỆM</span></div>
+              <div className="memory-tree-crown"><BudIcon name="sprout" size={30} /><span>CÂY KỶ NIỆM</span></div>
               <div className="memory-tree-branches">
                 <MemoryTreeArt />
                 {album.stages.map((stage, index) => {
                   const photos = leaves.filter((leaf) => leaf.stage === stage.id);
                   const cover = photos.find((leaf) => leaf.status !== 'hidden' && !isVideo(leaf));
                   return <button key={stage.id} style={{ left: [23, 43, 66, 15, 38, 61, 82, 72][index] + '%', top: [26, 18, 27, 47, 43, 48, 49, 67][index] + '%' }} className={'memory-branch' + (selectedStage === stage.id ? ' is-selected' : '')} aria-pressed={selectedStage === stage.id} onClick={() => setSelectedStage(stage.id)}>
-                    <span className="memory-branch-photo">{cover ? <img src={cover.url} alt="" loading="lazy" /> : <SproutyIcon name={stage.icon as IconName} size={28} />}</span>
+                    <span className="memory-branch-photo">{cover ? <img src={cover.url} alt="" loading="lazy" /> : <BudIcon name={stage.icon as IconName} size={28} />}</span>
                     <span className="memory-branch-copy"><small>CHẶNG {String(index + 1).padStart(2, '0')}{plant?.harvestedAt && stage.id === 'mature' ? ' · ĐÃ HÁI' : plant?.stage === stage.id ? ' · HIỆN TẠI' : ''}</small><strong>{stage.label}</strong><span>{photos.length ? `${countLabel(stage.id)} lá${fullStages.has(stage.id) ? ' · đã đủ' : ''}` : 'Thêm chiếc lá đầu tiên'}</span></span>
                   </button>;
                 })}
               </div>
               <div className="memory-tree-root">Bắt đầu từ một hạt nhỏ</div>
             </div>
-            <aside className="memory-tree-note"><span className="album-eyebrow">MỖI CHẶNG, MỘT NHÁNH THƯƠNG</span><h3>Ảnh của bạn,<br />lớn cùng cây.</h3><p>Chạm vào một nhánh để xem lại kỷ niệm hoặc thêm ảnh cho chặng ấy. Những chặng đã qua luôn ở đây.</p><div className="memory-selection"><SproutyIcon name="album" size={22} /><strong>{selectedStage === 'all' ? 'Đang xem tất cả các chặng' : album.stages.find((stage) => stage.id === selectedStage)?.label}</strong></div><button className="btn btn-primary" disabled={!addTarget || loading || !album} onClick={() => pickFile(addTarget)}><SproutyIcon name="plus" size={18} /> Thêm ảnh lên cây</button><button className="btn btn-ghost" aria-pressed={selectedStage === 'all'} onClick={() => setSelectedStage('all')}>Xem toàn bộ kỷ niệm ({leaves.length})</button><small>{perStage === null ? 'VIP: thêm bao nhiêu lá cũng được, ở bất kỳ chặng nào.' : <>Mỗi chặng {perStage} lá. <Link to="/vip">VIP</Link> thêm không giới hạn.</>}</small></aside>
+            <aside className="memory-tree-note"><span className="album-eyebrow">MỖI CHẶNG, MỘT NHÁNH THƯƠNG</span><h3>Ảnh của bạn,<br />lớn cùng cây.</h3><p>Chạm vào một nhánh để xem lại kỷ niệm hoặc thêm ảnh cho chặng ấy. Những chặng đã qua luôn ở đây.</p><div className="memory-selection"><BudIcon name="album" size={22} /><strong>{selectedStage === 'all' ? 'Đang xem tất cả các chặng' : album.stages.find((stage) => stage.id === selectedStage)?.label}</strong></div><button className="btn btn-primary" disabled={!addTarget || loading || !album} onClick={() => pickFile(addTarget)}><BudIcon name="plus" size={18} /> Thêm ảnh lên cây</button><button className="btn btn-ghost" aria-pressed={selectedStage === 'all'} onClick={() => setSelectedStage('all')}>Xem toàn bộ kỷ niệm ({leaves.length})</button><small>{perStage === null ? 'VIP: thêm bao nhiêu lá cũng được, ở bất kỳ chặng nào.' : <>Mỗi chặng {perStage} lá. <Link to="/vip">VIP</Link> thêm không giới hạn.</>}</small></aside>
           </div>}
           {/* One slim bar: what is being shown, and the one way to add to it. */}
           <div className="ab-toolbar">
@@ -797,13 +797,13 @@ export default function Tree() {
               <button type="button" className="ab-link" onClick={() => setSelectedStage('all')}>Xem tất cả</button>
             )}
             <button type="button" className="btn btn-primary ab-add" disabled={!addTarget || loading || !album} onClick={() => pickFile(addTarget)}>
-              <SproutyIcon name="plus" size={16} />
+              <BudIcon name="plus" size={16} />
               Thêm ảnh / video
             </button>
           </div>
           {!loading && album && (specific ? fullStages.has(selectedStage) : allFull) && (
             <p className="ab-hint">
-              <SproutyIcon name="info" size={15} />
+              <BudIcon name="info" size={15} />
               <span>
                 {specific ? `Chặng “${stageLabelOf(selectedStage)}” đã đủ ${perStage} lá.` : `Mọi chặng đã đủ ${perStage} lá.`}{' '}
                 Xoá bớt một lá cũ để thay, hoặc <Link to="/vip">nâng cấp VIP</Link> để thêm không giới hạn.
@@ -815,7 +815,7 @@ export default function Tree() {
 
           {!loading && leaves.length === 0 && selectedStage === 'all' && (
             <div className="ab-empty">
-              <span className="ab-empty-icon"><SproutyIcon name="camera" size={26} /></span>
+              <span className="ab-empty-icon"><BudIcon name="camera" size={26} /></span>
               <div>
                 <h3>Album còn trống</h3>
                 <p>Mỗi lần cây đổi dáng, chụp một tấm. Cuối hành trình bạn có trọn bộ ảnh từ hạt giống tới ngày thu hoạch.</p>
@@ -837,7 +837,7 @@ export default function Tree() {
             return (
               <section className="ab-group" key={group.id} aria-label={group.label}>
                 <header className="ab-group-head">
-                  <span className="ab-group-icon"><SproutyIcon name={group.icon} size={16} /></span>
+                  <span className="ab-group-icon"><BudIcon name={group.icon} size={16} /></span>
                   <h2>{group.label}</h2>
                   <span className={`ab-group-count${fullStages.has(group.id) ? ' is-full' : ''}`}>
                     {group.id === 'unknown' ? group.items.length : countLabel(group.id)} lá
@@ -867,7 +867,7 @@ export default function Tree() {
                   {canAdd && (
                     <button type="button" className="ab-tile is-add" onClick={() => pickFile(group.id)} disabled={loading}>
                       <span className="ab-tile-media">
-                        <SproutyIcon name="plus" size={22} />
+                        <BudIcon name="plus" size={22} />
                         <strong>Thêm lá</strong>
                         {perStage !== null && <em>còn {perStage - (counts.get(group.id) || 0)} chỗ</em>}
                       </span>

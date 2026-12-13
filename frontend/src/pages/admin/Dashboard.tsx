@@ -342,7 +342,7 @@ export default function Dashboard() {
     <div className="admin-dashboard">
       <header className="db-header">
         <div>
-          <span className="db-eyebrow">SPROUTY / TRUNG TÂM QUẢN TRỊ</span>
+          <span className="db-eyebrow">BUD / TRUNG TÂM QUẢN TRỊ</span>
           <h1>Tổng quan kinh doanh</h1>
           <p>Toàn cảnh doanh thu Cửa hàng, Gói VIP, Workshop cùng đơn hàng và đánh giá thực tế.</p>
         </div>

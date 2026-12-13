@@ -198,7 +198,7 @@ function downloadCsv(rows: SalesRow[], totalProductRevenue: number) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `sprouty-bao-cao-ban-hang-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `bud-bao-cao-ban-hang-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -334,7 +334,7 @@ export default function Sales() {
     <div className="sales-report">
       <header className="sr-header">
         <div>
-          <span className="sr-eyebrow">SPROUTY / BÁO CÁO KINH DOANH</span>
+          <span className="sr-eyebrow">BUD / BÁO CÁO KINH DOANH</span>
           <h1>Báo cáo bán hàng</h1>
           <p>{hasWsSales ? 'Hiệu quả doanh thu theo nhóm sản phẩm, từng SKU và Workshop trên toàn hệ thống.' : 'Hiệu quả doanh thu theo nhóm sản phẩm Bộ Kit và Gói VIP trên toàn hệ thống.'}</p>
         </div>

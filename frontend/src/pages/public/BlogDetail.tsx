@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { API, API_BASE } from '@/services/api';
 import { formatPrice } from '@/types/product';
 import { productImage } from '@/services/products';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import './BlogDetail.css';
 
 interface RecommendedProduct {
@@ -68,7 +68,7 @@ function RecommendedCard({ product }: { product: RecommendedProduct }) {
             {discount > 0 && <s>{formatPrice(product.oldPrice as number)}</s>}
           </span>
           <span className="bd-reco-go">
-            Xem <SproutyIcon name="arrow-right" size={15} />
+            Xem <BudIcon name="arrow-right" size={15} />
           </span>
         </span>
       </span>
@@ -91,7 +91,7 @@ export default function BlogDetail() {
       .then((data: any) => {
         setPost(data.post);
         setError('');
-        document.title = `${data.post.title} — Sprouty`;
+        document.title = `${data.post.title} — Bud`;
       })
       .catch((err: any) => setError(err?.message || 'Không tải được bài viết.'));
   }, [slug]);
@@ -149,7 +149,7 @@ export default function BlogDetail() {
               <section className="bd-recos" aria-label="Sản phẩm đề xuất">
                 <div className="bd-recos-head">
                   <span className="bd-recos-kicker">
-                    <SproutyIcon name="sprout" size={15} /> Thử cùng bé
+                    <BudIcon name="sprout" size={15} /> Thử cùng bé
                   </span>
                   <h2>Sản phẩm gợi ý cho bài viết này</h2>
                 </div>

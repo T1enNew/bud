@@ -62,9 +62,9 @@ export default function Me() {
       ) : (
         <View style={[s.profile, { gap: 14, padding: 20 }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <View style={s.guestArt}><Image source={imageSource('/assets/images/sprouty-icons/Tree.png') as number} style={{ width: 52, height: 52 }} contentFit="contain" /></View>
+            <View style={s.guestArt}><Image source={imageSource('/assets/images/bud-icons/Tree.png') as number} style={{ width: 52, height: 52 }} contentFit="contain" /></View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={s.name}>Chào mừng tới Sprouty</Text>
+              <Text style={s.name}>Chào mừng tới Bud</Text>
               <Text style={s.email}>Đăng nhập để chăm cây cùng bé.</Text>
             </View>
           </View>
@@ -114,7 +114,7 @@ export default function Me() {
 
       <View style={s.version}>
         <Icon name="leaf" size={14} color={colors.ink5} />
-        <Text style={s.versionText}>Sprouty · phiên bản {version}</Text>
+        <Text style={s.versionText}>Bud · phiên bản {version}</Text>
       </View>
     </Screen>
   );

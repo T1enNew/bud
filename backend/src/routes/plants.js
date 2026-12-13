@@ -10,7 +10,7 @@ import { reserveAi } from '../services/benefits.js';
 import { requireCustomer, requireCsrf } from '../middleware/rbac.js';
 import { AppError } from '../utils/errors.js';
 import { noHtml, parseOrThrow } from '../utils/validation.js';
-import { callAi, classifyAiError, SPROUTY_SYSTEM, missingProviderKey } from '../services/ai.js';
+import { callAi, classifyAiError, BUD_SYSTEM, missingProviderKey } from '../services/ai.js';
 import { CARE_ACTIONS, DEVICES, STAGES } from '../services/plant-sim.js';
 import {
   advance,
@@ -262,9 +262,9 @@ export default async function plantRoutes(fastify) {
     const { plant } = await advance(fastify.prisma, row, now);
     const detail = await plantDetailDto(fastify.prisma, plant, { now });
 
-    const system = `${SPROUTY_SYSTEM}
+    const system = `${BUD_SYSTEM}
 
-Bạn đang đóng vai "Plant Buddy" — người bạn đồng hành hướng dẫn một em nhỏ chăm cây mô phỏng trên web Sprouty.
+Bạn đang đóng vai "Plant Buddy" — người bạn đồng hành hướng dẫn một em nhỏ chăm cây mô phỏng trên web Bud.
 
 TÌNH TRẠNG CÂY LÚC NÀY:
 ${plantPromptContext(detail)}

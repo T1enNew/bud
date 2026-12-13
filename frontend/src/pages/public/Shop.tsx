@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useProducts } from '@/hooks/useProducts';
 import { useCart } from '@/contexts/CartContext';
 import { fetchSpeciesFilters, productFallbackImage, productImage } from '@/services/products';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { PromoBanner } from '@/components/PromoBanner';
 import { Stars } from '@/components/reviews/Stars';
 import { BADGE_LABEL, formatPrice, type Product } from '@/types/product';
@@ -63,7 +63,7 @@ const SORTS: Array<{ value: Sort; label: string }> = [
 
 const STEPS: Array<{ icon: IconName; title: string; text: string }> = [
   { icon: 'seed', title: 'Gieo hạt thật', text: 'Hạt, đất và chậu có sẵn trong hộp' },
-  { icon: 'sprout', title: 'Kích hoạt cây 3D', text: 'Nhập mã trong hộp, cây mọc trên Sprouty' },
+  { icon: 'sprout', title: 'Kích hoạt cây 3D', text: 'Nhập mã trong hộp, cây mọc trên Bud' },
   { icon: 'album', title: 'Lưu kỷ niệm', text: 'Ảnh và video bé chăm cây mỗi ngày' },
 ];
 
@@ -126,7 +126,7 @@ function ShopCard({ product }: { product: Product }) {
             // No photo of its own: say so, in the shop's look, rather than
             // borrowing another product's picture.
             <span className="sp-card-noimg">
-              <SproutyIcon name={speciesIcon(product.species?.icon)} size={40} />
+              <BudIcon name={speciesIcon(product.species?.icon)} size={40} />
               <em>Ảnh đang cập nhật</em>
             </span>
           ) : (
@@ -136,7 +136,7 @@ function ShopCard({ product }: { product: Product }) {
         </span>
         <span className="sp-card-body">
           <span className="sp-card-meta">
-            {product.species && <SproutyIcon name={speciesIcon(product.species.icon)} size={14} />}
+            {product.species && <BudIcon name={speciesIcon(product.species.icon)} size={14} />}
             <span>{product.species?.label || product.col}</span>
             {product.age && (
               <>
@@ -175,7 +175,7 @@ function ShopCard({ product }: { product: Product }) {
               aria-label={inCart > 1 ? 'Bớt một' : 'Bỏ khỏi giỏ'}
               onClick={() => (inCart > 1 ? setQty(product.id, 'standard', inCart - 1) : remove(product.id, 'standard'))}
             >
-              <SproutyIcon name="minus" size={16} />
+              <BudIcon name="minus" size={16} />
             </button>
             <Link to="/cart" className="sp-stepper-qty" aria-live="polite">
               <b>{inCart}</b> trong giỏ
@@ -186,7 +186,7 @@ function ShopCard({ product }: { product: Product }) {
               disabled={inCart >= MAX_QTY}
               onClick={() => setQty(product.id, 'standard', inCart + 1)}
             >
-              <SproutyIcon name="add" size={16} />
+              <BudIcon name="add" size={16} />
             </button>
           </div>
         ) : (
@@ -196,7 +196,7 @@ function ShopCard({ product }: { product: Product }) {
             aria-label={`Thêm ${product.name} vào giỏ`}
             onClick={() => add(product.id, 1, product)}
           >
-            <SproutyIcon name="cart" size={16} />
+            <BudIcon name="cart" size={16} />
             <span>Thêm vào giỏ</span>
           </button>
         )}
@@ -348,7 +348,7 @@ export default function Shop() {
           <legend>Giống cây</legend>
           <div className="sp-plants">
             <button type="button" aria-pressed={species === 'all'} className={`sp-plant${species === 'all' ? ' is-on' : ''}`} onClick={() => setSpecies('all')}>
-              <span className="sp-plant-icon"><SproutyIcon name="leaf" size={17} /></span>
+              <span className="sp-plant-icon"><BudIcon name="leaf" size={17} /></span>
               <span className="sp-plant-name">Tất cả cây</span>
               <em>{countIf('species', () => true)}</em>
             </button>
@@ -363,7 +363,7 @@ export default function Shop() {
                   onClick={() => setSpecies(species === option.key ? 'all' : option.key)}
                   title={`Thu hoạch ${option.harvest}`}
                 >
-                  <span className="sp-plant-icon"><SproutyIcon name={speciesIcon(option.icon)} size={17} /></span>
+                  <span className="sp-plant-icon"><BudIcon name={speciesIcon(option.icon)} size={17} /></span>
                   <span className="sp-plant-name">{option.label}</span>
                   <em>{n}</em>
                 </button>
@@ -469,9 +469,9 @@ export default function Shop() {
               <span>Cửa hàng</span>
             </nav>
             <h1>Chọn một hạt giống cho bé</h1>
-            <p>Mỗi bộ kit có hạt giống thật để gieo ở nhà và một cây 3D trên Sprouty để bé chăm mỗi ngày.</p>
+            <p>Mỗi bộ kit có hạt giống thật để gieo ở nhà và một cây 3D trên Bud để bé chăm mỗi ngày.</p>
             <label className="sp-search">
-              <SproutyIcon name="search" size={19} />
+              <BudIcon name="search" size={19} />
               <input
                 type="search"
                 placeholder="Tìm tên cây, chủ đề, độ tuổi…"
@@ -481,7 +481,7 @@ export default function Shop() {
               />
               {query && (
                 <button type="button" aria-label="Xoá tìm kiếm" onClick={() => setQuery('')}>
-                  <SproutyIcon name="close" size={16} />
+                  <BudIcon name="close" size={16} />
                 </button>
               )}
             </label>
@@ -489,7 +489,7 @@ export default function Shop() {
           <ol className="sp-steps" aria-label="Một bộ kit gồm gì">
             {STEPS.map((step) => (
               <li key={step.title}>
-                <span className="sp-step-icon"><SproutyIcon name={step.icon} size={20} /></span>
+                <span className="sp-step-icon"><BudIcon name={step.icon} size={20} /></span>
                 <span>
                   <strong>{step.title}</strong>
                   <em>{step.text}</em>
@@ -506,7 +506,7 @@ export default function Shop() {
         <div className="sp-layout">
           <aside className="sp-filters" aria-label="Bộ lọc">
             <div className="sp-filters-head">
-              <h2><SproutyIcon name="filter" size={17} /> Bộ lọc</h2>
+              <h2><BudIcon name="filter" size={17} /> Bộ lọc</h2>
               {activeTags.length > 0 && (
                 <button type="button" className="sp-link" onClick={clearFilters}>
                   Xoá bộ lọc
@@ -527,7 +527,7 @@ export default function Shop() {
                 )}
               </p>
               <button type="button" className="sp-filter-btn" onClick={() => setDrawerOpen(true)}>
-                <SproutyIcon name="filter" size={17} />
+                <BudIcon name="filter" size={17} />
                 Bộ lọc
                 {activeTags.length > 0 && <em>{activeTags.length}</em>}
               </button>
@@ -544,7 +544,7 @@ export default function Shop() {
                 {activeTags.map((tag) => (
                   <button type="button" className="sp-tag" key={tag.label} onClick={tag.clear} aria-label={`Bỏ lọc ${tag.label}`}>
                     {tag.label}
-                    <SproutyIcon name="close" size={13} />
+                    <BudIcon name="close" size={13} />
                   </button>
                 ))}
                 {activeTags.length > 1 && (
@@ -555,7 +555,7 @@ export default function Shop() {
 
             {error && !loading && (
               <div className="sp-empty is-error" role="alert">
-                <span className="sp-empty-icon"><SproutyIcon name="warning" size={28} /></span>
+                <span className="sp-empty-icon"><BudIcon name="warning" size={28} /></span>
                 <h3>Chưa tải được sản phẩm</h3>
                 <p>{error}</p>
                 <button type="button" className="btn btn-primary" onClick={retry}>Thử lại</button>
@@ -576,7 +576,7 @@ export default function Shop() {
 
             {!error && !loading && results.length === 0 && (
               <div className="sp-empty">
-                <span className="sp-empty-icon"><SproutyIcon name="search" size={28} /></span>
+                <span className="sp-empty-icon"><BudIcon name="search" size={28} /></span>
                 <h3>Chưa có sản phẩm hợp</h3>
                 <p>Thử bỏ bớt bộ lọc, chọn giống cây khác hoặc đổi từ khoá.</p>
                 {anyFilter && <button type="button" className="btn btn-primary" onClick={resetAll}>Xem tất cả sản phẩm</button>}
@@ -603,7 +603,7 @@ export default function Shop() {
             <div className="sp-sheet-head">
               <h2>Bộ lọc</h2>
               <button type="button" className="sp-sheet-close" aria-label="Đóng" onClick={() => setDrawerOpen(false)}>
-                <SproutyIcon name="close" size={18} />
+                <BudIcon name="close" size={18} />
               </button>
             </div>
             <div className="sp-sheet-body">{filterPanel}</div>

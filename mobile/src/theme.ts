@@ -1,5 +1,5 @@
 /**
- * Sprouty's colours and type, as the website defines them
+ * Bud's colours and type, as the website defines them
  * (frontend/src/styles/style.css): muted botanical greens, cream, earth
  * tones, one orange for prices. The app sits its white cards on a warm linen
  * canvas, lifted by a soft shadow instead of outlined, so screens read as

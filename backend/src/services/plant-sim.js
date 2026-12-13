@@ -1,7 +1,7 @@
 /**
  * The virtual plant engine.
  *
- * Sprouty sells a simulated plant, so this file is the product: it decides what
+ * Bud sells a simulated plant, so this file is the product: it decides what
  * the sensors read, what a care action does, and when a seed becomes a harvest.
  *
  * Two rules shape everything here:

@@ -11,7 +11,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { HarvestCertificate, downloadCertificate } from '@/components/HarvestCertificate';
 import type { HarvestCollection, HarvestRecord, PlantDetail } from '@/types/plant';
 import './HarvestCelebration.css';
@@ -59,14 +59,14 @@ export function HarvestCelebration({ celebration, plant, sowing, onSow, onClose 
   return (
     <div className="hv-overlay" role="dialog" aria-modal="true" aria-labelledby="hv-title" onClick={onClose}>
       <div className="hv-card" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="hv-close" onClick={onClose} aria-label="Đóng"><SproutyIcon name="close" size={18} /></button>
+        <button type="button" className="hv-close" onClick={onClose} aria-label="Đóng"><BudIcon name="close" size={18} /></button>
 
         {/* The moment: the harvest dropping into a basket. */}
         <div className={`hv-hero${fresh ? ' is-fresh' : ''}`} aria-hidden="true">
           {fresh && [0, 1, 2, 3, 4].map((i) => (
             <span key={i} className="hv-drop" style={{ ['--i' as string]: i, ['--c' as string]: plant.fruitColor }} />
           ))}
-          <span className="hv-basket"><SproutyIcon name="harvest" size={46} /></span>
+          <span className="hv-basket"><BudIcon name="harvest" size={46} /></span>
         </div>
 
         <h2 id="hv-title">{last ? 'Hoàn thành hành trình!' : `Thu hoạch đợt ${harvest.number}/${harvest.of}!`}</h2>
@@ -80,30 +80,30 @@ export function HarvestCelebration({ celebration, plant, sowing, onSow, onClose 
 
         {seatsWon > 0 && (
           <Link to="/workshop" className="hv-reward" onClick={onClose}>
-            <SproutyIcon name="gift" size={22} />
+            <BudIcon name="gift" size={22} />
             <span><b>Tặng 1 suất workshop miễn phí!</b> Bé đã thu hoạch đủ {collection?.total} loài cây.</span>
-            <SproutyIcon name="arrow-right" size={16} />
+            <BudIcon name="arrow-right" size={16} />
           </Link>
         )}
 
         <HarvestCertificate harvest={harvest} />
         <button type="button" className="btn btn-primary hv-save" onClick={save} disabled={saving}>
-          <SproutyIcon name="album" size={18} /> {saving ? 'Đang tạo ảnh…' : 'Tải giấy chứng nhận'}
+          <BudIcon name="album" size={18} /> {saving ? 'Đang tạo ảnh…' : 'Tải giấy chứng nhận'}
         </button>
 
         {/* The real plant on the windowsill: photographed into the album. */}
         <Link to={`/tree?id=${plant.productId}&plant=${plant.id}#thanh-qua`} className={`hv-real${plant.realHarvestPhoto ? ' is-done' : ''}`} onClick={onClose}>
-          <span className="hv-real-icon"><SproutyIcon name={plant.realHarvestPhoto ? 'check' : 'camera'} size={22} /></span>
+          <span className="hv-real-icon"><BudIcon name={plant.realHarvestPhoto ? 'check' : 'camera'} size={22} /></span>
           <span>
             <b>{plant.realHarvestPhoto ? 'Đã lưu ảnh cây thật' : 'Bé đã hái cây thật chưa?'}</b>
             <em>{plant.realHarvestPhoto ? 'Xem lại trong Album kỷ niệm' : 'Chụp thành quả, lưu vào Album kỷ niệm'}</em>
           </span>
-          <SproutyIcon name="arrow-right" size={16} />
+          <BudIcon name="arrow-right" size={16} />
         </Link>
 
         {plant.recipe && (
           <section className="hv-recipe" aria-label="Món ngon từ thành quả">
-            <h3><SproutyIcon name="heart" size={18} /> {plant.recipe.title}</h3>
+            <h3><BudIcon name="heart" size={18} /> {plant.recipe.title}</h3>
             <ol>{plant.recipe.steps.map((step) => <li key={step}>{step}</li>)}</ol>
             <p>{plant.recipe.note}</p>
           </section>
@@ -118,7 +118,7 @@ export function HarvestCelebration({ celebration, plant, sowing, onSow, onClose 
             <div className="hv-chips">
               {collection.species.map((s) => (
                 <span key={s.key} className={`hv-chip${s.harvests ? ' is-on' : ''}`} title={s.harvests ? `Đã thu hoạch ${s.harvests} lần` : 'Chưa trồng'}>
-                  <SproutyIcon name={s.icon as IconName} size={15} /> {s.label}
+                  <BudIcon name={s.icon as IconName} size={15} /> {s.label}
                 </span>
               ))}
             </div>
@@ -136,7 +136,7 @@ export function HarvestCelebration({ celebration, plant, sowing, onSow, onClose 
               <Link to="/vip" className="btn btn-primary" onClick={onClose}>Gieo vụ tiếp với VIP Garden</Link>
             ) : (
               <button type="button" className="btn btn-primary" onClick={onSow} disabled={sowing}>
-                <SproutyIcon name="seed" size={18} /> {sowing ? 'Đang gieo…' : 'Gieo vụ mới từ hạt đã giữ'}
+                <BudIcon name="seed" size={18} /> {sowing ? 'Đang gieo…' : 'Gieo vụ mới từ hạt đã giữ'}
               </button>
             )
           ) : null}

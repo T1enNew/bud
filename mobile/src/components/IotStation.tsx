@@ -15,7 +15,7 @@ import { Button, Sheet, T, tap } from './ui';
  * this phone, while automatic mode is stored on the server.
  */
 
-const key = (plantId: string) => `sprouty.iot.${plantId}`;
+const key = (plantId: string) => `bud.iot.${plantId}`;
 const usable = (d?: PlantDevice) => Boolean(d?.unlocked && !d.vipLocked);
 const reading = (d: PlantDevice) => (d.reading === null ? null : `${Math.round(d.reading)}${d.unit}`);
 

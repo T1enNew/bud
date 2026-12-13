@@ -2,13 +2,13 @@ import { API_BASE, API_ORIGIN, WEB_ORIGIN } from './config';
 import { BUNDLED_IMAGES } from './bundled-images';
 
 /*
- * The Sprouty API, from the app.
+ * The Bud API, from the app.
  *
  * The same endpoints the website uses (frontend/src/services/api.ts). Two
  * things differ because a phone is not a browser on the web origin:
  *
  *  - Signing in returns a token, sent back as `Authorization: Bearer` with
- *    `X-Sprouty-Client: app` (backend/src/plugins/session.js). An API from
+ *    `X-Bud-Client: app` (backend/src/plugins/session.js). An API from
  *    before tokens existed sets its cookie instead, which the phone's HTTP
  *    stack keeps, so the app still works against it — just with the website's
  *    shorter sessions.
@@ -31,7 +31,7 @@ export class ApiError extends Error {
 // (or one it imports) is edited during development, the app reloads the
 // module, and a token in a plain variable was lost — every request then went
 // out signed out until the app was restarted.
-const keys = ((globalThis as any).__sproutySession ??= { auth: null, csrf: null, media: null }) as {
+const keys = ((globalThis as any).__budSession ??= { auth: null, csrf: null, media: null }) as {
   auth: string | null; csrf: string | null; media: string | null;
 };
 
@@ -87,7 +87,7 @@ type Body = Record<string, unknown> | FormData | undefined;
 
 async function request<T = any>(path: string, method = 'GET', body?: Body, retried = false): Promise<T> {
   const mutation = method !== 'GET';
-  const headers: Record<string, string> = { Accept: 'application/json', 'X-Sprouty-Client': 'app' };
+  const headers: Record<string, string> = { Accept: 'application/json', 'X-Bud-Client': 'app' };
   if (keys.auth) headers.Authorization = `Bearer ${keys.auth}`;
   if (mutation && keys.csrf) headers['X-CSRF-Token'] = keys.csrf;
 
@@ -105,7 +105,7 @@ async function request<T = any>(path: string, method = 'GET', body?: Body, retri
   try {
     res = await fetch(API_BASE + path, { method, headers, body: payload, credentials: 'include' });
   } catch {
-    throw new ApiError('Không kết nối được tới Sprouty. Kiểm tra mạng rồi thử lại nhé.', 0);
+    throw new ApiError('Không kết nối được tới Bud. Kiểm tra mạng rồi thử lại nhé.', 0);
   }
 
   let data: any = null;
@@ -115,7 +115,7 @@ async function request<T = any>(path: string, method = 'GET', body?: Body, retri
   } catch {
     // The answer was cut off (the app reloading mid-request, the network
     // dropping). Read as "nothing" it emptied the garden; it is an error.
-    throw new ApiError('Không kết nối được tới Sprouty. Kiểm tra mạng rồi thử lại nhé.', 0);
+    throw new ApiError('Không kết nối được tới Bud. Kiểm tra mạng rồi thử lại nhé.', 0);
   }
   if (text) {
     try {
@@ -125,7 +125,7 @@ async function request<T = any>(path: string, method = 'GET', body?: Body, retri
       // was restarting, a captive Wi-Fi portal). Taken as "nothing", it showed
       // an empty garden and broke the plant screen; it is an error instead.
       if (__DEV__) console.warn(`API ${method} ${path}: ${res.status}, not JSON: ${text.slice(0, 80)}`);
-      if (res.ok) throw new ApiError('Sprouty trả lời không đúng lúc này, thử lại nhé.', res.status);
+      if (res.ok) throw new ApiError('Bud trả lời không đúng lúc này, thử lại nhé.', res.status);
     }
   }
 

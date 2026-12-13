@@ -20,7 +20,7 @@ import { formatCountdown, formatDateTime, plainAiText } from '@/lib/format';
 import type { CareSlot, CoachMessage, HarvestCollection, HarvestRecord, PlantDetail, PlantDevice, PlantEvent } from '@/lib/types';
 import { colors, fonts, gutter, maxWidth, radius, surface } from '@/theme';
 
-const aiMark = imageSource('/assets/images/sprouty-mark.png') as number;
+const aiMark = imageSource('/assets/images/bud-mark.png') as number;
 /** Care log entries shown at first, and how many more each "Xem thêm" adds (10). */
 const LOG_PAGE = 8;
 const QUICK_ASKS = ['Tại sao lá bị vàng?', 'Bao lâu nữa cây lớn?', 'Nên bật thiết bị nào?'];
@@ -133,7 +133,7 @@ function Fold({ icon, title, sub, open, onToggle, dot, children }: {
  * One plant. In the order a child needs it: the plant with its care tools
  * right under it (dragged up onto the plant, as on the website), the one
  * thing to do next, then the tasks, the IoT station and the journal behind
- * tabs, and Sprouty AI in the corner. The recommended tool is flagged on the
+ * tabs, and Bud AI in the corner. The recommended tool is flagged on the
  * belt, so doing what the coach said is one drag.
  */
 export default function PlantScreen() {
@@ -302,16 +302,16 @@ export default function PlantScreen() {
       const data = await API.plants.coach(id, text);
       setMessages((prev) => [...prev, { id: `reply-${Date.now()}`, role: 'assistant', content: data.reply, createdAt: new Date().toISOString() }]);
     } catch (err: any) {
-      // Never recorded: leaving it would look like Sprouty AI chose not to answer.
+      // Never recorded: leaving it would look like Bud AI chose not to answer.
       setMessages((prev) => prev.filter((m) => m.id !== pending.id));
-      toast(err?.message || 'Sprouty AI đang nghỉ một chút, thử lại sau nhé.', 'error');
+      toast(err?.message || 'Bud AI đang nghỉ một chút, thử lại sau nhé.', 'error');
     } finally {
       setCoachBusy(false);
     }
   }
 
   function clearCoach() {
-    Alert.alert('Xoá trò chuyện?', 'Xoá toàn bộ lịch sử trò chuyện với Sprouty AI về cây này?', [
+    Alert.alert('Xoá trò chuyện?', 'Xoá toàn bộ lịch sử trò chuyện với Bud AI về cây này?', [
       { text: 'Không', style: 'cancel' },
       { text: 'Xoá', style: 'destructive', onPress: async () => {
         try { await API.plants.clearCoach(id); setMessages([]); } catch (err: any) { toast(err?.message || 'Không xoá được lịch sử.', 'error'); }
@@ -706,14 +706,14 @@ export default function PlantScreen() {
             </Fold>
           </>
         )}
-        {/* Room for Sprouty AI's bubble, so it never sits on the last line */}
+        {/* Room for Bud AI's bubble, so it never sits on the last line */}
         <View style={{ height: 64 }} />
       </Screen>
 
-      {/* Sprouty AI, one tap away from anywhere on the page */}
-      <BuddyBubble bottom={20 + insets.bottom} label="Hỏi Sprouty AI về cây này" onPress={() => setCoachOpen(true)} />
+      {/* Bud AI, one tap away from anywhere on the page */}
+      <BuddyBubble bottom={20 + insets.bottom} label="Hỏi Bud AI về cây này" onPress={() => setCoachOpen(true)} />
 
-      <Sheet open={coachOpen} title="Hỏi Sprouty AI" onClose={() => setCoachOpen(false)}
+      <Sheet open={coachOpen} title="Hỏi Bud AI" onClose={() => setCoachOpen(false)}
         footer={(
           <View style={{ gap: 10 }}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
@@ -734,7 +734,7 @@ export default function PlantScreen() {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <View style={s.aiAvatar}><Image source={aiMark} style={{ width: 24, height: 24 }} contentFit="contain" /></View>
           <View style={{ flex: 1 }}>
-            <Text style={s.deviceName}>Sprouty AI</Text>
+            <Text style={s.deviceName}>Bud AI</Text>
             <Text style={s.deviceAbout}>{coachBusy ? 'đang xem cây…' : `Nhìn được mọi cảm biến của ${plant.nickname}`}</Text>
           </View>
           {messages.length > 0 && <IconButton icon="trash" label="Xoá lịch sử trò chuyện" onPress={clearCoach} />}
@@ -746,7 +746,7 @@ export default function PlantScreen() {
                 <Text selectable style={[s.bubbleText, m.role === 'user' && { color: colors.white }]}>{plainAiText(m.content)}</Text>
               </View>
             ))}
-            {coachBusy && <View style={[s.bubble, s.bubbleAi]}><Text style={s.deviceAbout}>Sprouty AI đang trả lời…</Text></View>}
+            {coachBusy && <View style={[s.bubble, s.bubbleAi]}><Text style={s.deviceAbout}>Bud AI đang trả lời…</Text></View>}
           </View>
         ) : null}
       </Sheet>

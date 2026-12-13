@@ -82,7 +82,7 @@ export function applyWind(plant: T.Object3D | undefined, uniforms: WindUniforms)
           'uniform float uWindTime;\nuniform float uWindBend;\nuniform float uWindFlutter;\n' +
           shader.vertexShader.replace('#include <begin_vertex>', tied ? TIED : FREE);
       };
-      material.customProgramCacheKey = () => (tied ? 'sprouty-wind-tied' : 'sprouty-wind');
+      material.customProgramCacheKey = () => (tied ? 'bud-wind-tied' : 'bud-wind');
       material.needsUpdate = true;
     }
   });

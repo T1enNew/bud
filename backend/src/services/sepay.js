@@ -24,7 +24,7 @@ import { syncMembership } from './membership.js';
  */
 
 /*
- * The memo we tell customers to send looks like SPROUTYH2A0XWFD, where the
+ * The memo we tell customers to send looks like BUDH2A0XWFD, where the
  * suffix is the tail of the order id. SePay's dashboard regex extracts it into
  * `code`; we re-derive it from the raw content when that is not set.
  */

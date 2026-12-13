@@ -1,4 +1,4 @@
-import type { IconName } from '@/components/icons/SproutyIcon';
+import type { IconName } from '@/components/icons/BudIcon';
 
 /**
  * What a VIP plan gives, in a line each, for the plan cards. Every plan gives

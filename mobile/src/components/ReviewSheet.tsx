@@ -40,9 +40,9 @@ const COPY = {
 
 /** The same masking the server uses, to preview "Hiển thị là …". */
 function maskedName(full: string, anonymous: boolean) {
-  if (anonymous) return 'Khách hàng Sprouty';
+  if (anonymous) return 'Khách hàng Bud';
   const parts = full.trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return 'Khách hàng Sprouty';
+  if (!parts.length) return 'Khách hàng Bud';
   if (parts.length === 1) return parts[0];
   return `${parts.slice(1).join(' ')} ${parts[0].charAt(0).toUpperCase()}.`;
 }

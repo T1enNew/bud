@@ -2,7 +2,7 @@
  * The app's icon, launch picture, notification icon and store pictures, drawn
  * from the website's brand files so there is one source of truth:
  *
- *   the green "S" mark   frontend/public/assets/images/sprouty-mark.png
+ *   the green "S" mark   frontend/public/assets/images/bud-mark.png
  *   the wordmark         frontend/public/assets/images/logo.png
  *
  * Writes into assets/ (read by app.json) and store/. `npm run icons`.
@@ -13,7 +13,7 @@ import sharp from 'sharp';
 
 const root = resolve(import.meta.dirname, '..');
 const brand = resolve(root, '../frontend/public/assets/images');
-const MARK = join(brand, 'sprouty-mark.png');
+const MARK = join(brand, 'bud-mark.png');
 const LOGO = join(brand, 'logo.png');
 
 const CREAM = '#FFFDF8';
@@ -71,7 +71,7 @@ const line = Buffer.from(`<svg width="1024" height="500" xmlns="http://www.w3.or
   <text x="512" y="372" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="600" fill="${GREEN}">Gieo một hạt nhỏ · Nuôi cả tuổi thơ</text>
 </svg>`);
 const art = await Promise.all(['Bean', 'Tomato', 'SunFlower'].map((n) =>
-  sharp(join(brand, `sprouty-icons/${n}.png`)).resize({ width: 120, height: 120, fit: 'contain', background: CLEAR }).png().toBuffer()));
+  sharp(join(brand, `bud-icons/${n}.png`)).resize({ width: 120, height: 120, fit: 'contain', background: CLEAR }).png().toBuffer()));
 const feature = await sharp({ create: { width: 1024, height: 500, channels: 4, background: CREAM_RGB } })
   .composite([
     { input: logo, top: 120, left: 252 },

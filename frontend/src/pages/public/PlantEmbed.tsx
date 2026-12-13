@@ -21,7 +21,7 @@ declare global {
   interface Window {
     ReactNativeWebView?: { postMessage: (message: string) => void };
     /** The app calls this to update the plant without reloading the page. */
-    __sproutyPlant?: (next: Partial<EmbedPlant>) => void;
+    __budPlant?: (next: Partial<EmbedPlant>) => void;
   }
 }
 
@@ -61,9 +61,9 @@ export default function PlantEmbed() {
   const [plant, setPlant] = useState<EmbedPlant>(fromQuery);
 
   useEffect(() => {
-    document.title = 'Sprouty 3D';
-    window.__sproutyPlant = (next) => setPlant((p) => ({ ...p, ...next }));
-    return () => { delete window.__sproutyPlant; };
+    document.title = 'Bud 3D';
+    window.__budPlant = (next) => setPlant((p) => ({ ...p, ...next }));
+    return () => { delete window.__budPlant; };
   }, []);
 
   // Wait for the viewer to put its canvas on the page. Only the viewer's own

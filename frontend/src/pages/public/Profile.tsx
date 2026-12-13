@@ -18,7 +18,7 @@ export default function Profile() {
   // another tab, or a plan that ran out overnight.
   useEffect(() => {
     void refreshUser();
-    document.title = 'Thông tin tài khoản — Sprouty';
+    document.title = 'Thông tin tài khoản — Bud';
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

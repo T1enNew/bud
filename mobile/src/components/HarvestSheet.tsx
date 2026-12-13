@@ -81,7 +81,7 @@ function Certificate({ h, width, svgRef }: { h: HarvestRecord; width: number; sv
         </G>
       ))}
       <SvgText x={W / 2} y={344} textAnchor="middle" fontFamily={fonts.medium} fontSize={13.5} fill={colors.ink2}>{starReasons(h).join('  ·  ')}</SvgText>
-      <SvgText x={W / 2} y={392} textAnchor="middle" fontFamily={fonts.body} fontSize={12.5} fill={colors.ink4}>{`Ngày ${dateVi(h.createdAt)}  ·  Sprouty`}</SvgText>
+      <SvgText x={W / 2} y={392} textAnchor="middle" fontFamily={fonts.body} fontSize={12.5} fill={colors.ink4}>{`Ngày ${dateVi(h.createdAt)}  ·  Bud`}</SvgText>
     </Svg>
   );
 }

@@ -400,7 +400,7 @@ export default function Orders() {
           />
           <MoneyCard
             tone="vip"
-            icon={<img src="/assets/images/sprouty-icons/VIP.png" alt="" />}
+            icon={<img src="/assets/images/bud-icons/VIP.png" alt="" />}
             title="Gói VIP"
             revenue={vip.revenue}
             share={shareOf(vip.revenue)}
@@ -430,7 +430,7 @@ export default function Orders() {
               onClick={() => switchKind(t.value)}
             >
               {t.value === 'vip' ? (
-                <img src="/assets/images/sprouty-icons/VIP.png" alt="" />
+                <img src="/assets/images/bud-icons/VIP.png" alt="" />
               ) : (
                 <AdminIcon name={t.value === 'shop' ? 'seed' : 'orders'} size={16} />
               )}

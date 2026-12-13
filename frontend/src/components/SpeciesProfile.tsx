@@ -1,4 +1,4 @@
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import type { SpeciesProfile as Profile } from '@/types/product';
 import './SpeciesProfile.css';
 
@@ -22,7 +22,7 @@ export function SpeciesProfile({ label, profile, bare = false, className = '' }:
       <header className="sp-head">
         {!bare && (
           <span className="sp-icon" aria-hidden="true">
-            <SproutyIcon name="leaf" size={20} />
+            <BudIcon name="leaf" size={20} />
           </span>
         )}
         <div>
@@ -35,19 +35,19 @@ export function SpeciesProfile({ label, profile, bare = false, className = '' }:
       </header>
       <div className="sp-grid">
         <div className="sp-block">
-          <h4><SproutyIcon name="pin" size={16} /> Xuất xứ</h4>
+          <h4><BudIcon name="pin" size={16} /> Xuất xứ</h4>
           <p>{profile.origin}</p>
         </div>
         <div className="sp-block">
-          <h4><SproutyIcon name="book" size={16} /> Câu chuyện</h4>
+          <h4><BudIcon name="book" size={16} /> Câu chuyện</h4>
           <p>{profile.story}</p>
         </div>
         <div className="sp-block">
-          <h4><SproutyIcon name="search" size={16} /> Đặc điểm</h4>
+          <h4><BudIcon name="search" size={16} /> Đặc điểm</h4>
           <ul>{profile.traits.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
         <div className="sp-block sp-fun">
-          <h4><SproutyIcon name="star" size={16} /> Bé có biết?</h4>
+          <h4><BudIcon name="star" size={16} /> Bé có biết?</h4>
           <ul>{profile.funFacts.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
       </div>

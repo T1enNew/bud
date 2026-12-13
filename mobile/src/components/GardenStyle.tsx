@@ -47,7 +47,7 @@ export const POTS: PotLook[] = [
 export const sceneLook = (key?: string) => SCENES.find((s) => s.key === key) ?? SCENES[0];
 export const potLook = (key?: string) => POTS.find((p) => p.key === key) ?? POTS[0];
 
-const vipMark = imageSource('/assets/images/sprouty-icons/VIP.png') as number;
+const vipMark = imageSource('/assets/images/bud-icons/VIP.png') as number;
 
 /* ── Previews ──────────────────────────────────────────────────────────── */
 

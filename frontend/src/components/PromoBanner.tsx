@@ -15,7 +15,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { API } from '@/services/api';
 import type { RewardSummary } from '@/types/plant';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import './PromoBanner.css';
 
 /** Cached across pages so moving around the site does not refetch each time. */
@@ -99,7 +99,7 @@ export function PromoBanner({ variant = 'full', className = '', inShop = false }
     return (
       <div className={`promo promo-won promo-${variant} ${className}`}>
         <span className="promo-badge">
-          <SproutyIcon name="ticket" size={26} />
+          <BudIcon name="ticket" size={26} />
         </span>
         <div className="promo-copy">
           <strong>
@@ -119,9 +119,9 @@ export function PromoBanner({ variant = 'full', className = '', inShop = false }
               {Array.from({ length: threshold }).map((_, i) => (
                 <span key={i} className={`promo-pip${i < have ? ' filled' : ''}`}>
                   {i < have ? (
-                    <SproutyIcon name="check" size={16} />
+                    <BudIcon name="check" size={16} />
                   ) : (
-                    <SproutyIcon name="seed" size={16} />
+                    <BudIcon name="seed" size={16} />
                   )}
                 </span>
               ))}
@@ -134,7 +134,7 @@ export function PromoBanner({ variant = 'full', className = '', inShop = false }
 
         <Link to="/workshop" className="promo-cta">
           Chọn workshop
-          <SproutyIcon name="arrow-right" size={18} />
+          <BudIcon name="arrow-right" size={18} />
         </Link>
       </div>
     );
@@ -143,7 +143,7 @@ export function PromoBanner({ variant = 'full', className = '', inShop = false }
   return (
     <div className={`promo promo-${variant} ${className}`}>
       <span className="promo-badge">
-        <SproutyIcon name="gift" size={26} />
+        <BudIcon name="gift" size={26} />
       </span>
 
       <div className="promo-copy">
@@ -169,7 +169,7 @@ export function PromoBanner({ variant = 'full', className = '', inShop = false }
           <div className="promo-pips" aria-hidden="true">
             {Array.from({ length: threshold }).map((_, i) => (
               <span key={i} className={`promo-pip${i < have ? ' filled' : ''}`}>
-                {i < have ? <SproutyIcon name="check" size={16} /> : <SproutyIcon name="seed" size={16} />}
+                {i < have ? <BudIcon name="check" size={16} /> : <BudIcon name="seed" size={16} />}
               </span>
             ))}
           </div>
@@ -179,7 +179,7 @@ export function PromoBanner({ variant = 'full', className = '', inShop = false }
       {!inShop && (
         <Link to="/shop" className="promo-cta">
           {have > 0 ? `Mua thêm ${toNext}` : 'Xem sản phẩm'}
-          <SproutyIcon name="arrow-right" size={18} />
+          <BudIcon name="arrow-right" size={18} />
         </Link>
       )}
     </div>
@@ -213,7 +213,7 @@ function SlimPromo({
   return (
     <div className={`promo-s${won ? ' is-won' : ''} ${className}`}>
       <span className="promo-s-icon">
-        <SproutyIcon name={won ? 'ticket' : 'gift'} size={22} />
+        <BudIcon name={won ? 'ticket' : 'gift'} size={22} />
       </span>
       <div className="promo-s-main">
         {won ? (
@@ -251,13 +251,13 @@ function SlimPromo({
       {won ? (
         <Link to="/workshop" className="promo-s-cta">
           Chọn workshop
-          <SproutyIcon name="arrow-right" size={17} />
+          <BudIcon name="arrow-right" size={17} />
         </Link>
       ) : (
         !inShop && (
           <Link to="/shop" className="promo-s-cta is-soft">
             Xem sản phẩm
-            <SproutyIcon name="arrow-right" size={17} />
+            <BudIcon name="arrow-right" size={17} />
           </Link>
         )
       )}

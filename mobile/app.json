@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Sprouty",
-    "slug": "sprouty",
-    "scheme": "sprouty",
+    "name": "Bud",
+    "slug": "bud",
+    "scheme": "bud",
     "version": "1.5.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -10,7 +10,7 @@
     "backgroundColor": "#FFFDF8",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "vn.id.sprouty.app",
+      "bundleIdentifier": "vn.bud.app",
       "buildNumber": "4",
       "infoPlist": {
         "CFBundleDevelopmentRegion": "vi",
@@ -18,7 +18,7 @@
       }
     },
     "android": {
-      "package": "vn.id.sprouty.app",
+      "package": "vn.bud.app",
       "versionCode": 7,
       "allowBackup": false,
       "adaptiveIcon": {
@@ -68,9 +68,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Sprouty mở thư viện ảnh khi bạn chọn ảnh hoặc video để lưu vào album Cây kỷ niệm.",
-          "cameraPermission": "Sprouty dùng máy ảnh khi bạn chụp ảnh cây và bé để lưu vào album Cây kỷ niệm.",
-          "microphonePermission": "Sprouty dùng micro khi bạn quay video kỷ niệm cây cùng bé."
+          "photosPermission": "Bud mở thư viện ảnh khi bạn chọn ảnh hoặc video để lưu vào album Cây kỷ niệm.",
+          "cameraPermission": "Bud dùng máy ảnh khi bạn chụp ảnh cây và bé để lưu vào album Cây kỷ niệm.",
+          "microphonePermission": "Bud dùng micro khi bạn quay video kỷ niệm cây cùng bé."
         }
       ],
       "./plugins/with-release-signing",

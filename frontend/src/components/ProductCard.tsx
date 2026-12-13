@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useCart } from '@/contexts/CartContext';
 import { productImage, productFallbackImage } from '@/services/products';
 import { BADGE_LABEL, formatPrice, type Product } from '@/types/product';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { Stars } from '@/components/reviews/Stars';
 
 export function ProductCard({ product }: { product: Product }) {
@@ -76,7 +76,7 @@ export function ProductCard({ product }: { product: Product }) {
               add(product.id, 1, product);
             }}
           >
-            <SproutyIcon name="add" size={18} />
+            <BudIcon name="add" size={18} />
           </button>
         </div>
       </div>

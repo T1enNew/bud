@@ -1,4 +1,4 @@
-/* Homepage styles stay scoped so the other Sprouty pages retain their layouts. */
+/* Homepage styles stay scoped so the other Bud pages retain their layouts. */
 .sprout-home { --sh-green: #285b3c; --sh-ink: #253f2e; --sh-muted: #72806d; --sh-cream: #fcf9f0; color: var(--sh-ink); background: var(--sh-cream); overflow: clip; }
 .sprout-home .container { max-width: 1180px; }
 .sprout-home h1, .sprout-home h2, .sprout-home h3 { font-family: var(--font-display); color: var(--sh-ink); letter-spacing: -.035em; }
@@ -130,7 +130,7 @@
 @media (prefers-reduced-motion: reduce) { .sprout-home *, .sprout-home *::before, .sprout-home *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 
 /* Quiet ink illustrations: one stroke language, without platform emoji. */
-.sprout-home .sprouty-icon { --icon-accent: #a3ad7e; }
+.sprout-home .bud-icon { --icon-accent: #a3ad7e; }
 .sprout-home svg { vertical-align: middle; flex-shrink: 0; }
 .sprout-home svg [stroke="currentColor"] { stroke-width: 1.45; }
 .sprout-home svg [opacity] { opacity: .12; }

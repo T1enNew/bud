@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { API } from '@/services/api';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import { Pager } from '@/components/Pager';
 import './Blog.css';
 
@@ -44,7 +44,7 @@ function Cover({ post, big = false }: { post: Post; big?: boolean }) {
   return (
     <span className="bl-art" style={{ background: art.bg }} aria-hidden="true">
       <span className="bl-art-ring">
-        <SproutyIcon name={art.icon} size={big ? 64 : 40} />
+        <BudIcon name={art.icon} size={big ? 64 : 40} />
       </span>
     </span>
   );
@@ -70,7 +70,7 @@ export default function Blog() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    document.title = 'Blog — Sprouty';
+    document.title = 'Blog — Bud';
   }, []);
 
   useEffect(() => {
@@ -122,10 +122,10 @@ export default function Blog() {
             <Link to="/">Trang chủ</Link> › Blog
           </div>
           <span className="bl-kicker">
-            <SproutyIcon name="leaf" size={15} /> Blog Sprouty
+            <BudIcon name="leaf" size={15} /> Blog Bud
           </span>
           <h1>Góc chăm cây & nuôi dạy bé</h1>
-          <p>Ý tưởng trồng cây cùng con, mẹo chăm Bạn Cây và những câu chuyện kỷ niệm từ cộng đồng Sprouty.</p>
+          <p>Ý tưởng trồng cây cùng con, mẹo chăm Bạn Cây và những câu chuyện kỷ niệm từ cộng đồng Bud.</p>
 
           <form className="bl-search" onSubmit={submit} role="search">
             <svg className="bl-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -169,12 +169,12 @@ export default function Blog() {
           {status === 'error' && <div className="bl-msg is-error">{error}</div>}
           {status === 'ready' && posts.length === 0 && (
             <div className="bl-empty">
-              <SproutyIcon name="leaf" size={36} />
+              <BudIcon name="leaf" size={36} />
               <strong>{search ? 'Không tìm thấy bài viết phù hợp' : 'Chưa có bài viết nào'}</strong>
               <span>
                 {search
                   ? 'Thử một từ khoá khác, hoặc xem tất cả bài viết.'
-                  : 'Sprouty đang viết những bài đầu tiên — quay lại sau nhé.'}
+                  : 'Bud đang viết những bài đầu tiên — quay lại sau nhé.'}
               </span>
               {search && (
                 <button type="button" className="btn btn-outline" onClick={clearSearch}>
@@ -198,7 +198,7 @@ export default function Blog() {
                 <strong>{featured.title}</strong>
                 {featured.excerpt && <p>{featured.excerpt}</p>}
                 <span className="bl-read">
-                  Đọc bài viết <SproutyIcon name="arrow-right" size={17} />
+                  Đọc bài viết <BudIcon name="arrow-right" size={17} />
                 </span>
               </span>
             </Link>
@@ -218,7 +218,7 @@ export default function Blog() {
                       <strong>{post.title}</strong>
                       {post.excerpt && <p>{post.excerpt}</p>}
                       <span className="bl-read">
-                        Đọc tiếp <SproutyIcon name="arrow-right" size={15} />
+                        Đọc tiếp <BudIcon name="arrow-right" size={15} />
                       </span>
                     </span>
                   </Link>

@@ -4,7 +4,7 @@ import { API } from '@/services/api';
 import { showToast } from '@/services/toast';
 import { confirmAction } from '@/services/dialog';
 import { editOrder } from '@/services/edit-order';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { CheckoutSteps } from '@/components/CheckoutSteps';
 import {
   AddressFields,
@@ -92,7 +92,7 @@ function Row({
       <span className="pm-row-value">{value || '—'}</span>
       {copied && value ? (
         <button className="pm-copy" type="button" onClick={() => copy(copyValue ?? value, copied)} aria-label={`Sao chép ${label.toLowerCase()}`}>
-          <SproutyIcon name="copy" size={15} />
+          <BudIcon name="copy" size={15} />
           <span>Sao chép</span>
         </button>
       ) : (
@@ -188,10 +188,10 @@ function ContactBlock({
   return (
     <section className="pm-card pm-contact" aria-label="Người nhận" ref={box}>
       <header className="pm-card-head">
-        <h2><SproutyIcon name="user" size={17} /> Người nhận</h2>
+        <h2><BudIcon name="user" size={17} /> Người nhận</h2>
         {!editing && (
           <button className="pm-link" type="button" onClick={open}>
-            <SproutyIcon name="pencil" size={14} />
+            <BudIcon name="pencil" size={14} />
             Sửa
           </button>
         )}
@@ -264,16 +264,16 @@ function VipAfterPay({ membership }: { membership: MembershipInfo | null }) {
   return (
     <section className="pm-card pm-vip-after" aria-label="Sau khi thanh toán">
       <header className="pm-card-head">
-        <h2><img src="/assets/images/sprouty-icons/VIP.png" alt="" /> Sau khi thanh toán</h2>
+        <h2><img src="/assets/images/bud-icons/VIP.png" alt="" /> Sau khi thanh toán</h2>
       </header>
       <ul className="pm-checks">
         <li>
-          <SproutyIcon name="check" size={17} />
+          <BudIcon name="check" size={17} />
           <span>Tài khoản <b>tự động lên VIP</b> ngay khi tiền về — không cần nhập mã kích hoạt.</span>
         </li>
         {days > 0 && (
           <li>
-            <SproutyIcon name="check" size={17} />
+            <BudIcon name="check" size={17} />
             <span>
               Thời hạn <b>{planLength(days)}</b>
               {until && <> — đến khoảng ngày <b>{formatVipDate(until)}</b></>}
@@ -282,7 +282,7 @@ function VipAfterPay({ membership }: { membership: MembershipInfo | null }) {
           </li>
         )}
         <li>
-          <SproutyIcon name="check" size={17} />
+          <BudIcon name="check" size={17} />
           <span>Không giao hàng — mọi quyền lợi nằm trên tài khoản của bạn.</span>
         </li>
       </ul>
@@ -516,7 +516,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
 
         {phase === 'notfound' && (
           <div className="pm-card pm-state">
-            <span className="pm-state-icon is-bad"><SproutyIcon name="search" size={30} /></span>
+            <span className="pm-state-icon is-bad"><BudIcon name="search" size={30} /></span>
             <h2>Không tìm thấy đơn hàng</h2>
             <p>Đơn hàng không tồn tại, hoặc tài khoản này không xem được đơn đó.</p>
             <div className="pm-actions">
@@ -528,7 +528,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
 
         {order && phase === 'timeout' && (
           <div className="pm-card pm-state">
-            <span className="pm-state-icon"><SproutyIcon name="clock" size={30} /></span>
+            <span className="pm-state-icon"><BudIcon name="clock" size={30} /></span>
             <h2>Đã ngừng tự kiểm tra</h2>
             <p>Trang đã chờ 10 phút. Nếu bạn đã chuyển khoản, bấm kiểm tra lại — không cần chuyển thêm.</p>
             <div className="pm-actions">
@@ -564,7 +564,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                     <span>Số tiền cần chuyển</span>
                     <strong>{formatPrice(payment.amount)}</strong>
                     <button className="pm-copy" type="button" onClick={() => copy(String(payment.amount), 'Đã sao chép số tiền')}>
-                      <SproutyIcon name="copy" size={15} />
+                      <BudIcon name="copy" size={15} />
                       <span>Sao chép</span>
                     </button>
                   </div>
@@ -590,7 +590,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                           order. It is the loudest line for that reason. */}
                       <div className="pm-memo">
                         <Row label="Nội dung" value={payment.memo} copied="Đã sao chép nội dung" strong />
-                        <p><SproutyIcon name="warning" size={14} /> Giữ nguyên nội dung này — sửa hay viết thêm thì hệ thống không nhận ra đơn của bạn.</p>
+                        <p><BudIcon name="warning" size={14} /> Giữ nguyên nội dung này — sửa hay viết thêm thì hệ thống không nhận ra đơn của bạn.</p>
                       </div>
                     </div>
                   </div>
@@ -605,9 +605,9 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                 </>
               ) : (
                 <div className="pm-state is-inline">
-                  <span className="pm-state-icon"><SproutyIcon name="info" size={28} /></span>
+                  <span className="pm-state-icon"><BudIcon name="info" size={28} /></span>
                   <h2>Chưa cấu hình cổng thanh toán</h2>
-                  <p>Vui lòng liên hệ Sprouty để được hướng dẫn thanh toán cho đơn {shortOrderId(order.id)}.</p>
+                  <p>Vui lòng liên hệ Bud để được hướng dẫn thanh toán cho đơn {shortOrderId(order.id)}.</p>
                 </div>
               )}
 
@@ -641,7 +641,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                   <span>Mã đơn</span>
                   <code title={order.id}>{shortOrderId(order.id)}</code>
                   <button className="pm-copy is-icon" type="button" aria-label="Sao chép mã đơn" onClick={() => copy(shortOrderId(order.id), 'Đã sao chép mã đơn')}>
-                    <SproutyIcon name="copy" size={15} />
+                    <BudIcon name="copy" size={15} />
                   </button>
                 </div>
                 {/* The real product photo. This is the one place a customer
@@ -650,7 +650,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                   {order.items?.map((item, i) => (
                     <li key={i}>
                       <span className="pm-thumb">
-                        {item.product?.images?.[0] ? <img src={item.product.images[0]} alt="" /> : <SproutyIcon name="pot" size={22} />}
+                        {item.product?.images?.[0] ? <img src={item.product.images[0]} alt="" /> : <BudIcon name="pot" size={22} />}
                         {item.qty > 1 && <em>{item.qty}</em>}
                       </span>
                       <span className="pm-item-main">
@@ -672,7 +672,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                 {!vip && (
                   <div className="pm-order-edit">
                     <button type="button" className="pm-link" onClick={editThisOrder} disabled={editingOrder}>
-                      <SproutyIcon name="pencil" size={14} />
+                      <BudIcon name="pencil" size={14} />
                       {editingOrder ? 'Đang đưa về giỏ…' : 'Sửa sản phẩm trong đơn'}
                     </button>
                   </div>
@@ -692,7 +692,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
           <section className="pm-card pm-result">
             {vip && !cancelled ? (
               <>
-                <span className="pm-result-badge is-vip"><img src="/assets/images/sprouty-icons/VIP.png" alt="" /></span>
+                <span className="pm-result-badge is-vip"><img src="/assets/images/bud-icons/VIP.png" alt="" /></span>
                 <h2>Đã nâng cấp VIP Garden!</h2>
                 <p className="pm-result-sub">
                   Thanh toán đã được ghi nhận và tài khoản của bạn đã tự động lên VIP — không cần nhập mã nào cả.
@@ -712,12 +712,12 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
             ) : (
               <>
                 <span className={`pm-result-badge${cancelled ? ' is-bad' : ''}`}>
-                  <SproutyIcon name={cancelled ? 'warning' : 'check'} size={40} />
+                  <BudIcon name={cancelled ? 'warning' : 'check'} size={40} />
                 </span>
                 <h2 className={cancelled ? 'is-bad' : undefined}>{cancelled ? 'Đơn hàng đã bị huỷ' : 'Thanh toán thành công!'}</h2>
                 <p className="pm-result-sub">
                   {cancelled
-                    ? `Đơn hàng ${shortOrderId(order.id)} đã bị huỷ. Vui lòng liên hệ Sprouty nếu bạn cần hỗ trợ.`
+                    ? `Đơn hàng ${shortOrderId(order.id)} đã bị huỷ. Vui lòng liên hệ Bud nếu bạn cần hỗ trợ.`
                     : codes.length > 0
                       ? 'Mã kích hoạt của bạn đã sẵn sàng bên dưới — bấm một nút là gieo hạt xong.'
                       : `Đơn hàng ${shortOrderId(order.id)} đã được ghi nhận.`}
@@ -734,7 +734,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                         <div className="pm-code-value">
                           <code>{code.code}</code>
                           <button className="pm-copy" type="button" onClick={() => copy(code.code, 'Đã sao chép mã kích hoạt')}>
-                            <SproutyIcon name="copy" size={15} />
+                            <BudIcon name="copy" size={15} />
                             <span>Sao chép</span>
                           </button>
                         </div>
@@ -743,13 +743,13 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                             offer the same code again — it can only fail. */}
                         {code.redeemed && code.kind === 'membership' ? (
                           <div className="pm-code-cta is-done is-static">
-                            <SproutyIcon name="check" size={19} />
+                            <BudIcon name="check" size={19} />
                             Đã kích hoạt gói thành viên
                           </div>
                         ) : code.redeemed ? (
                           <Link className="pm-code-cta is-done" to={code.plantId ? `/plant/${code.plantId}` : '/my-plants'}>
                             Xem cây{code.plantNickname ? ` “${code.plantNickname}”` : ''}
-                            <SproutyIcon name="arrow-right" size={19} />
+                            <BudIcon name="arrow-right" size={19} />
                           </Link>
                         ) : (
                           <button className="pm-code-cta" disabled={Boolean(activating)} onClick={() => activateNow(code.code)}>
@@ -758,7 +758,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                               : code.kind === 'membership'
                                 ? 'Kích hoạt gói thành viên'
                                 : 'Kích hoạt & gieo hạt ngay'}
-                            {activating !== code.code && <SproutyIcon name="arrow-right" size={19} />}
+                            {activating !== code.code && <BudIcon name="arrow-right" size={19} />}
                           </button>
                         )}
 
@@ -779,7 +779,7 @@ Nếu bạn đã chuyển khoản cho đơn này thì đừng sửa — hãy ch�
                 {/* Paying finishes the checkout, not the order: the box is still to come. */}
                 {order.needsShipping && !cancelled && (
                   <p className="pm-ship-note">
-                    <SproutyIcon name="gift" size={18} />
+                    <BudIcon name="gift" size={18} />
                     <span>
                       <b>Bộ kit sẽ được đóng gói và gửi tới</b> {realAddress(order) || 'địa chỉ bạn đã nhập'}.
                       {' '}Theo dõi trạng thái giao hàng ở <Link to="/account">Đơn hàng của tôi</Link> và bấm “Đã nhận được hàng” khi nhận được.

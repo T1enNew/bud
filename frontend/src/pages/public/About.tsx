@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { SproutyIcon, type IconName } from '@/components/icons/SproutyIcon';
+import { BudIcon, type IconName } from '@/components/icons/BudIcon';
 import './About.css';
 
 /** From the 168-parent survey and the 90-day pilot. */
@@ -11,7 +11,7 @@ const STATS = [
   { value: '90%', label: 'phụ huynh muốn trồng tiếp' },
 ];
 
-/** What parents told us, and what Sprouty does about each. */
+/** What parents told us, and what Bud does about each. */
 const PROBLEMS: Array<{ icon: IconName; problem: string; detail: string; answer: string }> = [
   {
     icon: 'bolt',
@@ -69,7 +69,7 @@ const MILESTONES = [
   {
     when: 'Tháng 9 / 2025',
     title: 'Nảy sinh ý tưởng',
-    text: 'Sprouty bắt đầu từ mong muốn tạo ra một hoạt động cho gia đình vừa có thiên nhiên thật, vừa có công nghệ lưu giữ kỷ niệm.',
+    text: 'Bud bắt đầu từ mong muốn tạo ra một hoạt động cho gia đình vừa có thiên nhiên thật, vừa có công nghệ lưu giữ kỷ niệm.',
   },
   {
     when: 'Tháng 11 / 2025',
@@ -83,7 +83,7 @@ const MILESTONES = [
   },
   {
     when: 'Tháng 3 / 2026',
-    title: 'Sprouty ra mắt',
+    title: 'Bud ra mắt',
     text: 'Bộ kit, Cây Kỷ Niệm, Plant Buddy AI và workshop gia đình trong một trải nghiệm.',
   },
 ];
@@ -108,7 +108,7 @@ const BELIEFS: Array<{ icon: IconName; title: string; text: string }> = [
 
 export default function About() {
   useEffect(() => {
-    document.title = 'Giới thiệu — Sprouty';
+    document.title = 'Giới thiệu — Bud';
   }, []);
 
   return (
@@ -121,20 +121,20 @@ export default function About() {
               <Link to="/">Trang chủ</Link> › Giới thiệu
             </div>
             <span className="ab-kicker">
-              <SproutyIcon name="sprout" size={15} /> Về Sprouty
+              <BudIcon name="sprout" size={15} /> Về Bud
             </span>
             <h1>
               Chăm cây mỗi ngày,
               <span>lớn lên cùng bé</span>
             </h1>
             <p>
-              Sprouty bắt đầu từ một ý tưởng đơn giản: gia đình cần nhiều khoảnh khắc chậm lại cùng nhau. Mỗi
+              Bud bắt đầu từ một ý tưởng đơn giản: gia đình cần nhiều khoảnh khắc chậm lại cùng nhau. Mỗi
               ngày bé ghé thăm cây của mình, xem cảm biến và quyết định hôm nay cây cần gì.
             </p>
             <div className="ab-hero-actions">
               <Link to="/shop" className="btn btn-primary btn-lg">
                 Xem bộ kit
-                <SproutyIcon name="arrow-right" size={18} />
+                <BudIcon name="arrow-right" size={18} />
               </Link>
               <a href="#hanh-trinh" className="btn btn-outline btn-lg">
                 Xem hành trình
@@ -142,9 +142,9 @@ export default function About() {
             </div>
           </div>
           <div className="ab-hero-art">
-            <img src="/assets/images/banner/about-banner.png" alt="Bé và gia đình cùng chăm cây Sprouty" />
+            <img src="/assets/images/banner/about-banner.png" alt="Bé và gia đình cùng chăm cây Bud" />
             <span className="ab-hero-note">
-              <SproutyIcon name="heart" size={16} /> Dành cho gia đình &amp; trẻ em Việt Nam
+              <BudIcon name="heart" size={16} /> Dành cho gia đình &amp; trẻ em Việt Nam
             </span>
           </div>
         </div>
@@ -166,19 +166,19 @@ export default function About() {
       <section className="ab-section" id="nghien-cuu">
         <div className="container">
           <div className="ab-head">
-            <span className="label">Vì sao có Sprouty</span>
+            <span className="label">Vì sao có Bud</span>
             <h2>Ba điều phụ huynh nói với chúng tôi</h2>
           </div>
           <div className="ab-problems">
             {PROBLEMS.map((p) => (
               <article className="ab-problem" key={p.problem}>
                 <span className="ab-icon">
-                  <SproutyIcon name={p.icon} size={22} />
+                  <BudIcon name={p.icon} size={22} />
                 </span>
                 <h3>{p.problem}</h3>
                 <p className="ab-problem-detail">{p.detail}</p>
                 <p className="ab-problem-answer">
-                  <SproutyIcon name="check" size={15} />
+                  <BudIcon name="check" size={15} />
                   <span>{p.answer}</span>
                 </p>
               </article>
@@ -187,11 +187,11 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── What Sprouty is ──────────────────────────────────────────── */}
+      {/* ── What Bud is ──────────────────────────────────────────── */}
       <section className="ab-section ab-tinted">
         <div className="container">
           <div className="ab-head">
-            <span className="label">Sprouty gồm những gì</span>
+            <span className="label">Bud gồm những gì</span>
             <h2>Bốn mảnh ghép, một hành trình</h2>
           </div>
           <div className="ab-pillars">
@@ -199,12 +199,12 @@ export default function About() {
               <Link to={p.to} className="ab-pillar" key={p.title}>
                 <span className="ab-pillar-n">0{i + 1}</span>
                 <span className="ab-icon">
-                  <SproutyIcon name={p.icon} size={22} />
+                  <BudIcon name={p.icon} size={22} />
                 </span>
                 <strong>{p.title}</strong>
                 <span className="ab-pillar-text">{p.text}</span>
                 <span className="ab-pillar-cta">
-                  {p.cta} <SproutyIcon name="arrow-right" size={14} />
+                  {p.cta} <BudIcon name="arrow-right" size={14} />
                 </span>
               </Link>
             ))}
@@ -234,7 +234,7 @@ export default function About() {
             {BELIEFS.map((b) => (
               <div className="ab-belief" key={b.title}>
                 <span className="ab-icon is-soft">
-                  <SproutyIcon name={b.icon} size={20} />
+                  <BudIcon name={b.icon} size={20} />
                 </span>
                 <div>
                   <strong>{b.title}</strong>
@@ -254,12 +254,12 @@ export default function About() {
               <strong>Bạn muốn hợp tác hoặc góp ý?</strong>
               <p>
                 Phụ huynh muốn góp ý, giáo viên muốn đưa hoạt động gieo hạt vào lớp, hay đối tác muốn tổ chức workshop
-                cùng Sprouty — chúng tôi luôn sẵn lòng lắng nghe.
+                cùng Bud — chúng tôi luôn sẵn lòng lắng nghe.
               </p>
             </div>
             <Link to="/contact" className="btn btn-white btn-lg">
               Gửi lời nhắn
-              <SproutyIcon name="arrow-right" size={18} />
+              <BudIcon name="arrow-right" size={18} />
             </Link>
           </div>
         </div>

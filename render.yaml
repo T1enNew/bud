@@ -1,23 +1,23 @@
 # Render Blueprint — 1-click Backend + PostgreSQL deployment from your own GitHub repo.
 #
 # After deploying on Render:
-#   1. Copy your backend URL (e.g. https://sprouty-api.onrender.com)
-#   2. Run: node scripts/configure-deploy.mjs --api https://sprouty-api.onrender.com --web https://your-app.vercel.app
-#   3. Set ALLOWED_ORIGIN on Render to your Vercel URL (e.g. https://your-app.vercel.app)
-#   4. Push to main so Vercel redeploys with the updated vercel.json rewrites.
+#   1. Confirm your backend URL (e.g. https://bud-garden-api.onrender.com)
+#   2. If Render adds a suffix, run:
+#        node scripts/configure-deploy.mjs --api https://<your-api>.onrender.com --web https://bud-phi.vercel.app
+#   3. Push to main so Vercel redeploys with the updated vercel.json rewrites.
 #
-# Note: Free/Starter Render disks are ephemeral unless you attach a Persistent Disk
+# Note: Free Render disks are ephemeral unless you attach a Persistent Disk
 # or configure S3/Cloudflare R2 (ASSET_STORAGE_PROVIDER=s3).
 
 databases:
-  - name: sprouty-db
+  - name: bud-db
     plan: free
-    databaseName: sprouty
-    user: sprouty
+    databaseName: bud
+    user: bud
 
 services:
   - type: web
-    name: sprouty-api
+    name: bud-garden-api
     runtime: docker
     plan: free
     rootDir: backend
@@ -28,7 +28,7 @@ services:
         value: production
       - key: DATABASE_URL
         fromDatabase:
-          name: sprouty-db
+          name: bud-db
           property: connectionString
       - key: COOKIE_SECRET
         generateValue: true
@@ -49,11 +49,11 @@ services:
       - key: SEED_DEMO_USERS
         value: "true"
       - key: ADMIN_EMAIL
-        value: admin@sprouty.local
+        value: admin@bud.local
       - key: ADMIN_INITIAL_PASSWORD
         generateValue: true
       - key: EMPLOYEE_EMAIL
-        value: employee@sprouty.local
+        value: employee@bud.local
       - key: EMPLOYEE_INITIAL_PASSWORD
         generateValue: true
       - key: PLANT_TIME_SCALE

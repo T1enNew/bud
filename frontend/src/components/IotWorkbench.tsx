@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { SproutyIcon } from '@/components/icons/SproutyIcon';
+import { BudIcon } from '@/components/icons/BudIcon';
 import { showToast } from '@/services/toast';
 import type { PlantDevice } from '@/types/plant';
 import './IotWorkbench.css';
@@ -10,7 +10,7 @@ import './IotWorkbench.css';
  *
  * The devices used to be a grid of cards with one switch each. Here, as in
  * Tinkercad, a child drags a part out of the tray onto the board, a wire
- * runs from it to the Sprouty Hub, and only then does it work: a sensor shows
+ * runs from it to the Bud Hub, and only then does it work: a sensor shows
  * its reading once it is wired, an actuator can only be switched on once it
  * is on the board, and pulling it off the board switches it off.
  *
@@ -39,7 +39,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const snap = (v: number) => Math.round(v / GRID) * GRID;
 
 function storageKey(plantId: string) {
-  return `sprouty:iot-layout:${plantId}`;
+  return `bud:iot-layout:${plantId}`;
 }
 function readLayout(plantId: string): Layout | null {
   try {
@@ -339,10 +339,10 @@ export function IotWorkbench({
         </span>
         <div className="iotw-bar-actions">
           <button type="button" className="iotw-btn" onClick={placeAll} disabled={placed.length >= unlockedCount}>
-            <SproutyIcon name="bolt" size={15} /> Lắp tự động
+            <BudIcon name="bolt" size={15} /> Lắp tự động
           </button>
           <button type="button" className="iotw-btn" onClick={() => void clearAll()} disabled={!placed.length || busy}>
-            <SproutyIcon name="return" size={15} /> Gỡ hết
+            <BudIcon name="return" size={15} /> Gỡ hết
           </button>
         </div>
       </div>
@@ -366,7 +366,7 @@ export function IotWorkbench({
               title={`Kéo ${d.label} vào bảng mạch (hoặc bấm để lắp)`}
             >
               <span className={`iotw-chip-icon is-${d.kind}`}>
-                <SproutyIcon name={d.icon} size={18} />
+                <BudIcon name={d.icon} size={18} />
               </span>
               <span className="iotw-chip-text">
                 <strong>{d.label}</strong>
@@ -377,7 +377,7 @@ export function IotWorkbench({
           {vipParts.map((d) => (
             <Link key={d.type} to="/vip" className="iotw-vip-chip" title={d.about}>
               <span className="iotw-chip-icon is-vip">
-                <SproutyIcon name={d.icon} size={18} />
+                <BudIcon name={d.icon} size={18} />
               </span>
               <span className="iotw-chip-text">
                 <strong>{d.label}</strong>
@@ -388,7 +388,7 @@ export function IotWorkbench({
           ))}
           {lockedCount > 0 && (
             <span className="iotw-locked-note">
-              <SproutyIcon name="lock" size={14} /> +{lockedCount} linh kiện mở khi cây lớn hơn
+              <BudIcon name="lock" size={14} /> +{lockedCount} linh kiện mở khi cây lớn hơn
             </span>
           )}
         </div>
@@ -422,15 +422,15 @@ export function IotWorkbench({
 
         <div className="iotw-hub" style={{ left: `${HUB.x * 100}%`, top: `${HUB.y * 100}%` }}>
           <span className="iotw-hub-led" />
-          <SproutyIcon name="pot" size={24} />
-          <strong>SPROUTY HUB</strong>
+          <BudIcon name="pot" size={24} />
+          <strong>BUD HUB</strong>
           {plantName && <span className="iotw-hub-plant">gắn vào chậu {plantName}</span>}
           <em>{placed.length} kết nối</em>
         </div>
 
         {placed.length === 0 && !drag?.moved && (
           <div className="iotw-hint">
-            <SproutyIcon name="arrow-down" size={18} />
+            <BudIcon name="arrow-down" size={18} />
             Kéo linh kiện từ khay vào đây để nối với Hub
           </div>
         )}
@@ -455,7 +455,7 @@ export function IotWorkbench({
               }}
             >
               <span className="iotw-part-icon">
-                <SproutyIcon name={d.icon} size={22} />
+                <BudIcon name={d.icon} size={22} />
               </span>
               <span className="iotw-part-label">{d.label}</span>
               {d.kind === 'sensor' ? (
@@ -483,13 +483,13 @@ export function IotWorkbench({
       {/* The part under the pointer, following it from the tray. */}
       {dragDevice && drag && !ghostOnBoard && (
         <div className="iotw-ghost" style={{ left: drag.x, top: drag.y }}>
-          <SproutyIcon name={dragDevice.icon} size={22} />
+          <BudIcon name={dragDevice.icon} size={22} />
           {drag.from === 'board' ? 'Thả ra ngoài để gỡ' : dragDevice.label}
         </div>
       )}
       {dragDevice && drag && ghostOnBoard && (
         <div className="iotw-ghost is-over" style={{ left: drag.x, top: drag.y }}>
-          <SproutyIcon name={dragDevice.icon} size={22} />
+          <BudIcon name={dragDevice.icon} size={22} />
           Thả để nối vào Hub
         </div>
       )}
@@ -498,7 +498,7 @@ export function IotWorkbench({
       {sel && (
         <div className="iotw-inspector" aria-live="polite">
           <span className={`iotw-chip-icon is-${sel.kind} is-big`}>
-            <SproutyIcon name={sel.icon} size={24} />
+            <BudIcon name={sel.icon} size={24} />
           </span>
           <div className="iotw-insp-main">
             <div className="iotw-insp-title">
@@ -519,7 +519,7 @@ export function IotWorkbench({
                 </span>
               )}
               <span className={sel.battery < 20 ? 'is-low' : ''}>
-                <SproutyIcon name="battery" size={14} /> Pin <b>{Math.round(sel.battery)}%</b>
+                <BudIcon name="battery" size={14} /> Pin <b>{Math.round(sel.battery)}%</b>
               </span>
             </div>
           </div>
@@ -545,7 +545,7 @@ export function IotWorkbench({
             )}
           </div>
           <button type="button" className="iotw-insp-close" aria-label="Đóng" onClick={() => setSelected(null)}>
-            <SproutyIcon name="close" size={16} />
+            <BudIcon name="close" size={16} />
           </button>
         </div>
       )}

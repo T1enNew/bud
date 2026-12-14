@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { readFile } from 'node:fs/promises';
+import { seedTestCustomerAccounts } from '../scripts/seed-test-accounts.js';
 
 const prisma = new PrismaClient();
 
@@ -294,6 +295,15 @@ async function main() {
     console.log(`✅ Seeded ${BLOG_POSTS.length} blog post(s)`);
   } else {
     console.log('ℹ️  Skipping blog posts because no active employee/admin author exists');
+  }
+
+  if (process.env.SEED_TEST_CUSTOMERS !== 'false') {
+    const resetTest = process.env.RESET_TEST_CUSTOMERS === 'true';
+    const { vip, regular } = await seedTestCustomerAccounts(prisma, { reset: resetTest });
+    const summary = [vip, regular]
+      .map((r) => `${r.user.email} (${r.skipped ? 'kept' : `${r.plants.length} plants`})`)
+      .join(', ');
+    console.log(`✅ Test customer accounts ready: ${summary}`);
   }
 
   console.log('✅ Seeding complete!');

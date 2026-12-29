@@ -1,0 +1,30 @@
+{$API_DOMAIN:103-14-49-76.sslip.io} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	request_body {
+		max_size 520MB
+	}
+
+	handle /api/* {
+		reverse_proxy backend:3000 {
+			transport http {
+				read_timeout 120s
+			}
+		}
+	}
+
+	handle /uploads/* {
+		reverse_proxy backend:3000
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}

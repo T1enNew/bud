@@ -1,54 +1,70 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-command Bud Backend + PostgreSQL + Caddy HTTPS installer/updater for Ubuntu VPS.
-# Usage (default sslip.io HTTPS domain auto-detected from VPS IP):
+# Safe multi-project installer/updater for Bud Backend on a shared Ubuntu VPS.
+# Coexists cleanly with existing projects (e.g. foodbeer) and host Caddy on 80/443:
+#   - Isolated Docker Compose stack (`bud-postgres` + `bud-backend` on 127.0.0.1:3100)
+#   - Appends an isolated `# BEGIN BUD API` block into /etc/caddy/Caddyfile,
+#     validates with `caddy validate` before reloading (auto-rollback on error)
+#   - Never modifies other containers, ports, databases, or Caddy site blocks.
+#
+# Usage (auto HTTPS at bud.<ip-dashed>.sslip.io):
 #   curl -fsSL https://raw.githubusercontent.com/T1enNew/bud/main/scripts/setup-vps.sh | bash
 #
-# Usage with your own domain (point A record to this VPS first):
+# Usage with your own domain:
 #   curl -fsSL https://raw.githubusercontent.com/T1enNew/bud/main/scripts/setup-vps.sh | API_DOMAIN=api.yourdomain.vn bash
 
 REPO_URL="${REPO_URL:-https://github.com/T1enNew/bud.git}"
 APP_DIR="${APP_DIR:-/opt/bud}"
 WEB_ORIGIN="${WEB_ORIGIN:-https://bud-phi.vercel.app}"
+BACKEND_PORT="${BACKEND_PORT:-3100}"
+CADDYFILE="/etc/caddy/Caddyfile"
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Vui lòng chạy bằng quyền root (sudo bash)."
   exit 1
 fi
 
-echo "==> [1/6] Cài đặt công cụ cơ bản (git, curl, openssl, ufw)..."
-export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq ca-certificates curl git openssl ufw
+echo "==> [1/6] Kiểm tra công cụ (git, curl, openssl, docker, caddy)..."
+if ! command -v git >/dev/null 2>&1 || ! command -v curl >/dev/null 2>&1 || ! command -v openssl >/dev/null 2>&1; then
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update -qq
+  apt-get install -y -qq ca-certificates curl git openssl
+fi
 
-echo "==> [2/6] Kiểm tra và cài đặt Docker Engine..."
 if ! command -v docker >/dev/null 2>&1; then
   curl -fsSL https://get.docker.com | sh
   systemctl enable --now docker
 else
-  echo "    Docker đã cài sẵn: $(docker --version)"
+  echo "    Docker sẵn sàng: $(docker --version)"
 fi
 
-echo "==> [3/6] Cấu hình tường lửa UFW (chỉ mở SSH 22, HTTP 80, HTTPS 443)..."
-ufw allow 22/tcp >/dev/null 2>&1 || true
-ufw allow 80/tcp >/dev/null 2>&1 || true
-ufw allow 443/tcp >/dev/null 2>&1 || true
-ufw allow 443/udp >/dev/null 2>&1 || true
-if ! ufw status | grep -q "Status: active"; then
-  ufw --force enable >/dev/null 2>&1 || true
+if ! command -v caddy >/dev/null 2>&1; then
+  echo "    Chưa thấy Caddy trên host — cài đặt Caddy chính thức..."
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update -qq
+  apt-get install -y -qq debian-keyring debian-archive-keyring apt-transport-https
+  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
+  apt-get update -qq
+  apt-get install -y -qq caddy
+  systemctl enable --now caddy
+else
+  echo "    Caddy sẵn sàng: $(caddy version | head -n1)"
 fi
 
 if ! swapon --show | grep -q .; then
-  echo "==> Tạo 2GB swap giúp build Docker mượt mà..."
+  echo "==> [2/6] Tạo 2GB swap giúp build Docker mượt, không ảnh hưởng project khác..."
   fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
   chmod 600 /swapfile
   mkswap /swapfile >/dev/null
   swapon /swapfile
   grep -q '/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+else
+  echo "==> [2/6] Swap đã có sẵn, giữ nguyên."
 fi
 
-echo "==> [4/6] Tải / cập nhật mã nguồn Bud tại ${APP_DIR}..."
+echo "==> [3/6] Tải / cập nhật mã nguồn Bud tại ${APP_DIR}..."
 if [ -d "${APP_DIR}/.git" ]; then
   git -C "${APP_DIR}" fetch origin main
   git -C "${APP_DIR}" reset --hard origin/main
@@ -64,9 +80,9 @@ GENERATED_ADMIN_PASS=""
 GENERATED_EMP_PASS=""
 
 if [ ! -f "${APP_DIR}/.env" ]; then
-  echo "==> [5/6] Khởi tạo file .env bảo mật lần đầu..."
+  echo "==> [4/6] Khởi tạo file ${APP_DIR}/.env bảo mật lần đầu..."
   PUBLIC_IP="$(curl -4 -fsS --max-time 5 https://api.ipify.org 2>/dev/null || hostname -I | awk '{print $1}')"
-  DEFAULT_DOMAIN="$(echo "${PUBLIC_IP}" | tr '.' '-').sslip.io"
+  DEFAULT_DOMAIN="bud.$(echo "${PUBLIC_IP}" | tr '.' '-').sslip.io"
   API_DOMAIN="${API_DOMAIN:-${DEFAULT_DOMAIN}}"
 
   PG_PASS="$(openssl rand -hex 24)"
@@ -78,6 +94,7 @@ if [ ! -f "${APP_DIR}/.env" ]; then
   cat > "${APP_DIR}/.env" <<EOF
 # ── Bud VPS Production Environment (chmod 600) ─────────────────────────
 API_DOMAIN=${API_DOMAIN}
+BACKEND_PORT=${BACKEND_PORT}
 
 # Postgres (hex only -> URLENC identical)
 POSTGRES_PASSWORD=${PG_PASS}
@@ -116,7 +133,7 @@ PLANT_TZ_OFFSET=7
 WORKSHOP_REWARD_THRESHOLD=3
 PHYSICAL_CATEGORIES=kit
 
-# Payments (SePay — điền SEPAY_API_KEY & SEPAY_API_TOKEN rồi restart backend)
+# Payments (SePay — điền SEPAY_API_KEY & SEPAY_API_TOKEN rồi restart bud-backend)
 REQUIRE_SEPAY=false
 ALLOW_FAKE_PAYMENTS=true
 ALLOW_DEMO_PAYMENTS_IN_PROD=true
@@ -138,12 +155,77 @@ EOF
   chmod 600 "${APP_DIR}/.env"
   ENV_CREATED=1
 else
-  echo "==> [5/6] Giữ nguyên file ${APP_DIR}/.env hiện có."
+  echo "==> [4/6] Giữ nguyên file ${APP_DIR}/.env hiện có."
   API_DOMAIN="$(grep -E '^API_DOMAIN=' "${APP_DIR}/.env" | head -n1 | cut -d= -f2- | tr -d '\r')"
+  SAVED_PORT="$(grep -E '^BACKEND_PORT=' "${APP_DIR}/.env" | head -n1 | cut -d= -f2- | tr -d '\r' || true)"
+  if [ -n "${SAVED_PORT}" ]; then
+    BACKEND_PORT="${SAVED_PORT}"
+  fi
 fi
 
-echo "==> [6/6] Build và khởi chạy PostgreSQL + Backend + Caddy HTTPS..."
+echo "==> [5/6] Build và khởi chạy bud-postgres + bud-backend (127.0.0.1:${BACKEND_PORT})..."
 docker compose -f docker-compose.vps.yml up -d --build --remove-orphans
+
+echo "==> [6/6] Thêm site block ${API_DOMAIN} vào ${CADDYFILE} (không đụng site cũ)..."
+touch "${CADDYFILE}"
+BACKUP="${CADDYFILE}.bak.$(date +%Y%m%d%H%M%S)"
+cp "${CADDYFILE}" "${BACKUP}"
+
+# Strip any previous Bud block cleanly while preserving everything else byte-for-byte
+TMP_CADDY="$(mktemp)"
+awk '
+  /^# BEGIN BUD API$/ { skip=1; next }
+  /^# END BUD API$/   { skip=0; next }
+  !skip { print }
+' "${CADDYFILE}" > "${TMP_CADDY}"
+
+cat >> "${TMP_CADDY}" <<EOF
+
+# BEGIN BUD API
+${API_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	request_body {
+		max_size 520MB
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:${BACKEND_PORT} {
+			transport http {
+				read_timeout 120s
+			}
+		}
+	}
+
+	handle /uploads/* {
+		reverse_proxy 127.0.0.1:${BACKEND_PORT}
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}
+# END BUD API
+EOF
+
+if caddy validate --config "${TMP_CADDY}" --adapter caddyfile >/dev/null 2>&1; then
+  mv "${TMP_CADDY}" "${CADDYFILE}"
+  chmod 644 "${CADDYFILE}"
+  systemctl reload caddy
+  echo "    Caddy đã reload an toàn cho ${API_DOMAIN} (backup cũ ở ${BACKUP})."
+else
+  echo "!! Lỗi kiểm tra cấu hình Caddy — đã giữ nguyên file cũ, không ảnh hưởng project F&B."
+  caddy validate --config "${TMP_CADDY}" --adapter caddyfile || true
+  rm -f "${TMP_CADDY}"
+  exit 1
+fi
 
 echo "==> Đang chờ Backend và chứng chỉ HTTPS (${API_DOMAIN}) sẵn sàng..."
 HEALTH_OK=0
@@ -166,6 +248,7 @@ fi
 echo "================================================================"
 echo "  API URL:     https://${API_DOMAIN}"
 echo "  Health:      https://${API_DOMAIN}/api/v1/health"
+echo "  Local port:  127.0.0.1:${BACKEND_PORT} (khong dung project F&B)"
 echo "  Thu muc:     ${APP_DIR}"
 echo "  Tai khoan test khach hang:"
 echo "    - VIP:     vip@bud.vn  / Bud@123456"

@@ -1,4 +1,7 @@
-{$API_DOMAIN:103-14-49-76.sslip.io} {
+# Reference Caddy site block for Bud API on a shared Ubuntu VPS (host Caddy on 80/443).
+# Managed automatically in /etc/caddy/Caddyfile by scripts/setup-vps.sh.
+
+bud.103-14-49-76.sslip.io {
 	encode zstd gzip
 
 	header {
@@ -13,7 +16,7 @@
 	}
 
 	handle /api/* {
-		reverse_proxy backend:3000 {
+		reverse_proxy 127.0.0.1:3100 {
 			transport http {
 				read_timeout 120s
 			}
@@ -21,7 +24,7 @@
 	}
 
 	handle /uploads/* {
-		reverse_proxy backend:3000
+		reverse_proxy 127.0.0.1:3100
 	}
 
 	handle {

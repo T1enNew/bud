@@ -1,6 +1,9 @@
+name: bud
+
 services:
   postgres:
     image: postgres:16-alpine
+    container_name: bud-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: bud
@@ -16,14 +19,15 @@ services:
 
   backend:
     build: ./backend
+    container_name: bud-backend
     restart: unless-stopped
     env_file:
       - .env
     environment:
       DATABASE_URL: postgresql://bud:${POSTGRES_PASSWORD_URLENC}@postgres:5432/bud?schema=public
       NODE_ENV: ${NODE_ENV:-production}
-    expose:
-      - "3000"
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-3100}:3000"
     volumes:
       - backend_uploads:/app/uploads
     depends_on:
@@ -42,25 +46,6 @@ services:
       retries: 6
       start_period: 35s
 
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    environment:
-      API_DOMAIN: ${API_DOMAIN:-103-14-49-76.sslip.io}
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./docker/Caddyfile.vps:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      backend:
-        condition: service_healthy
-
 volumes:
   postgres_data:
   backend_uploads:
-  caddy_data:
-  caddy_config:

@@ -16,6 +16,7 @@ import { AiProductLinks } from '@/components/AiProductLinks';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { useCart } from '@/contexts/CartContext';
 import { loginHref } from '@/services/auth-nav';
 import { BudIcon } from '@/components/icons/BudIcon';
 import { useAiChat } from '@/contexts/AiChatContext';
@@ -35,17 +36,42 @@ function hiddenOn(pathname: string) {
   return pathname === '/ai' || pathname.startsWith('/plant/');
 }
 
+/** Screens where the customer is already inside the cart/checkout flow. */
+function hideCartOn(pathname: string) {
+  return pathname === '/cart' || pathname === '/checkout' || pathname === '/payment';
+}
+
 const NUDGE_KEY = 'bud.ai-nudge-seen';
 
 export function AiBubble() {
   const { pathname } = useLocation();
   const { isLoggedIn } = useAuth();
+  const { count: cartCount } = useCart();
   const { messages, typing, locked, send, clear } = useAiChat();
 
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [nudge, setNudge] = useState(false);
+  const [cartBump, setCartBump] = useState(0);
+  const [cartHint, setCartHint] = useState(false);
+  const prevCartCount = useRef(cartCount);
   const thread = useRef<HTMLDivElement>(null);
+
+  // Highlight the floating cart right above the AI icon whenever the customer
+  // adds an item so it is unmistakable without scrolling back to the header.
+  useEffect(() => {
+    const prev = prevCartCount.current;
+    prevCartCount.current = cartCount;
+    if (cartCount > prev) {
+      setCartBump((n) => n + 1);
+      setCartHint(true);
+      const id = setTimeout(() => setCartHint(false), 2800);
+      return () => clearTimeout(id);
+    }
+    if (cartCount === 0) {
+      setCartHint(false);
+    }
+  }, [cartCount]);
 
   // A one-off hello, so the button is not just an unexplained circle. Browser
   // storage can throw or come back empty, and the greeting is not worth a
@@ -107,9 +133,11 @@ export function AiBubble() {
     setOpen((v) => !v);
   }
 
+  const showFloatingCart = !open && cartCount > 0 && !hideCartOn(pathname);
+
   return (
     <div className={`aib${open ? ' aib-open' : ''}`}>
-      {nudge && !open && (
+      {nudge && !open && !cartHint && (
         <div className="aib-nudge">
           <button
             className="aib-nudge-x"
@@ -251,6 +279,28 @@ export function AiBubble() {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {showFloatingCart && (
+        <div className="aib-cart-wrap">
+          {cartHint && (
+            <Link to="/cart" className="aib-cart-hint" key={`hint-${cartBump}`}>
+              Đã thêm · Xem giỏ hàng
+            </Link>
+          )}
+          <Link
+            to="/cart"
+            key={cartBump > 0 ? `cart-${cartBump}` : 'cart-static'}
+            className={`aib-cart${cartBump > 0 ? ' is-bumped' : ''}`}
+            aria-label={`Xem giỏ hàng (${cartCount} sản phẩm)`}
+            title={`Giỏ hàng (${cartCount})`}
+          >
+            <BudIcon name="cart" size={24} />
+            <span className="aib-cart-badge" aria-hidden="true">
+              {cartCount > 99 ? '99+' : cartCount}
+            </span>
+          </Link>
         </div>
       )}
 

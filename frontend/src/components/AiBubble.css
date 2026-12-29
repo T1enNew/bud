@@ -17,6 +17,109 @@
 
 .aib > * { pointer-events: auto }
 
+/* ── Floating cart shortcut (stacked directly above the AI icon) ────────── */
+
+.aib-cart-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.aib-cart-hint {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--r-full);
+  background: #FFFDF8;
+  border: 1.5px solid #D3E4CE;
+  color: #1F4E2D;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(24, 58, 34, 0.16);
+  animation: aib-cart-hint-in 0.3s var(--ease) both;
+  transition: background 0.18s, border-color 0.18s, transform 0.18s var(--ease);
+}
+
+.aib-cart-hint:hover {
+  background: #F2F9F0;
+  border-color: var(--primary-500);
+  color: #184024;
+  transform: translateX(-2px);
+}
+
+.aib-cart {
+  --icon-accent: rgba(183, 228, 199, 0.45);
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid #FFFDF8;
+  background: #246638;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(24, 62, 35, 0.28);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  animation: aib-cart-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: background 0.2s, transform 0.22s var(--ease), box-shadow 0.22s;
+}
+
+.aib-cart:hover {
+  background: #1C542D;
+  color: #FFFFFF;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(24, 62, 35, 0.36);
+}
+
+.aib-cart:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.aib-cart.is-bumped {
+  animation: aib-cart-bump 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aib-cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--r-full);
+  background: #F48A00;
+  border: 2.5px solid #FFFDF8;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(180, 92, 0, 0.32);
+}
+
+@keyframes aib-cart-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.84); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes aib-cart-bump {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 138, 0, 0.45); }
+  35%  { transform: translateY(-4px) scale(1.12); box-shadow: 0 0 0 12px rgba(244, 138, 0, 0); }
+  68%  { transform: scale(0.96); }
+  100% { transform: scale(1); box-shadow: 0 8px 22px rgba(24, 62, 35, 0.28); }
+}
+
+@keyframes aib-cart-hint-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
 /* ── Launcher ───────────────────────────────────────────────────────────── */
 
 .aib-launch {
@@ -438,6 +541,15 @@
 
   .aib-launch { align-self: flex-end }
   .aib-nudge { align-self: flex-end }
+  .aib-cart-wrap { align-self: flex-end }
+  .aib-cart { width: 56px; height: 56px }
+  .aib-cart-hint {
+    max-width: calc(100vw - 96px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.8rem;
+    padding: 7px 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -445,9 +557,14 @@
   .aib-nudge,
   .aib-bubble,
   .aib-typing i,
-  .aib-status.busy i { animation: none }
+  .aib-status.busy i,
+  .aib-cart,
+  .aib-cart.is-bumped,
+  .aib-cart-hint { animation: none }
 
   .aib-launch,
+  .aib-cart,
+  .aib-cart-hint,
   .aib-quick button,
   .aib-input button { transition: none }
 }

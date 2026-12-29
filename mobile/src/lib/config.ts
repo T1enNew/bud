@@ -15,7 +15,7 @@ import Constants from 'expo-constants';
 const devHost = process.env.EXPO_PUBLIC_LOCAL === '1' ? Constants.expoConfig?.hostUri?.split(':')[0] : undefined;
 const LOCAL_ORIGIN = devHost ? `http://${devHost}:5173` : undefined;
 
-export const API_ORIGIN = (process.env.EXPO_PUBLIC_API_ORIGIN || LOCAL_ORIGIN || 'https://bud-garden-api.onrender.com').replace(/\/$/, '');
+export const API_ORIGIN = (process.env.EXPO_PUBLIC_API_ORIGIN || LOCAL_ORIGIN || 'https://bud.103-14-49-76.sslip.io').replace(/\/$/, '');
 export const API_BASE = `${API_ORIGIN}/api/v1`;
 
 /** The website, for shared links, help pages, the 3D plant and pictures not bundled in the app. The www address: the bare one only redirects to it. */
